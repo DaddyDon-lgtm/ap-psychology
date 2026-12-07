@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>4.6 Motivation | AP Psychology</title>
+<style><style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 4</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">4.6 Motivation</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Motivation</h1>
+    <p class="tag">Why we do anything at all</p>
+    <p class="meta">AP Psychology &bull; Unit 4: Social Psychology and Personality &bull; CED Topic 4.6</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <ul>
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#terms">Key Terms</a></li>
+    <li><a href="#body">Needs and Arousal</a></li>
+    <li><a href="#mind">Rewards and the Self</a></li>
+    <li><a href="#conflict">Conflicts and Thrills</a></li>
+    <li><a href="#eating">Hunger and Belonging</a></li>
+    <li><a href="#graph">Graph Lab</a></li>
+    <li><a href="#mixups">Don't Mix These Up</a></li>
+    <li><a href="#detective">Motivation Sorter</a></li>
+    <li><a href="#quiz">Self-Check Quiz</a></li>
+    <li><a href="#traps">AP Exam Traps</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<h2 id="start"><span class="num">1</span>Start Here</h2>
+
+<p class="lede">Think of one thing you did this week that took real effort: practicing a sport, studying, helping someone, finishing a game. What actually drove it? A body need? An outside reward? Pure interest? The people around you? Each answer points to a different theory, and by the end of this page you will also know why paying someone to do what they already love can make them <em>less</em> motivated.</p>
+
+<ul class="eq">
+  <li>What pushes and pulls us into action: biology, rewards, or the need to grow?</li>
+  <li>Why does a little pressure help performance but too much wreck it?</li>
+  <li>How do hunger and the need to belong drive our behavior?</li>
+</ul>
+
+<figure>
+  <img src="../assets/img/u4-exam-arousal-illustration.jpg" alt="Illustration of three students at exam desks: one bored and yawning, one alert and focused, one panicking" loading="lazy" onerror="this.closest('figure').style.display='none'">
+  <figcaption>Too little arousal, just right, too much. Which student will do best? Hold that thought for the Yerkes-Dodson law.</figcaption>
+</figure>
+
+<div class="box note">
+  <span class="label">How to use this page</span>
+  <p>Read the key terms and sections, work through the <a href="#graph">Graph Lab</a>, try the <a href="#detective">Motivation Sorter</a>, and finish with the <a href="#quiz">Self-Check Quiz</a>. Nothing you click or type is recorded, saved, or sent anywhere.</p>
+</div>
+
+<h2 id="terms"><span class="num">2</span>Key Terms at a Glance</h2>
+
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:32%">Term</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Motivation</td><td>A need or desire that energizes and directs behavior.</td></tr>
+    <tr><td class="term">Instinct</td><td>An innate, typically fixed pattern of behavior in animals in response to certain stimuli.</td></tr>
+    <tr><td class="term">Drive-reduction theory</td><td>A physiological need creates an aroused drive that motivates us to reduce it.</td></tr>
+    <tr><td class="term">Homeostasis</td><td>The body's tendency to maintain a balanced internal state.</td></tr>
+    <tr><td class="term">Arousal theory</td><td>We are motivated to seek an optimal level of arousal, not always to reduce it.</td></tr>
+    <tr><td class="term">Yerkes-Dodson law</td><td>Performance is best at a moderate level of arousal; harder tasks peak at lower arousal.</td></tr>
+    <tr><td class="term">Incentive theory</td><td>External rewards (and threats) pull us toward or away from behaviors.</td></tr>
+    <tr><td class="term">Self-determination theory</td><td>We are motivated to satisfy needs for autonomy, competence, and relatedness, through intrinsic and extrinsic motives.</td></tr>
+    <tr><td class="term">Intrinsic / extrinsic motivation</td><td>Doing something for its own sake / for an external reward or to avoid punishment.</td></tr>
+    <tr><td class="term">Overjustification effect</td><td>An expected reward for an already enjoyable activity can reduce intrinsic motivation.</td></tr>
+    <tr><td class="term">Lewin's motivational conflicts</td><td>Approach-approach, avoidance-avoidance, and approach-avoidance choices that motivate behavior.</td></tr>
+    <tr><td class="term">Sensation-seeking theory</td><td>People differ in how much varied, novel, and intense experience they need.</td></tr>
+    <tr><td class="term">Ghrelin</td><td>A hormone secreted by an empty stomach that increases hunger.</td></tr>
+    <tr><td class="term">Leptin</td><td>A hormone from fat cells that decreases hunger and signals energy stores.</td></tr>
+    <tr><td class="term">Hypothalamus / pituitary gland</td><td>The brain region that regulates hunger, working through the pituitary, the "master gland."</td></tr>
+    <tr><td class="term">Affiliation need (belongingness)</td><td>The need to form and keep close relationships and feel part of a group.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="body"><span class="num">3</span>Needs, Drives, and Arousal</h2>
+
+<h3>Instincts</h3>
+<p>Early psychologists tried to explain behavior with instincts. The CED defines an <span class="term">instinct</span> as an innate, typically fixed pattern of behavior in animals in response to certain stimuli: salmon swimming upstream to spawn, birds building a species-typical nest, a newly hatched sea turtle heading for the water. Many non-human animals clearly act on instinct. <strong>Humans do not seem to show true instinctual behavior</strong>; even infant reflexes like rooting are simpler than a full instinct. Instinct theory also named behaviors more than it explained them, so psychologists moved on.</p>
+
+<h3>Drive-reduction theory</h3>
+<p><span class="term">Drive-reduction theory</span> says a physiological <strong>need</strong> (such as lack of water) creates an aroused, uncomfortable state called a <strong>drive</strong> (thirst), which pushes us to act to reduce it (drinking). The goal is <span class="term">homeostasis</span>, the body's steady internal balance, like a thermostat that switches on the heater when the room gets cold. A runner sweats (loses water), feels thirsty, drinks, and the drive disappears.</p>
+
+<h3>Arousal theory and the Yerkes-Dodson law</h3>
+<p>Drive reduction cannot explain everything. Well-fed monkeys take apart puzzles for no reward. People ride roller coasters and climb mountains, deliberately <em>increasing</em> their arousal. <span class="term">Arousal theory</span> says we seek an <strong>optimal level of arousal</strong>: when bored we look for stimulation, and when overwhelmed we look for calm.</p>
+<p>The <span class="term">Yerkes-Dodson law</span> describes how arousal affects performance. Performance is best at a <strong>moderate</strong> level: too little and you are flat, too much and you choke. The peak shifts with difficulty: <strong>easy tasks peak at higher arousal; difficult tasks peak at lower arousal.</strong> A sprinter can use a lot of adrenaline; a student on a hard calculus exam needs a calmer state. You will graph this in the <a href="#graph">Graph Lab</a>.</p>
+
+<h2 id="mind"><span class="num">4</span>Rewards and the Self</h2>
+
+<h3>Incentive theory</h3>
+<p>Drives <strong>push</strong> us from the inside; incentives <strong>pull</strong> us from the outside. <span class="term">Incentive theory</span> focuses on external rewards and threats: money, grades, praise, the smell of fresh bread, a fine to avoid. Motivation is strongest when a need and an incentive line up, such as being hungry when your favorite meal is in front of you. Incentives are a form of <strong>extrinsic</strong> motivation, and they connect directly to reinforcement in 3.8.</p>
+
+<h3>Self-determination theory</h3>
+<p><span class="term">Self-determination theory</span> (Deci and Ryan) says that beyond physical needs, we are driven to satisfy three psychological needs:</p>
+<ul>
+  <li><strong>Autonomy:</strong> feeling in control of our own choices.</li>
+  <li><strong>Competence:</strong> feeling effective and capable.</li>
+  <li><strong>Relatedness:</strong> feeling connected to others.</li>
+</ul>
+<p>When these needs are met, people tend to act from <span class="term">intrinsic motivation</span>, doing something for its own sake (curiosity, enjoyment, challenge). <span class="term">Extrinsic motivation</span> means doing something for an outside reward or to avoid punishment. Both drive behavior, but intrinsic motivation tends to last longer and produce more creative, persistent effort.</p>
+
+<div class="box key">
+  <span class="label">When rewards backfire: the overjustification effect</span>
+  <p>Maya has always loved drawing. Her parents start paying her five dollars per drawing. Soon she only draws when paid and says it "feels like a job now." The reward gave her an outside reason for drawing, which crowded out her inside reason. This is the <span class="term">overjustification effect</span>. It happens most when the reward is <strong>expected</strong> and given just for doing the activity, not for doing it well. You will look at the classic experiment in the <a href="#graph">Graph Lab</a>.</p>
+</div>
+
+<div class="box note">
+  <span class="label">What about Maslow's pyramid?</span>
+  <p>Abraham Maslow proposed a hierarchy in which physiological and safety needs must be met before belongingness, esteem, and finally self-actualization. It is famous and intuitive, and you met Maslow in 4.4, but it is <strong>not a required term for 4.6</strong>, and research shows the strict bottom-up order does not always hold. Recognize it; do not lean on it in a free response about motivation theories.</p>
+</div>
+
+<h2 id="conflict"><span class="num">5</span>Conflicts and Thrills</h2>
+
+<h3>Lewin's motivational conflicts</h3>
+<p>Kurt Lewin proposed that the choices we face create conflicts we must resolve, and resolving them is a basis of motivation:</p>
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:26%">Conflict</th><th>What it is</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Approach-approach</td><td>Choosing between two <strong>attractive</strong> options</td><td>Two great colleges accept you; two dresses you love, money for one</td></tr>
+    <tr><td class="term">Avoidance-avoidance</td><td>Choosing between two <strong>unattractive</strong> options</td><td>Do the chore you hate or the homework you hate</td></tr>
+    <tr><td class="term">Approach-avoidance</td><td><strong>One</strong> option with both attractive and unattractive features</td><td>Your dream apartment is far over budget; a dream job that means moving far from family</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Approach-avoidance conflicts are often the most stressful, because the same choice pulls you in and pushes you away. (When you weigh two options that <em>each</em> have pros and cons, some textbooks call that a double approach-avoidance conflict, but the CED tests the three above.)</p>
+
+<h3>Sensation-seeking theory</h3>
+<p><span class="term">Sensation-seeking theory</span> (Marvin Zuckerman) says people differ in how much varied, novel, complex, and intense experience they need, and that need drives behavior. The same bungee jump is one person's dream and another's nightmare. The CED names four types:</p>
+<ul>
+  <li><strong>Experience seeking:</strong> craving new sensations through travel, music, art, food, or an unconventional lifestyle.</li>
+  <li><strong>Thrill and adventure seeking:</strong> wanting physically risky, exciting activities like skydiving, surfing big waves, or fast rides.</li>
+  <li><strong>Disinhibition:</strong> seeking stimulation through social excitement and letting loose: wild parties, impulsive fun.</li>
+  <li><strong>Boredom susceptibility:</strong> strong dislike of repetition and routine, and restlessness when things stay the same.</li>
+</ul>
+
+<h2 id="eating"><span class="num">6</span>Hunger and Belonging</h2>
+
+<p>The CED uses eating as its main example of how <strong>physical and mental processes interact</strong> in motivation.</p>
+
+<h3>The physiology of hunger</h3>
+<p>Hunger is not just an empty stomach. The <span class="term">hypothalamus</span> monitors the body's state, including blood sugar (glucose) levels, and regulates hunger and satiety, working through the <span class="term">pituitary gland</span>, the "master gland" that coordinates hormone release. Two hormones push in opposite directions:</p>
+<div class="split">
+  <div class="panel is-tool">
+    <h4>Ghrelin: "go eat"</h4>
+    <p>Secreted by an <strong>empty stomach</strong>. It <strong>increases</strong> appetite and rises before meals. Memory hook: ghrelin makes your stomach <strong>growl</strong>.</p>
+  </div>
+  <div class="panel is-method">
+    <h4>Leptin: "that's enough"</h4>
+    <p>Released by <strong>fat cells</strong>. It <strong>decreases</strong> appetite and signals that the body has enough energy stored. Memory hook: leptin helps you <strong>leave</strong> the table.</p>
+  </div>
+</div>
+
+<h3>External factors</h3>
+<p>We also eat for reasons that have nothing to do with energy. The CED names three: the <strong>presence of food</strong> (a bowl of chips on the table), the <strong>time of day</strong> (eating "because it's noon"), and <strong>social gatherings</strong> around meals (people eat more with others). Portion size, variety, and food cues conditioned through classical conditioning (popcorn smell at the cinema) add to the pull. Culture shapes which foods taste "delicious" in the first place.</p>
+
+<div class="box note">
+  <span class="label">"Hangry" is real</span>
+  <p>In one study, married couples kept a voodoo doll of their spouse for three weeks. On evenings when their blood glucose was lower, they stuck more pins in the doll, and they later acted more aggressively toward their partner in a lab task. Low blood sugar genuinely shortens tempers.</p>
+</div>
+
+<h3>The need to belong</h3>
+<p>The <span class="term">affiliation need</span> (belongingness) is the motivation to form and keep close relationships and feel part of a group. It is adaptive: early humans who stayed in groups survived and reproduced better. The evidence for its power: social acceptance boosts well-being and self-esteem, while <strong>ostracism</strong>, being deliberately excluded or ignored, hurts. In "Cyberball" experiments, even being left out of an online ball-tossing game by strangers lowers mood, and social rejection activates some of the same brain areas as physical pain. Being left out of the group chat really does sting.</p>
+
+<h2 id="graph"><span class="num">7</span>Graph Lab</h2>
+<p>This topic's CED skills include evaluating research design. Each graph comes with questions about variables and design, not just the result.</p>
+
+<div class="widget glab" id="gYD"></div>
+<div class="widget glab" id="gOver"></div>
+<div class="widget glab" id="gHormone"></div>
+
+<h2 id="mixups"><span class="num">8</span>Don't Mix These Up</h2>
+
+<div class="pair">
+  <div class="head">Drive-reduction vs. arousal theory</div>
+  <div class="cols">
+    <div class="col"><h4>Drive-reduction</h4><p>Motivated to <strong>reduce</strong> a need and restore balance.</p><p class="ex">Drinking water after a hot run.</p></div>
+    <div class="col"><h4>Arousal</h4><p>Motivated to reach an <strong>optimal</strong> level of stimulation, which can mean increasing it.</p><p class="ex">A well-fed student who goes looking for a new video game to beat boredom.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> is a biological need being relieved? Drive-reduction. Is someone seeking stimulation with no need to fill? Arousal.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Ghrelin vs. leptin</div>
+  <div class="cols">
+    <div class="col"><h4>Ghrelin</h4><p>From the <strong>stomach</strong>. Hunger <strong>up</strong>.</p></div>
+    <div class="col"><h4>Leptin</h4><p>From <strong>fat cells</strong>. Hunger <strong>down</strong>.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> growl = ghrelin, leave = leptin. Mixing these up is the classic trap.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Approach-avoidance vs. avoidance-avoidance</div>
+  <div class="cols">
+    <div class="col"><h4>Approach-avoidance</h4><p><strong>One</strong> option with good and bad sides.</p><p class="ex">A concert you love that costs a week's pay.</p></div>
+    <div class="col"><h4>Avoidance-avoidance</h4><p><strong>Two</strong> options, both bad.</p><p class="ex">Clean the bathroom or mow the lawn in the rain.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> count the options first, then decide whether each is attractive, unattractive, or mixed.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Incentive theory vs. intrinsic motivation</div>
+  <div class="cols">
+    <div class="col"><h4>Incentive (extrinsic)</h4><p>The reward is <strong>outside</strong> the activity.</p><p class="ex">Practicing piano to win a competition prize.</p></div>
+    <div class="col"><h4>Intrinsic</h4><p>The reward <strong>is</strong> the activity.</p><p class="ex">Practicing piano because playing feels great.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> would the person still do it if every outside reward disappeared? If yes, it is intrinsic.</div>
+</div>
+
+<h2 id="detective"><span class="num">9</span>Motivation Sorter</h2>
+<p>Four rounds. Name the theory, the conflict, the type of sensation seeking, and the hunger signal.</p>
+
+<div class="widget" id="det">
+  <h3>Sort it out <span class="tryit">Try it</span></h3>
+  <div class="tabs" role="tablist"></div>
+  <p class="score" aria-live="polite">Score: <b id="detScore">0</b> / <span id="detTotal">0</span> answered</p>
+  <div id="detCases"></div>
+  <p class="done" id="detDone"></p>
+  <div class="btnrow"><button type="button" id="detReset">Start this round over</button></div>
+</div>
+
+<h2 id="quiz"><span class="num">10</span>Self-Check Quiz</h2>
+<p>Ten AP-style questions. Click an answer to see whether you were right and why. Your score stays on this screen only.</p>
+
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<h2 id="traps"><span class="num">11</span>AP Exam Traps</h2>
+<div class="box warn">
+  <span class="label">Watch for these</span>
+  <ul>
+    <li><strong>Match the theory to the cue:</strong> a need relieved = drive-reduction; seeking stimulation = arousal or sensation seeking; an outside reward pulling = incentive.</li>
+    <li><strong>Yerkes-Dodson is an inverted U,</strong> and harder tasks peak at lower arousal. Never write "more arousal = better performance."</li>
+    <li><strong>Instincts are for non-human animals.</strong> The CED says humans do not seem to show instinctual behavior.</li>
+    <li><strong>Overjustification:</strong> an expected reward undermines existing intrinsic motivation.</li>
+    <li><strong>Ghrelin increases hunger, leptin decreases it,</strong> and the hypothalamus regulates both via the pituitary.</li>
+    <li><strong>Know the four sensation-seeking types</strong> well enough to classify a scenario.</li>
+    <li><strong>Maslow is background,</strong> not a required 4.6 term.</li>
+  </ul>
+</div>
+
+<div class="box note">
+  <span class="label">Connections across the course</span>
+  <p><strong>Topic 4.7:</strong> motivation and emotion are partners; both run on arousal. <strong>Unit 1:</strong> the hypothalamus, pituitary, and endocrine system return as hunger regulators, and the sympathetic nervous system drives arousal. <strong>Topic 3.8:</strong> incentives and extrinsic motivation build on reinforcement. <strong>Topic 3.7:</strong> food cues trigger hunger through classical conditioning. <strong>Topic 4.4:</strong> Maslow's hierarchy. <strong>Unit 5:</strong> belongingness and ostracism connect to stress and well-being.</p>
+</div>
+
+<div class="pagenav">
+  <a href="social-cognitive-and-trait.html"><span class="dir">&larr; Previous</span><span class="t">4.5 Social-Cognitive and Trait Theories</span></a>
+  <a href="emotion.html"><span class="dir">Next &rarr;</span><span class="t">4.7 Emotion</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 4: Social Psychology and Personality. Topic 4.6, aligned to the 2024 Course and Exam Description.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = {
+  reviewHint: 'Review sections 3 to 6, then start the round over.',
+  rounds: [
+    { tab: 'Round 1: Which theory?',
+      options: ['Instinct', 'Drive-reduction', 'Arousal', 'Incentive', 'Intrinsic motivation'],
+      cases: [
+        ['After a hard workout, Jake feels thirsty and drinks water until the thirst is gone.', 1, 'A physiological need created a drive he acted to reduce, restoring homeostasis.'],
+        ['A well-fed cat roams the house exploring every cupboard and box.', 2, 'No need is being relieved; the cat is seeking stimulation to reach an optimal level of arousal.'],
+        ['Lena works extra weekend shifts because the store pays time-and-a-half.', 3, 'An external reward pulls her toward the behavior: incentive theory.'],
+        ['Every spring, a species of bird builds the same style of nest, even if it was raised alone and never saw one built.', 0, 'An innate, fixed pattern in a non-human animal responding to a cue is an instinct.'],
+        ['Tom spends hours building model ships just because he loves the craft, and turns down offers to sell them.', 4, 'He does it for its own sake, not for a reward: intrinsic motivation.'],
+        ['Bored on a long weekend at home, Mei signs up for an escape room with friends.', 2, 'Seeking more stimulation when under-aroused fits arousal theory.']
+      ]},
+    { tab: 'Round 2: Lewin\'s conflicts',
+      options: ['Approach-approach', 'Avoidance-avoidance', 'Approach-avoidance'],
+      cases: [
+        ['Tamara loves two dresses equally but can afford only one.', 0, 'Two attractive options: approach-approach.'],
+        ['You\'re offered your dream apartment, but the rent is far over budget.', 2, 'One option with both a strong pull and a strong drawback: approach-avoidance.'],
+        ['Kai must either clean the garage or rake the leaves before he can go out, and he hates both.', 1, 'Two unattractive options: avoidance-avoidance.'],
+        ['Mary wants to try out for the lead in the play, but she is terrified of singing alone on stage.', 2, 'A single goal that both attracts and repels her: approach-avoidance.'],
+        ['Bob can spend his birthday money on a new game or concert tickets, and he really wants both.', 0, 'Two attractive options: approach-approach.']
+      ]},
+    { tab: 'Round 3: Sensation-seeking type',
+      options: ['Experience seeking', 'Thrill and adventure seeking', 'Disinhibition', 'Boredom susceptibility'],
+      cases: [
+        ['Jun saves up to go skydiving and is already planning a shark-cage dive.', 1, 'Physically risky, exciting activities are thrill and adventure seeking.'],
+        ['Rosa loves trying foods she has never heard of and backpacking to countries few tourists visit.', 0, 'Seeking new sensations through travel and novel experiences is experience seeking.'],
+        ['Kevin gets restless and irritable when every day follows the same routine, and he hates rewatching movies.', 3, 'Strong dislike of repetition and sameness is boredom susceptibility.'],
+        ['Nina loves loud parties where she can let loose and do something unplanned.', 2, 'Seeking stimulation through social excitement and letting go of inhibitions is disinhibition.']
+      ]},
+    { tab: 'Round 4: The hunger signal',
+      options: ['Ghrelin', 'Leptin', 'Hypothalamus', 'External factor'],
+      cases: [
+        ['An hour before lunch, Alex\'s empty stomach releases a hormone and he starts thinking about food.', 0, 'The stomach hormone that increases appetite is ghrelin.'],
+        ['A hormone produced by fat cells signals the brain that the body has plenty of stored energy, so appetite drops.', 1, 'Leptin, from fat cells, decreases appetite.'],
+        ['This brain region monitors blood sugar and hormone levels and works through the pituitary gland to regulate hunger.', 2, 'The hypothalamus regulates hunger and satiety.'],
+        ['Sam is not hungry, but he eats a second plate at a family celebration because everyone else is eating.', 3, 'Eating because of the social setting, not a body need, is an external factor.'],
+        ['Jess eats lunch at noon every day whether she is hungry or not.', 3, 'Time of day is an external factor the CED names.']
+      ]}
+  ],
+  quiz: [
+    ['After a long hike, Rina feels thirsty and drinks until she no longer feels the urge. Her behavior is best explained by:',
+      ['arousal theory', 'drive-reduction theory', 'incentive theory', 'sensation-seeking theory'], 1,
+      'A need (water loss) created a drive (thirst) that she reduced to restore homeostasis.'],
+    ['According to the Yerkes-Dodson law, a student taking a very difficult exam will perform best with:',
+      ['very low arousal', 'a relatively low-to-moderate level of arousal', 'very high arousal', 'arousal has no effect on difficult tasks'], 1,
+      'Performance peaks at moderate arousal, and the optimal level is lower for difficult tasks.', 'fixed'],
+    ['Maya loved drawing, but after her parents began paying her for every drawing, she stopped drawing unless paid. This illustrates:',
+      ['drive-reduction theory', 'the overjustification effect', 'an approach-avoidance conflict', 'boredom susceptibility'], 1,
+      'An expected external reward undermined her existing intrinsic motivation.'],
+    ['Self-determination theory proposes that people are motivated to satisfy needs for:',
+      ['food, water, and shelter', 'autonomy, competence, and relatedness', 'safety, esteem, and self-actualization', 'arousal, novelty, and risk'], 1,
+      'Deci and Ryan named autonomy, competence, and relatedness. The safety, esteem, and self-actualization answer mixes in Maslow\'s levels.'],
+    ['Which statement about instincts is most consistent with the CED?',
+      ['Most human behavior is driven by instincts.', 'Many non-human animals show instincts, but humans do not seem to show instinctual behavior.', 'Instincts are learned through operant conditioning.', 'Instincts explain why people seek optimal arousal.'], 1,
+      'Instincts are innate, fixed patterns typical of animals; humans do not seem to demonstrate them.'],
+    ['Priya has been accepted to her dream university, but attending means moving far from her family. She faces:',
+      ['an approach-approach conflict', 'an avoidance-avoidance conflict', 'an approach-avoidance conflict', 'the overjustification effect'], 2,
+      'One option with both attractive and unattractive features is an approach-avoidance conflict.'],
+    ['Leo dislikes routine, gets restless doing the same thing two days in a row, and constantly switches hobbies. Which type of sensation seeking does this best describe?',
+      ['thrill and adventure seeking', 'disinhibition', 'boredom susceptibility', 'experience seeking'], 2,
+      'Aversion to repetition and routine is boredom susceptibility.'],
+    ['A hormone secreted by an empty stomach that increases hunger is:',
+      ['leptin', 'ghrelin', 'insulin', 'oxytocin'], 1,
+      'Ghrelin rises before meals and increases appetite. Leptin does the opposite.'],
+    ['Which is the best example of an external factor that influences eating?',
+      ['Leptin levels rising after weight gain', 'Eating more at a party because food is everywhere and others are eating', 'Low blood glucose', 'The hypothalamus signaling the pituitary'], 1,
+      'The presence of food and social gatherings are external factors; the other options are physiological.'],
+    ['A researcher randomly assigns students to receive either a promised prize for solving puzzles or no prize, then measures how long they play with the puzzles during free time. The dependent variable is:',
+      ['whether a prize was promised', 'the time spent playing with puzzles during free time', 'random assignment', 'the type of puzzle'], 1,
+      'The DV is the measured outcome: free-time play. The promised prize is the IV.']
+  ]
+};
+
+window.GRAPHS = [
+  { id: 'gYD', title: 'Graph 1: The Yerkes-Dodson curve', tag: 'Read the data',
+    intro: 'Turn the two tasks on and off. Each line shows how performance changes as arousal increases from very calm (0) to panicked (10).',
+    alt: 'Two inverted-U curves of performance by arousal from 0 to 10. The easy task curve peaks at about 92 percent at arousal 6.5. The difficult task curve peaks at about 85 percent at arousal 4 and falls steeply at high arousal.',
+    type: 'line', x: { min: 0, max: 10, ticks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], label: 'Arousal level (0 = very calm, 10 = panicked)' },
+    y: { min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100], label: 'Performance (%)', suffix: '' },
+    series: [
+      { name: 'Easy task', color: 'a', pts: (function () { var a = []; for (var i = 0; i <= 100; i++) { var x = i / 10; a.push([x, Math.round((20 + 72 * Math.exp(-Math.pow(x - 6.5, 2) / 9.7)) * 10) / 10]); } return a; })() },
+      { name: 'Difficult task', color: 'b', dash: true, pts: (function () { var a = []; for (var i = 0; i <= 100; i++) { var x = i / 10; a.push([x, Math.round((10 + 75 * Math.exp(-Math.pow(x - 4, 2) / 6.5)) * 10) / 10]); } return a; })() }
+    ],
+    notes: [[6.5, 97, 'Easy peak'], [4, 90, 'Difficult peak']],
+    note: 'Modeled curves illustrating the Yerkes-Dodson law.',
+    questions: [
+      ['Which conclusion is best supported by the graph?', ['Performance always improves as arousal increases.', 'Performance on both tasks peaks at a moderate level of arousal, and the difficult task peaks at lower arousal.', 'Arousal has no effect on difficult tasks.', 'The easy task peaks at lower arousal than the difficult task.'], 1,
+        'Both curves are inverted Us, and the difficult-task peak sits to the left (lower arousal).'],
+      ['A coach wants a basketball player to sink a tricky, high-pressure free throw. Based on the graph, what should the coach do?', ['Pump the player up to maximum arousal.', 'Help the player calm down to a low-to-moderate arousal level.', 'Make the player as relaxed as possible, near zero arousal.', 'Ignore arousal entirely.'], 1,
+        'A difficult, precise task performs best at a lower-than-average but not minimal arousal level.']
+    ],
+    calcs: [
+      { q: 'A class scored an average of 90 at moderate arousal and 50 at high arousal. By what percentage did performance drop from moderate to high arousal? Round to one decimal place.', ans: 44.4, tol: 0.15, label: 'Percent decrease',
+        work: 'percent change = (90 - 50) / 90 x 100\n               = 40 / 90 x 100\n               = 44.4% decrease' }
+    ]
+  },
+  { id: 'gOver', title: 'Graph 2: The overjustification experiment', tag: 'Evaluate the design',
+    intro: 'Preschoolers who already liked drawing were <strong>randomly assigned</strong> to three conditions. One group was promised a "Good Player" certificate for drawing and received it. One group got the same certificate as a surprise, without being promised it. One group got no certificate. Days later, observers recorded how much of their free-play time each child chose to spend drawing.',
+    alt: 'Bar graph of percent of free time spent drawing. Expected award 8.6 percent. Unexpected award 18.1 percent. No award 16.7 percent.',
+    type: 'bar', cats: ['Expected award', 'Unexpected award', 'No award'],
+    y: { min: 0, max: 20, ticks: [0, 5, 10, 15, 20], label: 'Free time spent drawing', suffix: '%' },
+    series: [{ color: 'c', vals: [8.6, 18.1, 16.7] }],
+    note: 'Approximate values from Lepper, Greene, and Nisbett (1973).',
+    questions: [
+      ['What is the dependent variable?', ['Whether children were promised an award', 'The percentage of free time children spent drawing', 'The age of the children', 'The quality of the drawings'], 1,
+        'The researchers measured free-time drawing; the award condition was manipulated (the IV).'],
+      ['Why was random assignment important here?', ['It made the sample representative of all children.', 'It made the groups similar at the start, so differences in drawing can be attributed to the award condition.', 'It let children choose their favorite group.', 'It guaranteed the results would generalize to adults.'], 1,
+        'Random assignment controls for preexisting differences such as how much each child liked drawing.'],
+      ['Why does the unexpected-award group matter so much to the conclusion?', ['It shows that receiving an award is not the problem; expecting to be rewarded for the activity is.', 'It proves awards always increase motivation.', 'It is the control group.', 'It shows drawing is extrinsically motivated.'], 0,
+        'The surprise group got the same certificate but drew as much as the no-award group. Only the expected reward undermined intrinsic motivation.']
+    ],
+    calcs: [
+      { q: 'How many percentage points less did the expected-award group draw than the no-award group?', ans: 8.1, tol: 0.05, label: 'Percentage points',
+        work: '16.7 - 8.6 = 8.1 percentage points' },
+      { q: 'The expected-award group drew about what percentage <strong>as much</strong> as the no-award group? Round to the nearest whole percent.', ans: 51, tol: 0.6, label: 'Percent',
+        work: '8.6 / 16.7 x 100 = 51.5%, about half as much' }
+    ]
+  },
+  { id: 'gHormone', title: 'Graph 3: Ghrelin across a day', tag: 'Read the data',
+    intro: 'A volunteer\'s ghrelin level was measured from 6 a.m. to 10 p.m. Meals were eaten at 8 a.m., 12:30 p.m., and 7 p.m. (marked on the graph). Leptin is shown for comparison.',
+    alt: 'Line graph of relative hormone levels from hour 6 to hour 22. Ghrelin rises to peaks just before each meal at 8, 12.5, and 19 hours, then drops sharply after eating. Leptin stays fairly flat across the day.',
+    type: 'line', x: { min: 6, max: 22, ticks: [6, 8, 10, 12, 14, 16, 18, 20, 22], label: 'Hour of the day (24-hour clock)' },
+    y: { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], label: 'Relative level' },
+    vlines: [{ x: 8, text: 'Breakfast' }, { x: 12.5, text: 'Lunch' }, { x: 19, text: 'Dinner' }],
+    series: [
+      { name: 'Ghrelin', color: 'b', dots: true, pts: [[6, 62], [7, 75], [8, 82], [9, 40], [10, 38], [11, 52], [12, 70], [12.5, 80], [13.5, 38], [15, 36], [16, 44], [17, 58], [18, 74], [19, 88], [20, 42], [21, 36], [22, 40]] },
+      { name: 'Leptin', color: 'a', dash: true, pts: [[6, 48], [9, 47], [12, 49], [15, 50], [18, 50], [22, 54]] }
+    ],
+    note: 'Modeled data in the shape of published meal-time ghrelin studies.',
+    questions: [
+      ['When is ghrelin highest?', ['Right after each meal', 'Just before each meal', 'At the same level all day', 'Only overnight'], 1,
+        'Ghrelin climbs as the stomach empties and peaks before meals, which is when you feel hungriest.'],
+      ['Which claim is best supported by the graph?', ['Leptin controls minute-to-minute hunger before meals.', 'Ghrelin drops after eating, consistent with its role in increasing short-term appetite.', 'Ghrelin and leptin rise and fall together.', 'Eating raises ghrelin.'], 1,
+        'Ghrelin falls sharply after each meal. Leptin stays fairly steady because it reflects longer-term energy stores.']
+    ],
+    calcs: [
+      { q: 'Ghrelin was 88 just before dinner and 42 an hour later. What was the percentage decrease? Round to one decimal place.', ans: 52.3, tol: 0.15, label: 'Percent decrease',
+        work: 'percent change = (88 - 42) / 88 x 100\n               = 46 / 88 x 100\n               = 52.3% decrease' }
+    ]
+  }
+];
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+<script>
+/* Graph Lab: data-driven charts with data questions and calculation checks.
+   Each page defines window.GRAPHS; nothing is saved or sent anywhere. */
+(function () {
+  var G = window.GRAPHS || [];
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { a: '#0f5c5e', b: '#a35617', c: '#2f5d80', d: '#9c2a2a', e: '#1b6b48', g: '#6b7885' };
+  var LET = ['A', 'B', 'C', 'D'];
+  function S(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function H(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    opts.querySelectorAll('button').forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  G.forEach(function (g) {
+    var box = document.getElementById(g.id);
+    if (!box) return;
+    var h = H('h3'); h.appendChild(document.createTextNode(g.title + ' '));
+    h.appendChild(H('span', 'tryit', g.tag || 'Read the data')); box.appendChild(h);
+    if (g.intro) { var ip = H('p', 'gintro'); ip.innerHTML = g.intro; box.appendChild(ip); }
+
+    var W = 760, HT = g.height || 420, L = 74, R = 26, T = 26, B = 66;
+    var PW = W - L - R, PH = HT - T - B;
+    var tg = H('div', 'gtoggles'); box.appendChild(tg);
+    var svg = S('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + HT, role: 'img' });
+    svg.setAttribute('aria-label', g.alt || g.title);
+    box.appendChild(svg);
+
+    var y = g.y, ymin = y.min || 0;
+    function py(v) { return T + PH - (v - ymin) / (y.max - ymin) * PH; }
+    /* gridlines and y ticks */
+    y.ticks.forEach(function (t) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(t), y2: py(t), stroke: '#dfe4e8', 'stroke-width': 1 }));
+      svg.appendChild(S('text', { x: L - 10, y: py(t) + 4.5, 'text-anchor': 'end', 'class': 'tick' }, (y.fmt ? y.fmt(t) : t) + (y.suffix || '')));
+    });
+    var yl = S('text', { x: 20, y: T + PH / 2, 'text-anchor': 'middle', 'class': 'axlab', transform: 'rotate(-90 20 ' + (T + PH / 2) + ')' }, y.label);
+    svg.appendChild(yl);
+
+    var layers = {};
+    function layer(name) { var gg = S('g', {}); svg.appendChild(gg); layers[name] = gg; return gg; }
+
+    if (g.type === 'bar') {
+      var cats = g.cats, ns = g.series.length, band = PW / cats.length;
+      var bw = Math.min(70, band * 0.72 / ns);
+      cats.forEach(function (c, i) {
+        var cx = L + band * (i + 0.5);
+        var lines = String(c).split('\n');
+        lines.forEach(function (ln, k) {
+          svg.appendChild(S('text', { x: cx, y: T + PH + 22 + k * 16, 'text-anchor': 'middle', 'class': 'tick', style: 'fill:#243c50;font-weight:600' }, ln));
+        });
+      });
+      var vals = layer('vals'); vals.style.display = g.showValues ? '' : 'none';
+      g.series.forEach(function (s, si) {
+        var col = COL[s.color] || s.color;
+        s.vals.forEach(function (v, i) {
+          var x0 = L + band * (i + 0.5) - bw * ns / 2 + bw * si;
+          var r = S('rect', { x: x0 + 2, y: py(v), width: bw - 4, height: py(ymin) - py(v), fill: col, rx: 2 });
+          if (s.hatch) r.setAttribute('fill-opacity', '.55');
+          r.appendChild(S('title', {}, (s.name ? s.name + ', ' : '') + cats[i].replace('\n', ' ') + ': ' + v + (y.suffix || '')));
+          svg.insertBefore(r, vals);
+          vals.appendChild(S('text', { x: x0 + bw / 2, y: py(v) - 7, 'text-anchor': 'middle', 'class': 'vlab', style: 'fill:' + col }, v + (y.suffix || '')));
+        });
+      });
+      if (g.series.length > 1 || g.series[0].name) {
+        g.series.forEach(function (s) {
+          var lab = H('label'); var sw = H('span', 'sw blk'); sw.style.background = COL[s.color] || s.color;
+          if (s.hatch) sw.style.opacity = '.55';
+          lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); lab.style.cursor = 'default';
+          tg.appendChild(lab);
+        });
+      }
+      var vlab = H('label'); var vcb = H('input'); vcb.type = 'checkbox'; vcb.checked = !!g.showValues;
+      vcb.addEventListener('change', function () { vals.style.display = vcb.checked ? '' : 'none'; });
+      vlab.appendChild(vcb); vlab.appendChild(document.createTextNode('Show exact values')); tg.appendChild(vlab);
+    } else {
+      var x = g.x;
+      var px = function (v) { return L + (v - x.min) / (x.max - x.min) * PW; };
+      /* shaded bands (phases) */
+      if (g.bands) {
+        var bl = layer('bands');
+        g.bands.forEach(function (b, i) {
+          bl.appendChild(S('rect', { x: px(b.from), y: T, width: px(b.to) - px(b.from), height: PH, fill: i % 2 ? '#fdf1e6' : '#eef4f4', opacity: .9 }));
+          var lines = b.text.split('\n');
+          lines.forEach(function (ln, k) {
+            bl.appendChild(S('text', { x: (px(b.from) + px(b.to)) / 2, y: T + 16 + k * 14, 'text-anchor': 'middle', 'class': 'band', style: 'fill:' + (i % 2 ? '#8a4a13' : '#0c4749') }, ln));
+          });
+        });
+        bl.style.display = g.bandsHidden ? 'none' : '';
+        svg.insertBefore(bl, svg.firstChild);
+        if (g.bandsHidden) {
+          var blab = H('label'); var bcb = H('input'); bcb.type = 'checkbox';
+          bcb.addEventListener('change', function () { bl.style.display = bcb.checked ? '' : 'none'; });
+          blab.appendChild(bcb); blab.appendChild(document.createTextNode(g.bandsToggle || 'Show labels')); tg.appendChild(blab);
+        }
+      }
+      x.ticks.forEach(function (t) {
+        svg.appendChild(S('line', { x1: px(t), x2: px(t), y1: T + PH, y2: T + PH + 6, stroke: '#5d6b78' }));
+        svg.appendChild(S('text', { x: px(t), y: T + PH + 22, 'text-anchor': 'middle', 'class': 'tick' }, t));
+      });
+      (g.vlines || []).forEach(function (vl) {
+        svg.appendChild(S('line', { x1: px(vl.x), x2: px(vl.x), y1: T, y2: T + PH, stroke: '#a35617', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+        svg.appendChild(S('text', { x: px(vl.x) + 6, y: T + 14, 'text-anchor': 'start', 'class': 'note', style: 'fill:#a35617' }, vl.text));
+      });
+      g.series.forEach(function (s) {
+        var col = COL[s.color] || s.color;
+        var sg = S('g', {});
+        var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' ');
+        var path = S('path', { d: d, fill: 'none', stroke: col, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        if (s.dash) path.setAttribute('stroke-dasharray', '9 6');
+        path.appendChild(S('title', {}, s.name));
+        sg.appendChild(path);
+        if (s.dots) s.pts.forEach(function (p) {
+          var c = S('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.5, fill: col });
+          c.appendChild(S('title', {}, s.name + ': ' + (x.pre || '') + p[0] + ', ' + p[1] + (y.suffix || '')));
+          sg.appendChild(c);
+        });
+        (s.ticks || []).forEach(function (p) { /* reinforcement hash marks */
+          sg.appendChild(S('line', { x1: px(p[0]) - 6, y1: py(p[1]) + 6, x2: px(p[0]) + 6, y2: py(p[1]) - 6, stroke: col, 'stroke-width': 2.2 }));
+        });
+        if (s.label) {
+          sg.appendChild(S('text', { x: px(s.label[0]), y: py(s.label[1]), 'text-anchor': s.label[2] || 'start', 'class': 'vlab', style: 'fill:' + col + ';font-size:14px' }, s.label[3] || s.name));
+        }
+        svg.appendChild(sg);
+        if (s.toggle !== false) {
+          var lab = H('label'); var cb = H('input'); cb.type = 'checkbox'; cb.checked = !s.hidden;
+          sg.style.display = s.hidden ? 'none' : '';
+          cb.addEventListener('change', function () { sg.style.display = cb.checked ? '' : 'none'; });
+          var sw = H('span', 'sw' + (s.dash ? ' dash' : '')); sw.style.color = col;
+          lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); tg.appendChild(lab);
+        }
+      });
+      (g.notes || []).forEach(function (n) {
+        svg.appendChild(S('text', { x: px(n[0]), y: py(n[1]), 'text-anchor': n[3] || 'middle', 'class': 'note', style: 'fill:#243c50' }, n[2]));
+      });
+    }
+    (g.hlines || []).forEach(function (hl) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(hl.y), y2: py(hl.y), stroke: '#9c2a2a', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+      svg.appendChild(S('text', { x: L + PW - 4, y: py(hl.y) - 7, 'text-anchor': 'end', 'class': 'note', style: 'fill:#9c2a2a;paint-order:stroke;stroke:#fff;stroke-width:5px' }, hl.text));
+    });
+    /* axes */
+    svg.appendChild(S('line', { x1: L, x2: L + PW, y1: T + PH, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    svg.appendChild(S('line', { x1: L, x2: L, y1: T, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    if (g.x && g.x.label) svg.appendChild(S('text', { x: L + PW / 2, y: HT - 12, 'text-anchor': 'middle', 'class': 'axlab' }, g.x.label));
+    if (!tg.childNodes.length) tg.style.display = 'none';
+
+    if (g.note) box.appendChild(H('p', 'gnote', g.note));
+
+    /* optional data table */
+    if (g.table) {
+      var det = H('details', 'gtable'); var sm = H('summary', '', 'Show the data as a table'); det.appendChild(sm);
+      var tb = H('table'); var th = H('thead'); var tr = H('tr');
+      g.table[0].forEach(function (c) { tr.appendChild(H('th', '', c)); }); th.appendChild(tr); tb.appendChild(th);
+      var bd = H('tbody');
+      g.table.slice(1).forEach(function (row) { var r = H('tr'); row.forEach(function (c) { r.appendChild(H('td', '', String(c))); }); bd.appendChild(r); });
+      tb.appendChild(bd); det.appendChild(tb); box.appendChild(det);
+    }
+
+    /* data questions */
+    if (g.questions && g.questions.length) {
+      box.appendChild(H('p', 'gsub', 'What does the graph show?'));
+      g.questions.forEach(function (q, i) {
+        var d = H('div', 'case');
+        d.appendChild(H('span', 'cnum', 'Data question ' + (i + 1)));
+        var p = H('p', 'ctext'); p.textContent = q[0]; d.appendChild(p);
+        var opts = H('div', 'opts stack'); var fb = H('div', 'fb'); fb.setAttribute('aria-live', 'polite');
+        q[1].forEach(function (txt, j) {
+          var b = H('button'); b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            markChoice(opts, fb, j, q[2], j === q[2] ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+          });
+          opts.appendChild(b);
+        });
+        d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
+      });
+    }
+
+    /* calculations */
+    if (g.calcs && g.calcs.length) {
+      box.appendChild(H('p', 'gsub', 'Run the numbers'));
+      var cw = H('div', 'gcalc'); box.appendChild(cw);
+      g.calcs.forEach(function (c, i) {
+        var d = H('div', 'calc');
+        var p = H('p', 'cprompt'); p.innerHTML = c.q; d.appendChild(p);
+        var row = H('div', 'crow');
+        var f = H('div', 'field'); var lb = H('label', '', c.label || 'Your answer');
+        var inp = H('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        lb.htmlFor = inp.id = g.id + 'c' + i; f.appendChild(lb); f.appendChild(inp); row.appendChild(f);
+        var chk = H('button', 'primary', 'Check'); chk.type = 'button';
+        var sw = H('button', '', 'Show the work'); sw.type = 'button';
+        row.appendChild(chk); row.appendChild(sw); d.appendChild(row);
+        var msg = H('p', 'cmsg'); msg.setAttribute('aria-live', 'polite'); d.appendChild(msg);
+        var wk = H('div', 'worked'); wk.textContent = c.work; d.appendChild(wk);
+        function check() {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v)) { msg.className = 'cmsg bad'; msg.textContent = 'Enter a number first.'; return; }
+          var ok = Math.abs(v - c.ans) <= (c.tol === undefined ? 0.05 : c.tol);
+          inp.className = ok ? 'ok' : 'bad';
+          msg.className = 'cmsg ' + (ok ? 'ok' : 'bad');
+          msg.textContent = ok ? 'Correct. ' + (c.after || '') : 'Not yet. Check your setup and try again, or open the work.';
+        }
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        sw.addEventListener('click', function () {
+          var o = wk.classList.toggle('open'); sw.textContent = o ? 'Hide the work' : 'Show the work';
+        });
+        cw.appendChild(d);
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

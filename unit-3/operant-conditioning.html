@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>3.8 Operant Conditioning | AP Psychology</title>
+<style><style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 3</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">3.8 Operant Conditioning</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Operant Conditioning</h1>
+    <p class="tag">Why you keep checking a phone that rarely buzzes</p>
+    <p class="meta">AP Psychology &bull; Unit 3: Development and Learning &bull; CED Topic 3.8</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <ul>
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#terms">Key Terms</a></li>
+    <li><a href="#basics">Consequences Shape Behavior</a></li>
+    <li><a href="#four">The Four Consequences</a></li>
+    <li><a href="#punish">Punishment and Control</a></li>
+    <li><a href="#schedules">Schedules</a></li>
+    <li><a href="#graph">Graph Lab</a></li>
+    <li><a href="#limits">Limits and Contrasts</a></li>
+    <li><a href="#mixups">Don't Mix These Up</a></li>
+    <li><a href="#detective">Consequence Sorter</a></li>
+    <li><a href="#quiz">Self-Check Quiz</a></li>
+    <li><a href="#traps">AP Exam Traps</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<h2 id="start"><span class="num">1</span>Start Here</h2>
+
+<p class="lede">Imagine two slot machines. One pays out the same small amount on every single pull. The other pays nothing most of the time, then, at random, pays big. Which one keeps people in their seats for hours? Classical conditioning (3.7) explained reflexes. This topic explains <strong>choices</strong>: behavior we do on purpose, and how its consequences make us do it again or give it up.</p>
+
+<ul class="eq">
+  <li>Why do we repeat some behaviors and quit others?</li>
+  <li>Why is an unpredictable reward more addictive than a guaranteed one?</li>
+  <li>Does punishment actually change behavior, or just hide it?</li>
+</ul>
+
+<div class="box note">
+  <span class="label">How to use this page</span>
+  <p>Read the key terms and the sections, work through the <a href="#graph">Graph Lab</a> (it practices the data skills the AP exam tests), try the <a href="#detective">Consequence Sorter</a>, and finish with the <a href="#quiz">Self-Check Quiz</a>. Nothing you click or type is recorded, saved, or sent anywhere.</p>
+</div>
+
+<h2 id="terms"><span class="num">2</span>Key Terms at a Glance</h2>
+
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:32%">Term</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Operant conditioning</td><td>Learning to associate a behavior with its consequence. Reinforced behavior becomes more likely; punished behavior becomes less likely.</td></tr>
+    <tr><td class="term">Law of effect</td><td>Thorndike's principle: behaviors followed by favorable consequences are repeated; behaviors followed by unfavorable consequences are not.</td></tr>
+    <tr><td class="term">Operant chamber</td><td>Skinner's box: a chamber with a bar or key an animal presses for food or water, with a device that records every response.</td></tr>
+    <tr><td class="term">Reinforcement</td><td>Any consequence that <strong>increases</strong> the behavior it follows.</td></tr>
+    <tr><td class="term">Punishment</td><td>Any consequence that <strong>decreases</strong> the behavior it follows.</td></tr>
+    <tr><td class="term">Positive / negative</td><td>Positive means a stimulus is <strong>added</strong>. Negative means a stimulus is <strong>removed</strong>. Not good and bad.</td></tr>
+    <tr><td class="term">Primary reinforcer</td><td>Satisfies a biological need with no learning required: food, water, warmth.</td></tr>
+    <tr><td class="term">Secondary reinforcer</td><td>Gains its power through learned association: money, grades, points, tokens.</td></tr>
+    <tr><td class="term">Shaping</td><td>Reinforcing successive approximations, steps that come closer and closer to a target behavior.</td></tr>
+    <tr><td class="term">Discriminative stimulus</td><td>A cue that signals reinforcement is available, telling the learner when a behavior will pay off.</td></tr>
+    <tr><td class="term">Reinforcement generalization / discrimination</td><td>Responding to cues similar to the reinforced one / responding only to the cue that actually signals reinforcement.</td></tr>
+    <tr><td class="term">Instinctive drift</td><td>Trained behavior drifting back toward an animal's natural, instinctive behavior. Only some behaviors can be shaped.</td></tr>
+    <tr><td class="term">Superstitious behavior</td><td>A behavior that gets strengthened because a reinforcer happened to follow it, even though the behavior did not cause the reinforcer.</td></tr>
+    <tr><td class="term">Learned helplessness</td><td>Giving up after learning that you have no control over aversive events, even when escape later becomes possible.</td></tr>
+    <tr><td class="term">Continuous / partial reinforcement</td><td>Reinforcing every correct response / reinforcing only some responses.</td></tr>
+    <tr><td class="term">Ratio / interval schedules</td><td>Partial schedules based on the <strong>number</strong> of responses / the <strong>time</strong> that has passed. Each can be fixed or variable.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="basics"><span class="num">3</span>Consequences Shape Behavior</h2>
+
+<p>In <span class="term">operant conditioning</span>, the learner is <strong>active</strong>. "Operant" means behavior that operates on the environment to produce a consequence. A student studies and earns an A. A dog sits and gets a treat. A driver speeds and gets a ticket. What happens <em>after</em> the behavior decides whether it happens again.</p>
+
+<h3>Thorndike's law of effect</h3>
+<p>Edward Thorndike put hungry cats in puzzle boxes with food outside. At first the cats scratched and pushed at random until one accidentally hit the latch. With each trial, the useless moves dropped out and the cats escaped faster. Thorndike summed it up as the <span class="term">law of effect</span>: behaviors followed by favorable consequences become more likely, and behaviors followed by unfavorable consequences become less likely. Everything else in this topic is built on that one idea.</p>
+
+<h3>Skinner and the operant chamber</h3>
+<p>B.F. Skinner turned the law of effect into a full science of behavior. His <span class="term">operant chamber</span> (the "Skinner box") held a bar or key an animal could press to get food or water, plus a device that recorded every single response. That record, the <strong>cumulative record</strong>, is the graph you will read in the <a href="#graph">Graph Lab</a>. Skinner went further than most: he argued that free will is an illusion and that consequences, not choices, explain behavior. That claim was controversial then and still is.</p>
+
+<figure>
+  <img src="../assets/img/u3-operant-chamber-illustration.jpg" alt="Illustration of a white rat in a metal operant chamber pressing a lever while a food pellet drops into a tray" loading="lazy" onerror="this.closest('figure').style.display='none'">
+  <figcaption>An operant chamber. Every lever press is recorded, and the experimenter controls exactly when food arrives.</figcaption>
+</figure>
+
+<h3>Shaping</h3>
+<p>Rats do not press bars on their own, so how do you get the first press to reinforce? <span class="term">Shaping</span>: reinforce <strong>successive approximations</strong>. Reward the rat for facing the bar, then only for moving toward it, then only for touching it, then only for pressing it. Animal trainers, coaches, and music teachers all shape. Teaching a dog to roll over works the same way: reward lying down, then leaning to one side, then a half roll, then the full roll.</p>
+
+<h3>Discriminative stimuli</h3>
+<p>A <span class="term">discriminative stimulus</span> is a cue that tells you <em>when</em> a behavior will pay off. An "Open" sign tells you that pushing the door will work. A lit-up phone screen signals that checking it might be rewarded. The behavior is the same; the cue tells you when to do it. Learning to respond only to the cue that really signals reinforcement is <span class="term">reinforcement discrimination</span>; responding to similar cues too is <span class="term">reinforcement generalization</span>. A toddler praised for saying "dada" to Dad may call every man "dada" (generalization) before learning to save it for Dad alone (discrimination).</p>
+
+<h2 id="four"><span class="num">4</span>The Four Consequences</h2>
+
+<div class="box warn">
+  <span class="label">Positive and negative are not good and bad</span>
+  <p>In behaviorism the words are math, not emotion. <strong>Positive = add</strong> a stimulus. <strong>Negative = remove</strong> a stimulus. <strong>Reinforcement always strengthens</strong> behavior and <strong>punishment always weakens</strong> it. So negative reinforcement still makes a behavior <em>more</em> likely, by taking away something unpleasant. This is the most tested confusion in the unit.</p>
+</div>
+
+<figure class="diagram">
+<svg class="dg" viewBox="0 0 620 360" role="img" aria-labelledby="q4-t q4-d"><title id="q4-t">The four consequences of operant conditioning</title><desc id="q4-d">A two by two grid. Columns: add a stimulus (positive) and remove a stimulus (negative). Rows: behavior increases (reinforcement) and behavior decreases (punishment). Positive reinforcement adds something pleasant, such as praise. Negative reinforcement removes something unpleasant, such as buckling a seatbelt to stop the beeping. Positive punishment adds something unpleasant, such as a speeding ticket. Negative punishment removes something pleasant, such as losing phone privileges.</desc>
+<text class="lab" x="270" y="22" text-anchor="middle">ADD A STIMULUS (+)</text>
+<text class="lab" x="500" y="22" text-anchor="middle">REMOVE A STIMULUS (&#8722;)</text>
+<text class="lab" x="70" y="108" text-anchor="middle">BEHAVIOR</text><text class="lab" x="70" y="124" text-anchor="middle">INCREASES</text><text class="ts" x="70" y="144" text-anchor="middle">reinforcement</text>
+<text class="lab" x="70" y="262" text-anchor="middle">BEHAVIOR</text><text class="lab" x="70" y="278" text-anchor="middle">DECREASES</text><text class="ts" x="70" y="298" text-anchor="middle">punishment</text>
+<rect class="out" x="155" y="36" width="230" height="150" rx="4"/>
+<text class="tb" x="270" y="72" text-anchor="middle">Positive reinforcement</text>
+<text class="ts" x="270" y="98" text-anchor="middle">Add something pleasant</text>
+<text class="t" x="270" y="132" text-anchor="middle">Praise for a good answer</text>
+<text class="t" x="270" y="156" text-anchor="middle">A paycheck, a treat</text>
+<rect class="start" x="385" y="36" width="230" height="150" rx="4"/>
+<text class="tb" x="500" y="72" text-anchor="middle">Negative reinforcement</text>
+<text class="ts" x="500" y="98" text-anchor="middle">Remove something unpleasant</text>
+<text class="t" x="500" y="132" text-anchor="middle">Buckle up to stop the beep</text>
+<text class="t" x="500" y="156" text-anchor="middle">Aspirin ends a headache</text>
+<rect class="warm" x="155" y="186" width="230" height="150" rx="4"/>
+<text class="tb" x="270" y="222" text-anchor="middle">Positive punishment</text>
+<text class="ts" x="270" y="248" text-anchor="middle">Add something unpleasant</text>
+<text class="t" x="270" y="282" text-anchor="middle">A speeding ticket</text>
+<text class="t" x="270" y="306" text-anchor="middle">Extra chores, a scolding</text>
+<rect class="bad" x="385" y="186" width="230" height="150" rx="4"/>
+<text class="tb" x="500" y="222" text-anchor="middle">Negative punishment</text>
+<text class="ts" x="500" y="248" text-anchor="middle">Remove something pleasant</text>
+<text class="t" x="500" y="282" text-anchor="middle">Phone taken away</text>
+<text class="t" x="500" y="306" text-anchor="middle">Time-out, grounded</text>
+</svg>
+<figcaption>Two questions decide every scenario. First: did the behavior go up (reinforcement) or down (punishment)? Second: was something added (positive) or taken away (negative)?</figcaption>
+</figure>
+
+<div class="box key">
+  <span class="label">Worked example: the two-step method</span>
+  <p>Troy buckles his seatbelt to stop the car's beeping, and now he buckles up every time. <strong>Step 1:</strong> buckling increased, so it is reinforcement. <strong>Step 2:</strong> the beep was removed, so it is negative. Answer: <strong>negative reinforcement</strong>.</p>
+  <p>Maria's boss takes away the radio at her desk after she misses her sales quota, and she stops underperforming. <strong>Step 1:</strong> underperforming decreased, so it is punishment. <strong>Step 2:</strong> the radio was removed. Answer: <strong>negative punishment</strong>.</p>
+</div>
+
+<h3>Primary and secondary reinforcers</h3>
+<p>A <span class="term">primary reinforcer</span> works without any learning because it meets a biological need: food when hungry, water when thirsty, warmth when cold. A <span class="term">secondary reinforcer</span> (conditioned reinforcer) is worthless on its own until it is linked with primary reinforcers. Money is the ultimate example; so are grades, airline miles, and in-game currency. A <strong>token economy</strong> runs on secondary reinforcers: desired behaviors earn points or tokens that can be traded for real rewards, a system used in classrooms, hospitals, and behavior therapy (Unit 5).</p>
+
+<h2 id="punish"><span class="num">5</span>Punishment, Superstition, and Control</h2>
+
+<h3>The trouble with punishment</h3>
+<p>Punishment can stop a behavior quickly, but research flags real drawbacks:</p>
+<ul>
+  <li>It <strong>suppresses</strong> behavior rather than erasing it. The behavior often returns when the punisher is not around.</li>
+  <li>It teaches what <strong>not</strong> to do, not what to do instead.</li>
+  <li>It can trigger fear, aggression, and avoidance of the person who punishes.</li>
+</ul>
+<p>Reinforcing a desired alternative behavior usually works better and lasts longer. A teacher who praises students for raising hands gets fewer shout-outs than one who only scolds shout-outs.</p>
+
+<h3>Superstitious behavior</h3>
+<p>Reinforcement does not check whether a behavior actually caused the reward. In a classic study, Skinner fed hungry pigeons on a timer, no matter what they did. Many birds developed odd rituals, such as turning in circles or bobbing their heads, because those moves happened to come right before the food. That is <span class="term">superstitious behavior</span>: a consequence reinforces an unrelated behavior. A pitcher who wore red socks during a winning streak and now refuses to wash them is showing the same thing.</p>
+
+<h3>Learned helplessness</h3>
+<p>Martin Seligman gave some dogs shocks they could not escape. Later, placed in a box where they could easily jump a low barrier to avoid shock, those dogs lay down and took it. Dogs that had been able to escape earlier jumped right away. This is <span class="term">learned helplessness</span>: after learning that nothing you do controls an aversive outcome, you stop trying, even when control becomes possible. A student who fails math test after test despite studying may stop studying entirely ("there's no point, I'm just bad at math") even when extra help is offered. Learned helplessness is a key bridge to depression in Unit 5.</p>
+
+<div class="box note">
+  <span class="label">Ethics check</span>
+  <p>Seligman's shock studies on dogs would face hard questions today about whether the knowledge gained justified the animals' suffering. The AP exam can ask you to evaluate a study's ethics, so practice naming the specific concern (harm to participants, no way to withdraw) rather than just saying "it was unethical."</p>
+</div>
+
+<h2 id="schedules"><span class="num">6</span>Schedules of Reinforcement</h2>
+
+<p>It is not just <em>whether</em> you reinforce. It is <em>when</em> and <em>how often</em>. With <span class="term">continuous reinforcement</span>, every correct response is reinforced: learning is fast, but the behavior also extinguishes fast once rewards stop. With <span class="term">partial (intermittent) reinforcement</span>, only some responses are reinforced: learning is slower, but the behavior is far more <strong>resistant to extinction</strong>. That is why occasional payoffs (texts back, likes, slot machines) are so sticky.</p>
+
+<p>Two questions name any partial schedule:</p>
+<ul>
+  <li>Is it based on the <strong>number of responses</strong> (ratio) or on <strong>time</strong> (interval)?</li>
+  <li>Is it <strong>predictable</strong> (fixed) or <strong>unpredictable</strong> (variable)?</li>
+</ul>
+
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:22%">Schedule</th><th>Reinforcement comes after...</th><th>Real examples</th><th>Typical pattern</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Fixed-ratio (FR)</td><td>a set number of responses</td><td>Free coffee after 10 stamps; pay per 10 items made</td><td>High rate, brief pause after each reward</td></tr>
+    <tr><td class="term">Variable-ratio (VR)</td><td>an unpredictable number of responses</td><td>Slot machines, loot boxes, fishing, sales calls</td><td>Highest, steadiest rate; hardest to extinguish</td></tr>
+    <tr><td class="term">Fixed-interval (FI)</td><td>the first response after a set time</td><td>A weekly quiz; checking the oven near the timer</td><td>"Scalloped": slow after reward, fast as the time nears</td></tr>
+    <tr><td class="term">Variable-interval (VI)</td><td>the first response after an unpredictable time</td><td>Pop quizzes; checking for a text that could come anytime</td><td>Slow, steady rate</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box key">
+  <span class="label">Memory hook</span>
+  <p><strong>Ratio beats interval for speed</strong>: when the reward depends on how much you do, you do more. <strong>Variable beats fixed for persistence</strong>: when you cannot predict the next reward, the next try might always be the one. Put them together and <strong>variable-ratio</strong> is the most powerful schedule of all. Note that a paycheck every two weeks is not truly a fixed-interval schedule, because you have to keep working the whole time, not just respond once when payday arrives.</p>
+</div>
+
+<h2 id="graph"><span class="num">7</span>Graph Lab</h2>
+<p>The CED says each schedule produces a distinctive pattern on a graph, and the exam expects you to read it. In a <strong>cumulative record</strong>, the line can only go up or stay flat: every response nudges it upward. So the <strong>steepness</strong> of the line is the response rate. A flat stretch means the animal stopped responding. The small diagonal hash marks show the moments reinforcement was delivered.</p>
+
+<div class="widget glab" id="gSched"></div>
+<div class="widget glab" id="gExt"></div>
+<div class="widget glab" id="gShape"></div>
+
+<h2 id="limits"><span class="num">8</span>Limits and Contrasts</h2>
+
+<h3>Biology sets limits: instinctive drift</h3>
+<p>Keller and Marian Breland, two of Skinner's students, trained thousands of animals for shows and ads. They tried to train raccoons to drop coins into a piggy bank for food. The raccoons learned, then started rubbing the coins together and dipping them in and out of the bank, the way raccoons wash food, even though it delayed their reward. Trained behavior had drifted back toward instinct: <span class="term">instinctive drift</span>. Only certain behaviors can be shaped, and biology decides which. It is the operant cousin of biological preparedness in 3.7.</p>
+
+<h3>Classical vs. operant</h3>
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:24%"></th><th>Classical conditioning (3.7)</th><th>Operant conditioning (3.8)</th></tr></thead>
+  <tbody>
+    <tr><td class="term">What gets linked</td><td>Two stimuli (CS and US)</td><td>A behavior and its consequence</td></tr>
+    <tr><td class="term">The response</td><td>Automatic, involuntary (salivating, flinching)</td><td>Voluntary, chosen (pressing, studying)</td></tr>
+    <tr><td class="term">The learner</td><td>Passive: reacts to a signal</td><td>Active: operates on the environment</td></tr>
+    <tr><td class="term">Timing</td><td>The CS comes <strong>before</strong> the response</td><td>The consequence comes <strong>after</strong> the behavior</td></tr>
+    <tr><td class="term">Shared ideas</td><td colspan="2">Both show acquisition, extinction, generalization, discrimination, and biological limits.</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Fast test:</strong> did the subject <em>do</em> something to earn an outcome (operant), or just <em>react</em> to a signal (classical)?</p>
+
+<h2 id="mixups"><span class="num">9</span>Don't Mix These Up</h2>
+
+<div class="pair">
+  <div class="head">Negative reinforcement vs. punishment</div>
+  <div class="cols">
+    <div class="col"><h4>Negative reinforcement</h4><p>Remove something unpleasant. Behavior <strong>increases</strong>.</p><p class="ex">You take aspirin, the headache goes away, and you reach for aspirin next time.</p></div>
+    <div class="col"><h4>Punishment (either kind)</h4><p>Behavior <strong>decreases</strong>.</p><p class="ex">You touch a hot pan, get burned, and stop touching hot pans.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> ask what happened to the behavior first. If it went up, it cannot be punishment, no matter how unpleasant the situation sounds.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Positive punishment vs. negative punishment</div>
+  <div class="cols">
+    <div class="col"><h4>Positive punishment</h4><p>Add something unpleasant.</p><p class="ex">Extra laps for showing up late to practice.</p></div>
+    <div class="col"><h4>Negative punishment</h4><p>Take away something pleasant.</p><p class="ex">Losing the car keys for a weekend.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> look for what was given (a ticket, a chore, a scolding) versus what was taken (a phone, a privilege, game time).</div>
+</div>
+
+<div class="pair">
+  <div class="head">Ratio vs. interval</div>
+  <div class="cols">
+    <div class="col"><h4>Ratio</h4><p>Based on <strong>count</strong>: how many responses.</p><p class="ex">Every 8th sandwich free; a slot machine paying after a random number of pulls.</p></div>
+    <div class="col"><h4>Interval</h4><p>Based on <strong>time</strong>: how long since the last reward.</p><p class="ex">A weekly quiz; a pop quiz that could come any day.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> if doing it more often gets the reward sooner, it is ratio. If you have to wait no matter how much you do, it is interval.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Discriminative stimulus (3.8) vs. conditioned stimulus (3.7)</div>
+  <div class="cols">
+    <div class="col"><h4>Discriminative stimulus</h4><p>Signals that a <strong>voluntary behavior</strong> will now be reinforced.</p><p class="ex">The "Open" sign tells you pushing the door will work.</p></div>
+    <div class="col"><h4>Conditioned stimulus</h4><p>Triggers an <strong>automatic response</strong> on its own.</p><p class="ex">The dentist's drill sound makes your stomach clench.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> does the cue set the occasion for a choice, or does it produce a reflex?</div>
+</div>
+
+<div class="pair">
+  <div class="head">Shaping vs. superstitious behavior</div>
+  <div class="cols">
+    <div class="col"><h4>Shaping</h4><p>Reinforcement is <strong>deliberately</strong> tied to steps toward a target.</p></div>
+    <div class="col"><h4>Superstitious behavior</h4><p>Reinforcement <strong>accidentally</strong> follows a behavior that did not cause it.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> did the behavior actually produce the reward? If not, it is superstition.</div>
+</div>
+
+<h2 id="detective"><span class="num">10</span>Consequence Sorter</h2>
+<p>Four rounds. Name the consequence, name the schedule, name the concept, then decide classical or operant.</p>
+
+<div class="widget" id="det">
+  <h3>Sort it out <span class="tryit">Try it</span></h3>
+  <div class="tabs" role="tablist"></div>
+  <p class="score" aria-live="polite">Score: <b id="detScore">0</b> / <span id="detTotal">0</span> answered</p>
+  <div id="detCases"></div>
+  <p class="done" id="detDone"></p>
+  <div class="btnrow"><button type="button" id="detReset">Start this round over</button></div>
+</div>
+
+<h2 id="quiz"><span class="num">11</span>Self-Check Quiz</h2>
+<p>Ten AP-style questions. Click an answer to see whether you were right and why. Your score stays on this screen only.</p>
+
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<h2 id="traps"><span class="num">12</span>AP Exam Traps</h2>
+<div class="box warn">
+  <span class="label">Watch for these</span>
+  <ul>
+    <li><strong>Negative reinforcement is not punishment.</strong> It increases behavior by removing something unpleasant.</li>
+    <li><strong>Two-step every scenario:</strong> did the behavior go up or down, then was something added or removed?</li>
+    <li><strong>Ratio = number, interval = time.</strong> Variable schedules resist extinction best; variable-ratio is the strongest.</li>
+    <li><strong>Read the cumulative record by its slope.</strong> Steepest and unbroken = VR; steps with pauses = FR; scallops = FI; gentle and steady = VI.</li>
+    <li><strong>Partial reinforcement is slower to learn but harder to extinguish</strong> than continuous reinforcement.</li>
+    <li><strong>Discriminative stimulus is not a conditioned stimulus.</strong> One cues a choice; the other triggers a reflex.</li>
+    <li><strong>On free response, apply the term to the scenario.</strong> Name the reinforcer and the behavior it strengthened, not just the definition.</li>
+  </ul>
+</div>
+
+<div class="box note">
+  <span class="label">Connections across the course</span>
+  <p><strong>Topic 3.7:</strong> classical conditioning is the involuntary sibling of today's voluntary learning. <strong>Topic 3.9:</strong> latent learning and observational learning show consequences are not the whole story. <strong>Unit 1:</strong> reinforcement runs on the brain's dopamine reward pathway, the same system involved in addiction. <strong>Topic 4.6:</strong> extrinsic motivation and incentives build on reinforcement, and the overjustification effect shows rewards can backfire. <strong>Unit 5:</strong> learned helplessness links to depression, and token economies are real behavior therapies.</p>
+</div>
+
+<div class="pagenav">
+  <a href="classical-conditioning.html"><span class="dir">&larr; Previous</span><span class="t">3.7 Classical Conditioning</span></a>
+  <a href="social-cognitive-learning.html"><span class="dir">Next &rarr;</span><span class="t">3.9 Social, Cognitive, and Neurological Factors</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 3: Development and Learning. Topic 3.8, aligned to the 2024 Course and Exam Description.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = {
+  reviewHint: 'Review sections 4 to 6, then start the round over.',
+  rounds: [
+    { tab: 'Round 1: Name the consequence',
+      options: ['Positive reinforcement', 'Negative reinforcement', 'Positive punishment', 'Negative punishment'],
+      cases: [
+        ['Troy buckles his seatbelt to stop the car\'s beeping. Now he buckles up every time he gets in.', 1, 'Buckling increased (reinforcement) because an annoying beep was removed (negative).'],
+        ['Mei gets a sticker every time she finishes her reading log, and she starts finishing it every night.', 0, 'The behavior increased and something pleasant was added: positive reinforcement.'],
+        ['Jack talks back to his mom and loses video game time for the week. He talks back less.', 3, 'The behavior decreased and something pleasant was taken away: negative punishment.'],
+        ['A driver gets a speeding ticket on the highway and slows down after that.', 2, 'Speeding decreased and something unpleasant (a fine) was added: positive punishment.'],
+        ['Ana cleans her room to make her parents stop nagging her. She now cleans as soon as the nagging starts.', 1, 'Cleaning increased because the nagging was removed: negative reinforcement. Unpleasant does not mean punishment.'],
+        ['Kai shows up late to practice and has to run extra laps. He starts arriving on time.', 2, 'Being late decreased because laps were added: positive punishment.'],
+        ['Mr. Lin takes away a student\'s phone for the period after she texts in class. She texts less.', 3, 'Texting decreased because a pleasant item was removed: negative punishment.'],
+        ['Bob takes an antacid when his stomach burns. The burning stops, and he keeps antacids in his bag now.', 1, 'Taking antacids increased because the burning was removed: negative reinforcement.']
+      ]},
+    { tab: 'Round 2: Name the schedule',
+      options: ['Continuous', 'Fixed-ratio', 'Variable-ratio', 'Fixed-interval', 'Variable-interval'],
+      cases: [
+        ['Every pull of the slot machine lever has some chance of paying out.', 2, 'Reward after an unpredictable number of responses: variable-ratio, the most persistent schedule.'],
+        ['A coffee shop gives a free drink after every 10 stamps.', 1, 'A set number of purchases: fixed-ratio.'],
+        ['Ms. Chen gives pop quizzes on random days, so students review a little every night.', 4, 'Reward (being ready) depends on time that cannot be predicted: variable-interval, producing slow, steady studying.'],
+        ['A vending machine drops a snack every single time someone pays.', 0, 'Every response is reinforced: continuous reinforcement.'],
+        ['A quiz is always on Friday, and Ryan only studies on Thursday night.', 3, 'A predictable time-based reward produces the scalloped pattern: fixed-interval.'],
+        ['A fisherman never knows how many casts it will take before a fish bites.', 2, 'Reward after an unpredictable number of casts: variable-ratio.'],
+        ['You refresh a group chat for a reply that could come at any moment.', 4, 'The reply depends on time passing unpredictably, not on how many times you check: variable-interval.']
+      ]},
+    { tab: 'Round 3: Name the concept',
+      options: ['Shaping', 'Instinctive drift', 'Superstitious behavior', 'Learned helplessness', 'Discriminative stimulus'],
+      cases: [
+        ['A trainer rewards a dolphin for leaping a little higher each day until it clears a hoop above the water.', 0, 'Reinforcing successive approximations toward a target is shaping.'],
+        ['A pig trained to drop wooden coins in a bank starts rooting the coins along the ground with its snout instead.', 1, 'Trained behavior drifting back to the animal\'s natural food behavior is instinctive drift.'],
+        ['Mary wore her lucky hoodie on the day she aced a test, and now she wears it to every exam.', 2, 'The hoodie did not cause the grade, but the reward followed it: superstitious behavior.'],
+        ['After months of failed job applications, Leo stops applying even when a friend offers to pass his name along.', 3, 'Learning that nothing he does matters led him to stop trying even when control returned: learned helplessness.'],
+        ['A dog sits for treats only when its owner is holding the treat bag, not otherwise.', 4, 'The treat bag is a cue signaling that sitting will be reinforced: a discriminative stimulus.'],
+        ['A coach rewards a beginner for gripping the bat correctly, then for a level swing, then for making contact.', 0, 'Step-by-step reinforcement toward a complex skill is shaping.']
+      ]},
+    { tab: 'Round 4: Classical or operant?',
+      options: ['Classical conditioning', 'Operant conditioning'],
+      cases: [
+        ['Your mouth waters when you hear the sizzle of your favorite street food.', 0, 'An automatic response (salivating) to a signal (the sizzle) linked with food: classical.'],
+        ['You study harder after your teacher praises your essay.', 1, 'A voluntary behavior increased because of its consequence: operant.'],
+        ['A child flinches at the sight of a needle after a painful shot.', 0, 'An involuntary fear response to a stimulus paired with pain: classical.'],
+        ['A rat presses a lever more often because each press delivers food.', 1, 'A chosen behavior strengthened by a reward: operant.'],
+        ['After getting sick from bad oysters, the smell of oysters makes Sam nauseous.', 0, 'Nausea is automatic, and the smell was paired with illness: classical (taste aversion).'],
+        ['A teenager stops sneaking out after being grounded for it.', 1, 'A voluntary behavior decreased because of a consequence: operant (negative punishment).']
+      ]}
+  ],
+  quiz: [
+    ['Every time Ella finishes her homework before dinner, her dad excuses her from washing the dishes. Ella now finishes her homework early every night. This is an example of:',
+      ['positive reinforcement', 'negative reinforcement', 'positive punishment', 'negative punishment'], 1,
+      'The behavior increased, so it is reinforcement, and an unpleasant chore was removed, so it is negative.'],
+    ['Thorndike\'s cats escaped from puzzle boxes faster with each trial. This finding led to:',
+      ['the law of effect', 'biological preparedness', 'latent learning', 'higher-order conditioning'], 0,
+      'Behaviors that led to escape and food were stamped in, and useless ones dropped out: the law of effect.'],
+    ['Which of the following is the best example of a secondary reinforcer?',
+      ['A glass of water after a run', 'A warm blanket on a cold night', 'Points on a class leaderboard', 'A snack when you are hungry'], 2,
+      'Points have no biological value on their own; they gain power through learned association. The other three meet biological needs.'],
+    ['A gambler keeps pulling a slot machine lever for hours despite rarely winning. Which schedule best explains the persistence?',
+      ['fixed-ratio', 'variable-ratio', 'fixed-interval', 'variable-interval'], 1,
+      'Slot machines pay after an unpredictable number of pulls. Variable-ratio produces the highest, most extinction-resistant responding.'],
+    ['On a cumulative record, which pattern is most characteristic of a fixed-interval schedule?',
+      ['A steep line with no pauses', 'A steep line with a pause after each reward', 'A scalloped curve that speeds up just before each reward', 'A gentle, perfectly steady slope'], 2,
+      'Responding slows right after a reward and accelerates as the predictable time approaches, producing scallops.'],
+    ['A researcher reinforces one group of rats for every lever press and another group for only some presses. When reinforcement stops completely, the researcher should predict that:',
+      ['the continuously reinforced group will keep pressing longer', 'the partially reinforced group will keep pressing longer', 'both groups will stop at the same moment', 'neither group will ever stop pressing'], 1,
+      'Partial reinforcement is slower to acquire but far more resistant to extinction.'],
+    ['A basketball player once bounced the ball exactly three times before a winning free throw and now always bounces it three times. This is best described as:',
+      ['superstitious behavior', 'instinctive drift', 'learned helplessness', 'shaping'], 0,
+      'A reinforcer happened to follow an unrelated behavior and strengthened it: superstitious behavior.'],
+    ['Dogs that had received inescapable shocks later failed to jump a low barrier to escape new shocks. This research demonstrated:',
+      ['instinctive drift', 'learned helplessness', 'negative reinforcement', 'spontaneous recovery'], 1,
+      'Seligman\'s dogs learned they had no control and stopped trying even when escape was possible.'],
+    ['Raccoons trained to deposit coins for food began rubbing the coins together instead. This shows that:',
+      ['punishment is more effective than reinforcement', 'biological predispositions limit what can be shaped', 'secondary reinforcers lose value over time', 'variable schedules are stronger than fixed ones'], 1,
+      'This is instinctive drift: natural food-washing behavior interfered with the trained response.'],
+    ['Which statement best distinguishes operant from classical conditioning?',
+      ['Only operant conditioning involves learning.', 'Operant conditioning links voluntary behavior with its consequences; classical conditioning links two stimuli to produce an automatic response.', 'Classical conditioning involves rewards; operant conditioning does not.', 'Operant conditioning cannot be extinguished.'], 1,
+      'The heart of the contrast: chosen behavior plus consequences (operant) versus paired stimuli and reflexes (classical). Both can be extinguished.']
+  ]
+};
+
+/* ---------- Graph Lab data (modeled to match the classic patterns) ---------- */
+(function () {
+  function r(v) { return Math.round(v * 10) / 10; }
+  var A = [], B = [], C = [], D = [], tA = [], tB = [], tC = [], tD = [];
+  var t, y;
+  /* Line A: fixed-ratio. Bursts of 60 responses/min, reward every 50 responses, 1.2 min pause */
+  var run = 50 / 60, cyc = run + 1.2;
+  for (t = 0; t <= 30.001; t += 0.05) {
+    var k = Math.floor(t / cyc), u = t - k * cyc;
+    y = k * 50 + Math.min(50, u * 60);
+    A.push([r(t), Math.round(y)]);
+  }
+  for (k = 1; k * cyc <= 30; k++) tA.push([run + (k - 1) * cyc, k * 50]);
+  /* Line B: variable-interval. About 12 responses/min, steady */
+  for (t = 0; t <= 30.001; t += 0.5) B.push([r(t), Math.round(12 * t + 3 * Math.sin(t * 1.3) * (t > 0 && t < 30 ? 1 : 0))]);
+  [2.2, 5.9, 7.1, 11.8, 14.6, 19.9, 22.4, 27.3].forEach(function (x) { tB.push([x, Math.round(12 * x)]); });
+  /* Line C: variable-ratio. About 35 responses/min, no pauses */
+  for (t = 0; t <= 30.001; t += 0.5) C.push([r(t), Math.round(35 * t + 6 * Math.sin(2 * Math.PI * t / 7.5))]);
+  [1.4, 3.1, 3.7, 6.6, 9.2, 10.1, 13.5, 16.8, 18.0, 21.7, 24.9, 26.2, 29.1].forEach(function (x) { tC.push([x, Math.round(35 * x + 6 * Math.sin(2 * Math.PI * x / 7.5))]); });
+  /* Line D: fixed-interval. Interval of 5 min, 75 responses per interval, scalloped */
+  for (t = 0; t <= 30.001; t += 0.1) {
+    var j = Math.min(5, Math.floor(t / 5 + 1e-9)), v = (t - j * 5) / 5;
+    if (t >= 29.999) { j = 5; v = 1; }
+    D.push([r(t), Math.round(j * 75 + 75 * Math.pow(v, 3))]);
+  }
+  for (k = 1; k <= 6; k++) tD.push([k * 5, k * 75]);
+
+  window.GRAPHS = [
+    { id: 'gSched', title: 'Graph 1: Four schedules, four shapes', tag: 'Read the data',
+      intro: 'Four rats each pressed a bar for 30 minutes on a different partial schedule. Turn lines on and off to compare them, then answer the questions. Hash marks show when food was delivered.',
+      alt: 'Cumulative record of four lines over 30 minutes. Line C rises steepest and steadily to about 1050 responses. Line A climbs in steep steps with flat pauses after each reward to about 750. Line D forms repeating scallops, flat after each reward then curving upward, reaching 450. Line B rises gently and steadily to about 360.',
+      type: 'line', x: { min: 0, max: 30, ticks: [0, 5, 10, 15, 20, 25, 30], label: 'Time (minutes)' },
+      y: { min: 0, max: 1200, ticks: [0, 200, 400, 600, 800, 1000, 1200], label: 'Total responses' },
+      series: [
+        { name: 'Line A', color: 'b', pts: A, ticks: tA, width: 2.6, label: [30.2, 750, 'start', 'A'] },
+        { name: 'Line B', color: 'c', pts: B, ticks: tB, dash: true, label: [30.2, 360, 'start', 'B'] },
+        { name: 'Line C', color: 'a', pts: C, ticks: tC, label: [30.2, 1050, 'start', 'C'] },
+        { name: 'Line D', color: 'd', pts: D, ticks: tD, dash: true, label: [30.2, 450, 'start', 'D'] }
+      ],
+      note: 'Modeled data drawn to match the classic patterns Skinner recorded. Not from a single real experiment.',
+      questions: [
+        ['Which line shows a variable-ratio schedule?', ['Line A', 'Line B', 'Line C', 'Line D'], 2,
+          'Line C is the steepest and never pauses. When any press might be the winner, there is no reason to stop.', 'fixed'],
+        ['Line A rises steeply but goes flat for a moment right after each hash mark. Which schedule does it show?', ['Fixed-ratio', 'Variable-ratio', 'Fixed-interval', 'Variable-interval'], 0,
+          'A high rate with a brief post-reward pause is the fixed-ratio signature: the next reward is always a known number of presses away.'],
+        ['Line D is nearly flat after each reward and curves upward before the next. What best explains this pattern?', ['The reward depends on the number of presses.', 'The rat has learned that no reward is possible right after one is delivered.', 'The rat is experiencing learned helplessness.', 'The reward is completely unpredictable.'], 1,
+          'On a fixed-interval schedule, pressing right after a reward never pays, so responding drops and then accelerates as the time approaches. That is the scallop.'],
+        ['Which conclusion is best supported by the graph as a whole?', ['Interval schedules produce faster responding than ratio schedules.', 'Ratio schedules produced higher total responding than interval schedules.', 'All four schedules produced the same response rate.', 'Fixed schedules always produce more responses than variable ones.'], 1,
+          'Lines A and C (ratio) end far above B and D (interval). When rewards depend on output, output goes up.']
+      ],
+      calcs: [
+        { q: 'Line C reached 1,050 responses in 30 minutes. What was its average response rate, in responses per minute?', ans: 35, tol: 0.1, label: 'Responses per minute',
+          work: 'rate = total responses / time\n     = 1050 / 30\n     = 35 responses per minute', after: 'Rate is the slope of a cumulative record.' },
+        { q: 'Line B reached 360 responses in 30 minutes. How many times faster did Line C respond than Line B? Round to one decimal place.', ans: 2.9, tol: 0.06, label: 'Times faster',
+          work: 'Line B rate = 360 / 30 = 12 per minute\nLine C rate = 35 per minute\n35 / 12 = 2.92, about 2.9 times faster', after: 'The variable-ratio rat responded almost three times as fast.' }
+      ]
+    },
+    { id: 'gExt', title: 'Graph 2: When the rewards stop', tag: 'Read the data',
+      intro: 'Two groups of rats learned to press a bar, one on <strong>continuous</strong> reinforcement and one on <strong>partial</strong> (variable-ratio) reinforcement. Then food stopped completely. The graph shows each group\'s response rate during extinction.',
+      alt: 'Line graph of responses per minute over 20 minutes of extinction. The continuous group starts at 30 and drops to near zero by minute 8. The partial group starts at 34 and declines slowly to 8 by minute 20.',
+      type: 'line', x: { min: 0, max: 20, ticks: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20], label: 'Minutes since reinforcement stopped' },
+      y: { min: 0, max: 40, ticks: [0, 10, 20, 30, 40], label: 'Responses per minute' },
+      series: [
+        { name: 'Continuous reinforcement', color: 'b', dots: true, pts: [[0, 30], [2, 12], [4, 5], [6, 2], [8, 1], [10, 0], [12, 0], [14, 0], [16, 0], [18, 0], [20, 0]] },
+        { name: 'Partial reinforcement', color: 'a', dots: true, dash: true, pts: [[0, 34], [2, 29], [4, 25], [6, 22], [8, 19], [10, 17], [12, 15], [14, 13], [16, 11], [18, 10], [20, 8]] }
+      ],
+      table: [['Minute', 'Continuous', 'Partial'], [0, 30, 34], [2, 12, 29], [4, 5, 25], [6, 2, 22], [8, 1, 19], [10, 0, 17], [12, 0, 15], [14, 0, 13], [16, 0, 11], [18, 0, 10], [20, 0, 8]],
+      note: 'Modeled data illustrating the partial reinforcement extinction effect.',
+      questions: [
+        ['What is the independent variable in this study?', ['The response rate during extinction', 'The type of reinforcement schedule used during training', 'The number of minutes since food stopped', 'The amount of food each rat ate'], 1,
+          'The researcher manipulated the training schedule (continuous vs. partial). Response rate is the dependent variable.'],
+        ['Which claim is best supported by the data?', ['Continuous reinforcement produces behavior that is more resistant to extinction.', 'Partial reinforcement produces behavior that is more resistant to extinction.', 'Both groups extinguished at the same rate.', 'Extinction never occurred in either group.'], 1,
+          'The partial group was still pressing 8 times a minute after 20 minutes; the continuous group had stopped by about minute 10.']
+      ],
+      calcs: [
+        { q: 'By what percentage did the <strong>continuous</strong> group\'s response rate drop from minute 0 to minute 4? Round to one decimal place.', ans: 83.3, tol: 0.15, label: 'Percent decrease',
+          work: 'percent change = (old - new) / old x 100\n               = (30 - 5) / 30 x 100\n               = 25 / 30 x 100\n               = 83.3% decrease' },
+        { q: 'Over the same four minutes, by what percentage did the <strong>partial</strong> group\'s rate drop? Round to one decimal place.', ans: 26.5, tol: 0.15, label: 'Percent decrease',
+          work: 'percent change = (34 - 25) / 34 x 100\n               = 9 / 34 x 100\n               = 26.5% decrease', after: 'Same four minutes, less than a third of the drop.' }
+      ]
+    },
+    { id: 'gShape', title: 'Graph 3: Does shaping speed things up?', tag: 'Calculate',
+      intro: 'A class ran the "Train Your Partner" game. Seven trainers said "good" for every step toward the target action (shaping). Seven trainers said "good" only when the learner performed the whole action. Minutes needed to learn the action:<br><strong>Shaping:</strong> 6, 8, 7, 5, 9, 7, 7<br><strong>Whole action only:</strong> 22, 30, 18, 40, 25, 27, 20',
+      alt: 'Bar graph of mean minutes to learn. Shaping group 7 minutes. Whole action only group 26 minutes.',
+      type: 'bar', cats: ['Shaping', 'Whole action only'], showValues: false,
+      y: { min: 0, max: 30, ticks: [0, 5, 10, 15, 20, 25, 30], label: 'Mean minutes to learn' },
+      series: [{ color: 'a', vals: [7, 26] }],
+      note: 'Modeled class data for practice.',
+      calcs: [
+        { q: 'What is the <strong>mean</strong> for the whole-action-only group?', ans: 26, tol: 0.05, label: 'Mean (minutes)',
+          work: 'sum = 22 + 30 + 18 + 40 + 25 + 27 + 20 = 182\nmean = 182 / 7 = 26 minutes' },
+        { q: 'What is the <strong>median</strong> for the whole-action-only group?', ans: 25, tol: 0.05, label: 'Median (minutes)',
+          work: 'Put the scores in order: 18, 20, 22, 25, 27, 30, 40\nThe middle (4th of 7) score is 25.' },
+        { q: 'What is the <strong>range</strong> for the whole-action-only group?', ans: 22, tol: 0.05, label: 'Range (minutes)',
+          work: 'range = highest - lowest = 40 - 18 = 22 minutes', after: 'The 40-minute pair is an outlier, which pulls the mean (26) above the median (25).' }
+      ],
+      questions: [
+        ['One pair in the whole-action group took 40 minutes. Which measure of central tendency is least affected by that score?', ['Mean', 'Median', 'Range', 'Sum'], 1,
+          'The median depends only on the middle score, so a single extreme value barely moves it. The mean and range are both pulled by outliers.', 'fixed']
+      ]
+    }
+  ];
+})();
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+<script>
+/* Graph Lab: data-driven charts with data questions and calculation checks.
+   Each page defines window.GRAPHS; nothing is saved or sent anywhere. */
+(function () {
+  var G = window.GRAPHS || [];
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { a: '#0f5c5e', b: '#a35617', c: '#2f5d80', d: '#9c2a2a', e: '#1b6b48', g: '#6b7885' };
+  var LET = ['A', 'B', 'C', 'D'];
+  function S(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function H(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    opts.querySelectorAll('button').forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  G.forEach(function (g) {
+    var box = document.getElementById(g.id);
+    if (!box) return;
+    var h = H('h3'); h.appendChild(document.createTextNode(g.title + ' '));
+    h.appendChild(H('span', 'tryit', g.tag || 'Read the data')); box.appendChild(h);
+    if (g.intro) { var ip = H('p', 'gintro'); ip.innerHTML = g.intro; box.appendChild(ip); }
+
+    var W = 760, HT = g.height || 420, L = 74, R = 26, T = 26, B = 66;
+    var PW = W - L - R, PH = HT - T - B;
+    var tg = H('div', 'gtoggles'); box.appendChild(tg);
+    var svg = S('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + HT, role: 'img' });
+    svg.setAttribute('aria-label', g.alt || g.title);
+    box.appendChild(svg);
+
+    var y = g.y, ymin = y.min || 0;
+    function py(v) { return T + PH - (v - ymin) / (y.max - ymin) * PH; }
+    /* gridlines and y ticks */
+    y.ticks.forEach(function (t) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(t), y2: py(t), stroke: '#dfe4e8', 'stroke-width': 1 }));
+      svg.appendChild(S('text', { x: L - 10, y: py(t) + 4.5, 'text-anchor': 'end', 'class': 'tick' }, (y.fmt ? y.fmt(t) : t) + (y.suffix || '')));
+    });
+    var yl = S('text', { x: 20, y: T + PH / 2, 'text-anchor': 'middle', 'class': 'axlab', transform: 'rotate(-90 20 ' + (T + PH / 2) + ')' }, y.label);
+    svg.appendChild(yl);
+
+    var layers = {};
+    function layer(name) { var gg = S('g', {}); svg.appendChild(gg); layers[name] = gg; return gg; }
+
+    if (g.type === 'bar') {
+      var cats = g.cats, ns = g.series.length, band = PW / cats.length;
+      var bw = Math.min(70, band * 0.72 / ns);
+      cats.forEach(function (c, i) {
+        var cx = L + band * (i + 0.5);
+        var lines = String(c).split('\n');
+        lines.forEach(function (ln, k) {
+          svg.appendChild(S('text', { x: cx, y: T + PH + 22 + k * 16, 'text-anchor': 'middle', 'class': 'tick', style: 'fill:#243c50;font-weight:600' }, ln));
+        });
+      });
+      var vals = layer('vals'); vals.style.display = g.showValues ? '' : 'none';
+      g.series.forEach(function (s, si) {
+        var col = COL[s.color] || s.color;
+        s.vals.forEach(function (v, i) {
+          var x0 = L + band * (i + 0.5) - bw * ns / 2 + bw * si;
+          var r = S('rect', { x: x0 + 2, y: py(v), width: bw - 4, height: py(ymin) - py(v), fill: col, rx: 2 });
+          if (s.hatch) r.setAttribute('fill-opacity', '.55');
+          r.appendChild(S('title', {}, (s.name ? s.name + ', ' : '') + cats[i].replace('\n', ' ') + ': ' + v + (y.suffix || '')));
+          svg.insertBefore(r, vals);
+          vals.appendChild(S('text', { x: x0 + bw / 2, y: py(v) - 7, 'text-anchor': 'middle', 'class': 'vlab', style: 'fill:' + col }, v + (y.suffix || '')));
+        });
+      });
+      if (g.series.length > 1 || g.series[0].name) {
+        g.series.forEach(function (s) {
+          var lab = H('label'); var sw = H('span', 'sw blk'); sw.style.background = COL[s.color] || s.color;
+          if (s.hatch) sw.style.opacity = '.55';
+          lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); lab.style.cursor = 'default';
+          tg.appendChild(lab);
+        });
+      }
+      var vlab = H('label'); var vcb = H('input'); vcb.type = 'checkbox'; vcb.checked = !!g.showValues;
+      vcb.addEventListener('change', function () { vals.style.display = vcb.checked ? '' : 'none'; });
+      vlab.appendChild(vcb); vlab.appendChild(document.createTextNode('Show exact values')); tg.appendChild(vlab);
+    } else {
+      var x = g.x;
+      var px = function (v) { return L + (v - x.min) / (x.max - x.min) * PW; };
+      /* shaded bands (phases) */
+      if (g.bands) {
+        var bl = layer('bands');
+        g.bands.forEach(function (b, i) {
+          bl.appendChild(S('rect', { x: px(b.from), y: T, width: px(b.to) - px(b.from), height: PH, fill: i % 2 ? '#fdf1e6' : '#eef4f4', opacity: .9 }));
+          var lines = b.text.split('\n');
+          lines.forEach(function (ln, k) {
+            bl.appendChild(S('text', { x: (px(b.from) + px(b.to)) / 2, y: T + 16 + k * 14, 'text-anchor': 'middle', 'class': 'band', style: 'fill:' + (i % 2 ? '#8a4a13' : '#0c4749') }, ln));
+          });
+        });
+        bl.style.display = g.bandsHidden ? 'none' : '';
+        svg.insertBefore(bl, svg.firstChild);
+        if (g.bandsHidden) {
+          var blab = H('label'); var bcb = H('input'); bcb.type = 'checkbox';
+          bcb.addEventListener('change', function () { bl.style.display = bcb.checked ? '' : 'none'; });
+          blab.appendChild(bcb); blab.appendChild(document.createTextNode(g.bandsToggle || 'Show labels')); tg.appendChild(blab);
+        }
+      }
+      x.ticks.forEach(function (t) {
+        svg.appendChild(S('line', { x1: px(t), x2: px(t), y1: T + PH, y2: T + PH + 6, stroke: '#5d6b78' }));
+        svg.appendChild(S('text', { x: px(t), y: T + PH + 22, 'text-anchor': 'middle', 'class': 'tick' }, t));
+      });
+      (g.vlines || []).forEach(function (vl) {
+        svg.appendChild(S('line', { x1: px(vl.x), x2: px(vl.x), y1: T, y2: T + PH, stroke: '#a35617', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+        svg.appendChild(S('text', { x: px(vl.x) + 6, y: T + 14, 'text-anchor': 'start', 'class': 'note', style: 'fill:#a35617' }, vl.text));
+      });
+      g.series.forEach(function (s) {
+        var col = COL[s.color] || s.color;
+        var sg = S('g', {});
+        var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' ');
+        var path = S('path', { d: d, fill: 'none', stroke: col, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        if (s.dash) path.setAttribute('stroke-dasharray', '9 6');
+        path.appendChild(S('title', {}, s.name));
+        sg.appendChild(path);
+        if (s.dots) s.pts.forEach(function (p) {
+          var c = S('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.5, fill: col });
+          c.appendChild(S('title', {}, s.name + ': ' + (x.pre || '') + p[0] + ', ' + p[1] + (y.suffix || '')));
+          sg.appendChild(c);
+        });
+        (s.ticks || []).forEach(function (p) { /* reinforcement hash marks */
+          sg.appendChild(S('line', { x1: px(p[0]) - 6, y1: py(p[1]) + 6, x2: px(p[0]) + 6, y2: py(p[1]) - 6, stroke: col, 'stroke-width': 2.2 }));
+        });
+        if (s.label) {
+          sg.appendChild(S('text', { x: px(s.label[0]), y: py(s.label[1]), 'text-anchor': s.label[2] || 'start', 'class': 'vlab', style: 'fill:' + col + ';font-size:14px' }, s.label[3] || s.name));
+        }
+        svg.appendChild(sg);
+        if (s.toggle !== false) {
+          var lab = H('label'); var cb = H('input'); cb.type = 'checkbox'; cb.checked = !s.hidden;
+          sg.style.display = s.hidden ? 'none' : '';
+          cb.addEventListener('change', function () { sg.style.display = cb.checked ? '' : 'none'; });
+          var sw = H('span', 'sw' + (s.dash ? ' dash' : '')); sw.style.color = col;
+          lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); tg.appendChild(lab);
+        }
+      });
+      (g.notes || []).forEach(function (n) {
+        svg.appendChild(S('text', { x: px(n[0]), y: py(n[1]), 'text-anchor': n[3] || 'middle', 'class': 'note', style: 'fill:#243c50' }, n[2]));
+      });
+    }
+    (g.hlines || []).forEach(function (hl) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(hl.y), y2: py(hl.y), stroke: '#9c2a2a', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+      svg.appendChild(S('text', { x: L + PW - 4, y: py(hl.y) - 7, 'text-anchor': 'end', 'class': 'note', style: 'fill:#9c2a2a;paint-order:stroke;stroke:#fff;stroke-width:5px' }, hl.text));
+    });
+    /* axes */
+    svg.appendChild(S('line', { x1: L, x2: L + PW, y1: T + PH, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    svg.appendChild(S('line', { x1: L, x2: L, y1: T, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    if (g.x && g.x.label) svg.appendChild(S('text', { x: L + PW / 2, y: HT - 12, 'text-anchor': 'middle', 'class': 'axlab' }, g.x.label));
+    if (!tg.childNodes.length) tg.style.display = 'none';
+
+    if (g.note) box.appendChild(H('p', 'gnote', g.note));
+
+    /* optional data table */
+    if (g.table) {
+      var det = H('details', 'gtable'); var sm = H('summary', '', 'Show the data as a table'); det.appendChild(sm);
+      var tb = H('table'); var th = H('thead'); var tr = H('tr');
+      g.table[0].forEach(function (c) { tr.appendChild(H('th', '', c)); }); th.appendChild(tr); tb.appendChild(th);
+      var bd = H('tbody');
+      g.table.slice(1).forEach(function (row) { var r = H('tr'); row.forEach(function (c) { r.appendChild(H('td', '', String(c))); }); bd.appendChild(r); });
+      tb.appendChild(bd); det.appendChild(tb); box.appendChild(det);
+    }
+
+    /* data questions */
+    if (g.questions && g.questions.length) {
+      box.appendChild(H('p', 'gsub', 'What does the graph show?'));
+      g.questions.forEach(function (q, i) {
+        var d = H('div', 'case');
+        d.appendChild(H('span', 'cnum', 'Data question ' + (i + 1)));
+        var p = H('p', 'ctext'); p.textContent = q[0]; d.appendChild(p);
+        var opts = H('div', 'opts stack'); var fb = H('div', 'fb'); fb.setAttribute('aria-live', 'polite');
+        q[1].forEach(function (txt, j) {
+          var b = H('button'); b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            markChoice(opts, fb, j, q[2], j === q[2] ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+          });
+          opts.appendChild(b);
+        });
+        d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
+      });
+    }
+
+    /* calculations */
+    if (g.calcs && g.calcs.length) {
+      box.appendChild(H('p', 'gsub', 'Run the numbers'));
+      var cw = H('div', 'gcalc'); box.appendChild(cw);
+      g.calcs.forEach(function (c, i) {
+        var d = H('div', 'calc');
+        var p = H('p', 'cprompt'); p.innerHTML = c.q; d.appendChild(p);
+        var row = H('div', 'crow');
+        var f = H('div', 'field'); var lb = H('label', '', c.label || 'Your answer');
+        var inp = H('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        lb.htmlFor = inp.id = g.id + 'c' + i; f.appendChild(lb); f.appendChild(inp); row.appendChild(f);
+        var chk = H('button', 'primary', 'Check'); chk.type = 'button';
+        var sw = H('button', '', 'Show the work'); sw.type = 'button';
+        row.appendChild(chk); row.appendChild(sw); d.appendChild(row);
+        var msg = H('p', 'cmsg'); msg.setAttribute('aria-live', 'polite'); d.appendChild(msg);
+        var wk = H('div', 'worked'); wk.textContent = c.work; d.appendChild(wk);
+        function check() {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v)) { msg.className = 'cmsg bad'; msg.textContent = 'Enter a number first.'; return; }
+          var ok = Math.abs(v - c.ans) <= (c.tol === undefined ? 0.05 : c.tol);
+          inp.className = ok ? 'ok' : 'bad';
+          msg.className = 'cmsg ' + (ok ? 'ok' : 'bad');
+          msg.textContent = ok ? 'Correct. ' + (c.after || '') : 'Not yet. Check your setup and try again, or open the work.';
+        }
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        sw.addEventListener('click', function () {
+          var o = wk.classList.toggle('open'); sw.textContent = o ? 'Hide the work' : 'Show the work';
+        });
+        cw.appendChild(d);
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

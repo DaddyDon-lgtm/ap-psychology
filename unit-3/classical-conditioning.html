@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>3.7 Classical Conditioning | AP Psychology</title>
+<style><style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 3</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">3.7 Classical Conditioning</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Classical Conditioning</h1>
+    <p class="tag">Why your mouth waters before the pizza arrives</p>
+    <p class="meta">AP Psychology &bull; Unit 3: Development and Learning &bull; CED Topic 3.7</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <ul>
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#terms">Key Terms</a></li>
+    <li><a href="#learning">Learning and Behaviorism</a></li>
+    <li><a href="#pavlov">The Five Parts</a></li>
+    <li><a href="#processes">Over Time</a></li>
+    <li><a href="#graph">Graph Lab</a></li>
+    <li><a href="#emotion">Conditioned Emotions</a></li>
+    <li><a href="#biology">Biological Limits</a></li>
+    <li><a href="#mixups">Don't Mix These Up</a></li>
+    <li><a href="#detective">Conditioning Sorter</a></li>
+    <li><a href="#quiz">Self-Check Quiz</a></li>
+    <li><a href="#traps">AP Exam Traps</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<h2 id="start"><span class="num">1</span>Start Here</h2>
+
+<p class="lede">Your phone buzzes in someone else's pocket and your hand twitches toward your own. The streaming service plays its opening sound and you instantly relax. The smell of the dentist's waiting room makes you tense before anyone touches you. Nobody taught you any of these reactions on purpose. So where did they come from?</p>
+
+<ul class="eq">
+  <li>How do we learn to react to things that used to mean nothing to us?</li>
+  <li>Why can a song, a smell, or a notification sound trigger a feeling before you even think about it?</li>
+  <li>If learning is just association, why can't you train any animal to learn anything?</li>
+</ul>
+
+<div class="box note">
+  <span class="label">How to use this page</span>
+  <p>Read the key terms and sections, work through the <a href="#graph">Graph Lab</a>, try the <a href="#detective">Conditioning Sorter</a>, and finish with the <a href="#quiz">Self-Check Quiz</a>. Nothing you click or type is recorded, saved, or sent anywhere.</p>
+</div>
+
+<h2 id="terms"><span class="num">2</span>Key Terms at a Glance</h2>
+
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:32%">Term</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Learning</td><td>A relatively permanent change in behavior or knowledge due to experience.</td></tr>
+    <tr><td class="term">Behavioral perspective</td><td>The view that psychology should study observable behavior, traditionally leaving mental processes out.</td></tr>
+    <tr><td class="term">Classical conditioning</td><td>Learning to associate two stimuli, so that a once-neutral stimulus comes to trigger a response.</td></tr>
+    <tr><td class="term">Neutral stimulus (NS)</td><td>A stimulus that produces no relevant response before conditioning.</td></tr>
+    <tr><td class="term">Unconditioned stimulus (US or UCS)</td><td>A stimulus that triggers a response automatically, with no learning.</td></tr>
+    <tr><td class="term">Unconditioned response (UR or UCR)</td><td>The natural, unlearned reaction to the US.</td></tr>
+    <tr><td class="term">Conditioned stimulus (CS)</td><td>The once-neutral stimulus that triggers a response after being paired with the US.</td></tr>
+    <tr><td class="term">Conditioned response (CR)</td><td>The learned reaction to the CS.</td></tr>
+    <tr><td class="term">Acquisition</td><td>The initial stage, when the NS and US are paired and the CS begins to trigger the CR.</td></tr>
+    <tr><td class="term">Extinction</td><td>The weakening of the CR when the CS is repeatedly presented without the US.</td></tr>
+    <tr><td class="term">Spontaneous recovery</td><td>The reappearance of an extinguished CR after a rest period.</td></tr>
+    <tr><td class="term">Stimulus generalization / discrimination</td><td>Responding to stimuli similar to the CS / responding only to the CS and not to similar stimuli.</td></tr>
+    <tr><td class="term">Higher-order conditioning</td><td>Using an established CS as if it were a US to condition a new neutral stimulus.</td></tr>
+    <tr><td class="term">Counterconditioning</td><td>Replacing an unwanted CR with a new, more helpful one by pairing the CS with a different US.</td></tr>
+    <tr><td class="term">Taste aversion</td><td>A learned avoidance of a food that was followed by illness.</td></tr>
+    <tr><td class="term">One-trial conditioning</td><td>An association learned from a single pairing, not strengthened by further pairings.</td></tr>
+    <tr><td class="term">Biological preparedness</td><td>A built-in readiness to learn certain associations (like taste and illness) faster than others.</td></tr>
+    <tr><td class="term">Habituation</td><td>A decreasing response to a stimulus that is repeated or continuous.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="learning"><span class="num">3</span>Learning and the Behavioral Perspective</h2>
+
+<p><span class="term">Learning</span> is a relatively permanent change in behavior or knowledge due to experience. This unit covers two big roads to learning. <strong>Associative learning</strong> means learning that events go together: classical conditioning (today) and operant conditioning (3.8). <strong>Cognitive learning</strong> means acquiring information by observing, thinking, and language (3.9).</p>
+
+<p>The <span class="term">behavioral perspective</span> grew out of conditioning research. John B. Watson argued that psychology should be an objective science of <strong>observable behavior</strong>, without reference to unobservable mental processes, and that nearly all behavior is learned from the environment. Most psychologists today keep behaviorism's objective methods but reject the "ignore the mind" part. As you will see, even classical conditioning turns out to involve prediction, which is a mental process.</p>
+
+<div class="split">
+  <div class="panel is-method">
+    <h4>Respondent behavior (3.7)</h4>
+    <p>An automatic, reflexive response to a stimulus: blinking at a puff of air, salivating at food, flinching at a loud pop.</p>
+  </div>
+  <div class="panel is-tool">
+    <h4>Operant behavior (3.8)</h4>
+    <p>Behavior that acts on the environment to produce a consequence: studying for an A, pressing a lever for food.</p>
+  </div>
+</div>
+
+<h2 id="pavlov"><span class="num">4</span>Pavlov and the Five Parts</h2>
+
+<p>Ivan Pavlov was a Russian physiologist studying digestion in dogs, and he won a Nobel Prize for it. He kept getting annoyed that his dogs started salivating <em>before</em> food arrived: at the sight of the dish, at the lab assistant's footsteps. Instead of ignoring the problem, he studied it. Pavlov insisted to the end of his life that he was a physiologist, not a psychologist, yet he helped found the field he did not want to join.</p>
+
+<figure>
+  <img src="../assets/img/u3-pavlov-lab-illustration.jpg" alt="Illustration of a dog in a harness on a lab table beside a metronome and food bowl, with a bearded scientist taking notes" loading="lazy" onerror="this.closest('figure').style.display='none'">
+  <figcaption>Pavlov preferred metronomes and buzzers to bells because he could control their timing precisely.</figcaption>
+</figure>
+
+<p>In his experiments Pavlov sounded a tone (or a metronome; the famous "bell" is mostly pop culture) and then gave food. After several pairings, the tone alone made the dog salivate. <span class="term">Classical conditioning</span> is learning to associate two stimuli so that a neutral stimulus comes to trigger a response it never used to.</p>
+
+<figure class="diagram">
+<svg class="dg" viewBox="0 0 640 330" role="img" aria-labelledby="cc-t cc-d"><title id="cc-t">The three phases of classical conditioning</title><desc id="cc-d">Before conditioning, food (the unconditioned stimulus) produces salivation (the unconditioned response), and a tone (the neutral stimulus) produces no salivation. During conditioning, the tone is paired with food again and again, and the food still produces salivation. After conditioning, the tone alone (now the conditioned stimulus) produces salivation (the conditioned response).</desc>
+<defs><marker id="ccA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<text class="lab" x="10" y="22">BEFORE</text>
+<rect class="q" x="10" y="32" width="170" height="50" rx="4"/><text class="tb" x="95" y="54" text-anchor="middle">Food</text><text class="ts" x="95" y="72" text-anchor="middle">US</text>
+<path class="ar" d="M186,57 H272" marker-end="url(#ccA)"/>
+<rect class="out" x="278" y="32" width="170" height="50" rx="4"/><text class="tb" x="363" y="54" text-anchor="middle">Salivation</text><text class="ts" x="363" y="72" text-anchor="middle">UR</text>
+<rect class="q" x="10" y="92" width="170" height="50" rx="4"/><text class="tb" x="95" y="114" text-anchor="middle">Tone</text><text class="ts" x="95" y="132" text-anchor="middle">NS</text>
+<path class="ar" d="M186,117 H272" marker-end="url(#ccA)"/>
+<rect class="end" x="278" y="92" width="170" height="50" rx="4"/><text class="t" x="363" y="122" text-anchor="middle">No salivation</text>
+<text class="lab" x="10" y="174">DURING</text>
+<rect class="start" x="10" y="184" width="170" height="50" rx="4"/><text class="tb" x="95" y="206" text-anchor="middle">Tone + Food</text><text class="ts" x="95" y="224" text-anchor="middle">NS + US, repeated</text>
+<path class="ar" d="M186,209 H272" marker-end="url(#ccA)"/>
+<rect class="out" x="278" y="184" width="170" height="50" rx="4"/><text class="tb" x="363" y="206" text-anchor="middle">Salivation</text><text class="ts" x="363" y="224" text-anchor="middle">UR</text>
+<text class="lab" x="10" y="266">AFTER</text>
+<rect class="warm" x="10" y="276" width="170" height="50" rx="4"/><text class="tb" x="95" y="298" text-anchor="middle">Tone alone</text><text class="ts" x="95" y="316" text-anchor="middle">CS</text>
+<path class="ar" d="M186,301 H272" marker-end="url(#ccA)"/>
+<rect class="warm" x="278" y="276" width="170" height="50" rx="4"/><text class="tb" x="363" y="298" text-anchor="middle">Salivation</text><text class="ts" x="363" y="316" text-anchor="middle">CR</text>
+<text class="big" x="545" y="150" text-anchor="middle">Same response,</text>
+<text class="big" x="545" y="176" text-anchor="middle">new trigger</text>
+</svg>
+<figcaption>The response barely changes (salivation in both cases). What changes is the trigger: a tone that meant nothing now predicts food.</figcaption>
+</figure>
+
+<div class="box key">
+  <span class="label">Worked example</span>
+  <p>Every time Mateo opens a can with the electric can opener, his cat sprints to the kitchen. The cat used to ignore that sound. <strong>US:</strong> the cat food. <strong>UR:</strong> excitement and running at the food. <strong>NS, then CS:</strong> the can opener's whir. <strong>CR:</strong> running to the kitchen at the sound alone. Ask "which one worked from the very start?" That is always the US.</p>
+</div>
+
+<h2 id="processes"><span class="num">5</span>How Conditioning Behaves Over Time</h2>
+
+<h3>Acquisition, and why order matters</h3>
+<p><span class="term">Acquisition</span> is the initial learning stage, when the NS and US are paired and the CS begins to trigger the CR. The CED stresses that the <strong>order of presentation</strong> matters. Conditioning works best when the NS comes <strong>just before</strong> the US (about half a second) so that it predicts the US. Present the tone after the food, or far apart in time, and little or no learning happens. A warning that arrives after the danger is useless. (The names of specific timing arrangements, such as trace or backward conditioning, are outside the scope of the AP exam.)</p>
+
+<h3>Extinction and spontaneous recovery</h3>
+<p>If the CS keeps appearing without the US, the CR weakens and fades: <span class="term">extinction</span>. But extinction is not erasing. After a rest period, the CS can briefly bring the CR back: <span class="term">spontaneous recovery</span>. The recovered response is usually weaker than the original and fades faster. Picture a teacher who popped balloons behind the class every time she said "Okay." Stop the pops and the flinch fades; come back after a long weekend, hear "Okay," and a small flinch sneaks back.</p>
+
+<h3>Generalization and discrimination</h3>
+<p>In <span class="term">stimulus generalization</span>, stimuli similar to the CS also trigger the CR. A toddler bitten by one dog may fear all dogs. In <span class="term">stimulus discrimination</span>, the learner tells the CS apart from similar stimuli and responds only to the real signal. Over time the toddler stays calm around the gentle family dog but stays wary of strange dogs. Generalization is adaptive (similar things often mean similar danger), and so is discrimination (not everything similar is dangerous).</p>
+
+<h3>Higher-order conditioning</h3>
+<p>In <span class="term">higher-order conditioning</span>, an established CS is used <em>as if it were the US</em> to condition a new neutral stimulus. A dog learns that a tone means food. Now a light is flashed just before the tone, with no food. Eventually the light alone triggers some salivation, even though the light was never paired with food. Advertisers use the same trick: pair a new product with a celebrity or a logo that already makes you feel good.</p>
+
+<h2 id="graph"><span class="num">6</span>Graph Lab</h2>
+<p>The CED lists "identify concepts in representations of data" as a skill for this topic. Below are the three graphs you are most likely to see. Try to read each one before turning on the labels.</p>
+
+<div class="widget glab" id="gCurve"></div>
+<div class="widget glab" id="gGen"></div>
+<div class="widget glab" id="gGarcia"></div>
+
+<h2 id="emotion"><span class="num">7</span>Conditioned Emotions</h2>
+
+<p>Emotions condition too. A <strong>conditioned emotional response</strong> is a feeling, such as fear, craving, or comfort, triggered by a CS. A song that instantly makes you sad, the craving a former vaper feels in the place they used to vape: both are conditioned emotional responses. Watson believed most of our emotions are bundles of conditioned responses.</p>
+
+<h3>The Little Albert study (1920)</h3>
+<p>Watson and Rosalie Rayner showed a 9-month-old infant, known as "Albert," a white rat. He reached for it, with no fear (NS). Then each time he touched the rat, they struck a steel bar with a hammer behind his head. The loud noise (US) made him startle and cry (UR). After several pairings, the rat alone (CS) made Albert cry and crawl away (CR). His fear <strong>generalized</strong> to a rabbit, a dog, a fur coat, and a Santa Claus mask.</p>
+
+<div class="box warn">
+  <span class="label">Would this pass an ethics board today?</span>
+  <p>No. The study would fail on several modern standards: the child was deliberately made afraid (<strong>protection from harm</strong>); a baby cannot give <strong>informed consent</strong> and there is no record of meaningful parental consent to the risks; he could not <strong>withdraw</strong>; and the researchers never removed the fear they created, so there was no <strong>debriefing</strong> or undoing of harm. On the AP exam, name the specific principle and connect it to a detail of the study.</p>
+</div>
+
+<h3>Counterconditioning</h3>
+<p><span class="term">Counterconditioning</span> replaces an unwanted CR with a new one by pairing the CS with a different US. A child afraid of dogs plays with bubbles she loves while a calm dog stays far across the yard. Over several sessions the dog comes a little closer, always paired with the good feeling. Eventually the dog (CS) triggers calm instead of fear. This idea is the basis of therapies for phobias and other disorders (exposure therapy and systematic desensitization in Unit 5).</p>
+
+<h2 id="biology"><span class="num">8</span>Biological Limits and Habituation</h2>
+
+
+<h3>Taste aversion and biological preparedness</h3>
+<p>Behaviorists once assumed any stimulus could be linked with any response equally well. John Garcia proved them wrong. Rats that got sick hours after drinking flavored water avoided that flavor, but they did <strong>not</strong> learn to avoid lights or sounds that came before the sickness. Rats given shocks did the reverse. Animals have <span class="term">biological preparedness</span>: a built-in readiness to learn associations that helped their ancestors survive, like taste with illness.</p>
+
+<p>A <span class="term">taste aversion</span> breaks two usual rules. It can form from a <strong>single pairing</strong> (<span class="term">one-trial conditioning</span>) and it can form even when hours pass between the taste and the sickness. Get violently sick once after eating oysters and the smell alone may make you queasy for years, even if you know the stomach bug, not the oysters, made you sick. Ranchers have used taste aversion to protect sheep: wolves that eat lamb laced with a nausea-producing drug learn to avoid sheep.</p>
+
+<h3>Habituation</h3>
+<p><span class="term">Habituation</span> is a decreasing response to a stimulus that is repeated or continuous. You stop noticing the hum of the air conditioner. City residents sleep through traffic that keeps visitors awake. It is the simplest form of learning, and it is <strong>not</strong> classical conditioning, because nothing is being paired. The CED groups it here as a basic learned change in behavior.</p>
+
+<h2 id="mixups"><span class="num">9</span>Don't Mix These Up</h2>
+
+<div class="pair">
+  <div class="head">US vs. CS</div>
+  <div class="cols">
+    <div class="col"><h4>Unconditioned stimulus</h4><p>Worked from the very start, with no learning.</p><p class="ex">The food, the loud noise, the balloon pop.</p></div>
+    <div class="col"><h4>Conditioned stimulus</h4><p>Used to be neutral; works only because of pairing.</p><p class="ex">The tone, the white rat, the can opener sound.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> ask what triggered the reaction before any learning happened. That is the US.</div>
+</div>
+
+<div class="pair">
+  <div class="head">UR vs. CR</div>
+  <div class="cols">
+    <div class="col"><h4>Unconditioned response</h4><p>The reaction to the US.</p></div>
+    <div class="col"><h4>Conditioned response</h4><p>The (usually very similar) reaction to the CS.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> the response itself often looks identical. Label it by what triggered it: the US produces the UR, the CS produces the CR.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Extinction vs. habituation</div>
+  <div class="cols">
+    <div class="col"><h4>Extinction</h4><p>A <strong>learned</strong> CR fades because the CS stops predicting the US.</p></div>
+    <div class="col"><h4>Habituation</h4><p>A response to a <strong>repeated stimulus</strong> fades. No pairing was ever involved.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> was there a CS that used to predict something? Then it is extinction. Just a sound or sensation that became boring? Habituation.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Generalization vs. discrimination</div>
+  <div class="cols">
+    <div class="col"><h4>Generalization</h4><p>Responding to look-alikes of the CS.</p><p class="ex">The dog runs in for the microwave beep and the oven beep.</p></div>
+    <div class="col"><h4>Discrimination</h4><p>Responding only to the real CS.</p><p class="ex">The dog runs in for the microwave beep, ignores the oven beep.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> more triggers = generalization. Fewer, more precise triggers = discrimination.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Higher-order conditioning vs. generalization</div>
+  <div class="cols">
+    <div class="col"><h4>Higher-order conditioning</h4><p>A <strong>different</strong> new stimulus is paired with the old CS.</p><p class="ex">A light flashed before the tone comes to trigger salivation.</p></div>
+    <div class="col"><h4>Generalization</h4><p>A <strong>similar</strong> stimulus triggers the CR with no new pairing.</p><p class="ex">A slightly higher tone triggers salivation too.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> was the new stimulus deliberately paired with the CS? Higher-order. Just similar? Generalization.</div>
+</div>
+
+<h2 id="detective"><span class="num">10</span>Conditioning Sorter</h2>
+<p>Three rounds. Label the parts of a scenario, name the process, then spot the special cases.</p>
+
+<div class="widget" id="det">
+  <h3>Sort it out <span class="tryit">Try it</span></h3>
+  <div class="tabs" role="tablist"></div>
+  <p class="score" aria-live="polite">Score: <b id="detScore">0</b> / <span id="detTotal">0</span> answered</p>
+  <div id="detCases"></div>
+  <p class="done" id="detDone"></p>
+  <div class="btnrow"><button type="button" id="detReset">Start this round over</button></div>
+</div>
+
+<h2 id="quiz"><span class="num">11</span>Self-Check Quiz</h2>
+<p>Ten AP-style questions. Click an answer to see whether you were right and why. Your score stays on this screen only.</p>
+
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<h2 id="traps"><span class="num">12</span>AP Exam Traps</h2>
+<div class="box warn">
+  <span class="label">Watch for these</span>
+  <ul>
+    <li><strong>Students flip the US and CS.</strong> The US worked from the very start; the CS only works because of pairing.</li>
+    <li><strong>Same response, new trigger.</strong> UR and CR are often the same behavior. Label them by what caused them.</li>
+    <li><strong>Order matters.</strong> The NS should come just before the US and predict it.</li>
+    <li><strong>Extinction is not forgetting.</strong> Spontaneous recovery shows the association was suppressed, not erased.</li>
+    <li><strong>Taste aversion is the exception item:</strong> one trial, a long delay, and biology deciding what links easily.</li>
+    <li><strong>Habituation is not classical conditioning.</strong> Nothing gets paired.</li>
+    <li><strong>On free response, apply the term to the scenario.</strong> "The CS is the sound of the can opener," not "the CS is a learned stimulus."</li>
+  </ul>
+</div>
+
+<div class="box note">
+  <span class="label">Connections across the course</span>
+  <p><strong>Unit 1:</strong> the amygdala drives conditioned fear, and reflex pathways carry many URs. <strong>Unit 0:</strong> Little Albert is a classic case for ethics questions. <strong>Topic 3.8:</strong> operant conditioning is the other associative learning, voluntary behavior and consequences. <strong>Topic 4.6:</strong> food cues trigger hunger through classical conditioning. <strong>Unit 5:</strong> counterconditioning becomes exposure therapy and systematic desensitization for phobias.</p>
+</div>
+
+<div class="pagenav">
+  <a href="index.html"><span class="dir">Back to</span><span class="t">Unit 3 Resources</span></a>
+  <a href="operant-conditioning.html"><span class="dir">Next &rarr;</span><span class="t">3.8 Operant Conditioning</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 3: Development and Learning. Topic 3.7, aligned to the 2024 Course and Exam Description.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = {
+  reviewHint: 'Review sections 4 and 5, then start the round over.',
+  rounds: [
+    { tab: 'Round 1: Label the part',
+      intro: 'Each case names one piece of a conditioning scenario. Is it the US, UR, CS, or CR?',
+      options: ['US', 'UR', 'CS', 'CR'],
+      cases: [
+        ['Every time Liam hears his dentist\'s drill he tenses up, because the drill has caused pain before. The pain from the drill itself is the...', 0, 'Pain triggers a reaction with no learning required: the unconditioned stimulus.'],
+        ['In the same story, tensing up at the drill\'s whining sound alone is the...', 3, 'A learned reaction to a once-neutral stimulus is the conditioned response.'],
+        ['Sara used to like a certain perfume, but after wearing it on the night she got food poisoning, the smell now makes her queasy. The perfume smell is the...', 2, 'The smell was neutral and now triggers nausea after being paired with illness: the conditioned stimulus.'],
+        ['In Sara\'s story, feeling sick from the food poisoning itself is the...', 1, 'Nausea caused directly by the illness is unlearned: the unconditioned response.'],
+        ['A puff of air to the eye makes Jack blink. During an experiment, a beep comes right before each puff. The puff of air is the...', 0, 'The puff causes blinking automatically: the unconditioned stimulus.'],
+        ['After many trials, Jack blinks when he hears the beep alone. The beep is now the...', 2, 'The once-neutral beep now triggers blinking: the conditioned stimulus.']
+      ]},
+    { tab: 'Round 2: Name the process',
+      options: ['Acquisition', 'Extinction', 'Spontaneous recovery', 'Generalization', 'Discrimination', 'Higher-order conditioning'],
+      cases: [
+        ['A dog starts salivating at a tone after it has been paired with food a dozen times.', 0, 'The CS beginning to trigger the CR during pairing is acquisition.'],
+        ['After the tone is played many times with no food, the dog stops salivating to it.', 1, 'The CR fading because the CS no longer predicts the US is extinction.'],
+        ['A week later, the tone is played once and the dog salivates a little.', 2, 'The extinguished CR briefly returning after a rest is spontaneous recovery.'],
+        ['A child stung by a bee becomes afraid of wasps, hornets, and even large flies.', 3, 'Responding to stimuli similar to the CS is generalization.'],
+        ['A cat runs to the kitchen for the can opener but ignores the blender, which sounds similar.', 4, 'Responding only to the true CS and not to a look-alike is discrimination.'],
+        ['After a tone reliably predicts food, a researcher flashes a light right before the tone. Soon the light alone causes some salivation.', 5, 'An established CS acting like a US to condition a new stimulus is higher-order conditioning.']
+      ]},
+    { tab: 'Round 3: Special cases',
+      options: ['Taste aversion', 'Counterconditioning', 'Habituation', 'Conditioned emotional response'],
+      cases: [
+        ['After one bad bout of stomach flu following a bowl of clam chowder, Nora cannot stand the smell of chowder.', 0, 'One pairing, a long delay, and food linked with illness: taste aversion (one-trial conditioning).'],
+        ['Ben no longer notices the ticking clock in his classroom that drove him crazy on the first day.', 2, 'A fading response to a repeated stimulus with no pairing: habituation.'],
+        ['A therapist pairs photos of airplanes with deep relaxation until the client feels calm instead of anxious.', 1, 'Replacing a fear CR with a calm response by pairing the CS with something pleasant is counterconditioning.'],
+        ['Hearing the song from her best friend\'s going-away party makes Hana feel sad and nostalgic.', 3, 'A feeling triggered by a stimulus paired with an emotional event is a conditioned emotional response.'],
+        ['After moving next to a train line, Eric wakes at every train for a week, then sleeps right through them.', 2, 'His startle to the repeated noise decreased with exposure: habituation.']
+      ]}
+  ],
+  quiz: [
+    ['In Pavlov\'s research, the food that naturally caused dogs to salivate was the:',
+      ['neutral stimulus', 'unconditioned stimulus', 'conditioned stimulus', 'conditioned response'], 1,
+      'Food triggered salivation with no learning, which makes it the unconditioned stimulus.'],
+    ['Which arrangement is most likely to produce rapid acquisition?',
+      ['The US is presented several seconds before the NS.', 'The NS is presented just before the US.', 'The NS is presented an hour after the US.', 'The NS and US are presented on different days.'], 1,
+      'Conditioning works best when the NS comes just before and predicts the US.'],
+    ['A dog conditioned to salivate to a tone stops salivating after the tone is played repeatedly without food. This is:',
+      ['spontaneous recovery', 'extinction', 'discrimination', 'habituation'], 1,
+      'The CR fades because the CS no longer predicts the US. Habituation involves no conditioned association.'],
+    ['Which observation best shows that extinction does not erase a conditioned association?',
+      ['Generalization to similar stimuli', 'Spontaneous recovery of the CR after a rest period', 'One-trial learning', 'Higher-order conditioning'], 1,
+      'If the association were gone, the CR could not reappear after a rest.'],
+    ['In the Little Albert study, Albert\'s fear of a rabbit and a fur coat demonstrated:',
+      ['stimulus discrimination', 'stimulus generalization', 'extinction', 'counterconditioning'], 1,
+      'Fear spreading to stimuli similar to the white rat (the CS) is generalization.'],
+    ['Which ethical problem is most serious in the Little Albert study by today\'s standards?',
+      ['The sample size was too large.', 'The researchers deliberately created fear and never removed it.', 'The study used random assignment.', 'The researchers used a control group.'], 1,
+      'Causing lasting harm without undoing it violates protection from harm and the duty to debrief or restore participants.'],
+    ['A therapist helps a child who fears dogs by pairing a calm, distant dog with the child\'s favorite game, slowly moving the dog closer over sessions. This is:',
+      ['counterconditioning', 'higher-order conditioning', 'habituation', 'spontaneous recovery'], 0,
+      'The feared CS is paired with a pleasant stimulus so a new response (calm) replaces fear.'],
+    ['Garcia found that rats easily learned to avoid a flavor followed by nausea but not a light followed by nausea. This supports the idea of:',
+      ['spontaneous recovery', 'biological preparedness', 'higher-order conditioning', 'stimulus discrimination'], 1,
+      'Animals are predisposed to link taste with illness, a survival advantage. That is biological preparedness.'],
+    ['Taste aversions are unusual because they can form:',
+      ['only after dozens of pairings', 'after a single pairing, even with hours between taste and illness', 'only when the US comes before the NS', 'without any unconditioned stimulus'], 1,
+      'One-trial conditioning with a long delay breaks the usual rules of many pairings and tight timing.'],
+    ['Which is the best example of habituation rather than classical conditioning?',
+      ['A student who no longer notices the hum of the classroom projector', 'A dog that drools when its leash is picked up', 'A child who cries at the sight of a doctor\'s white coat', 'A person who craves popcorn when smelling it at the cinema'], 0,
+      'The response to a repeated stimulus faded, with nothing paired. The other three involve learned associations.']
+  ]
+};
+
+window.GRAPHS = [
+  { id: 'gCurve', title: 'Graph 1: The life of a conditioned response', tag: 'Read the data',
+    intro: 'A dog heard a tone on every trial. For the first 10 trials the tone was followed by food. After that, the tone came alone. After trial 22 the dog rested for a day, then the tone was played alone again. Try to name each section before you turn on the labels.',
+    alt: 'Line graph of drops of saliva across 32 trials. Saliva rises from 1 drop to 12 drops over trials 1 to 10, falls to 0 by trial 22, then after a rest jumps to 6 drops at trial 26 and falls back to 0 by trial 31.',
+    type: 'line', x: { min: 0, max: 32, ticks: [0, 4, 8, 12, 16, 20, 24, 28, 32], label: 'Trial' },
+    y: { min: 0, max: 14, ticks: [0, 2, 4, 6, 8, 10, 12, 14], label: 'Strength of CR (drops of saliva)' },
+    bands: [{ from: 0, to: 10.5, text: 'ACQUISITION\n(CS + US)' }, { from: 10.5, to: 22.5, text: 'EXTINCTION\n(CS alone)' }, { from: 22.5, to: 25.5, text: 'REST' }, { from: 25.5, to: 32, text: 'SPONTANEOUS\nRECOVERY' }],
+    bandsHidden: true, bandsToggle: 'Show phase labels',
+    series: [
+      { name: 'CR strength', color: 'a', dots: true, toggle: false, pts: [[1, 1], [2, 3], [3, 5], [4, 7], [5, 8.5], [6, 9.5], [7, 10.5], [8, 11], [9, 11.5], [10, 12], [11, 11], [12, 9], [13, 7], [14, 5.5], [15, 4], [16, 3], [17, 2], [18, 1.5], [19, 1], [20, 0.5], [21, 0.5], [22, 0]] },
+      { name: 'CR after rest', color: 'a', dots: true, toggle: false, pts: [[26, 6], [27, 4], [28, 2.5], [29, 1.5], [30, 0.5], [31, 0], [32, 0]] }
+    ],
+    note: 'Modeled data in the shape of Pavlov\'s classic findings.',
+    questions: [
+      ['During trials 11 to 22, the line falls toward zero. What is happening to the dog?', ['The tone is paired with more food.', 'The tone is presented without food, so the CR is extinguishing.', 'The dog is habituating to the food.', 'The dog is learning a new CS.'], 1,
+        'Once food stops following the tone, the tone no longer predicts food and salivation fades: extinction.'],
+      ['Which part of the graph shows that extinction did not completely erase the learning?', ['The rise in trials 1 to 10', 'The flat line at trial 22', 'The jump to 6 drops at trial 26', 'The steady drop in trials 12 to 16'], 2,
+        'The CR returned after the rest even though no food had been given: spontaneous recovery. The association was suppressed, not erased.'],
+      ['Which claim is best supported by the data?', ['The spontaneously recovered CR was weaker than the CR at the end of acquisition.', 'The CR was strongest after the rest period.', 'Extinction happened faster than acquisition by 10 trials.', 'The dog never acquired the CR.'], 0,
+        'The recovered CR peaked at 6 drops, half of the 12-drop peak at the end of acquisition.']
+    ],
+    calcs: [
+      { q: 'The spontaneously recovered CR peaked at 6 drops. What percentage of the acquisition peak (12 drops) is that?', ans: 50, tol: 0.1, label: 'Percent',
+        work: 'percent = part / whole x 100\n        = 6 / 12 x 100\n        = 50%' },
+      { q: 'What is the <strong>mean</strong> CR strength over the first five extinction trials (trials 11 to 15: 11, 9, 7, 5.5, 4)?', ans: 7.3, tol: 0.05, label: 'Mean (drops)',
+        work: 'sum = 11 + 9 + 7 + 5.5 + 4 = 36.5\nmean = 36.5 / 5 = 7.3 drops' }
+    ]
+  },
+  { id: 'gGen', title: 'Graph 2: A generalization gradient', tag: 'Read the data',
+    intro: 'A dog was conditioned to salivate to a 1,000 Hz tone. Then the researcher played tones of different pitches, with no food, and measured salivation to each.',
+    alt: 'Bar graph of drops of saliva by tone pitch. 600 Hz: 3. 800 Hz: 8. 1000 Hz, the original CS: 14. 1200 Hz: 8. 1400 Hz: 2.',
+    type: 'bar', cats: ['600 Hz', '800 Hz', '1,000 Hz\n(the CS)', '1,200 Hz', '1,400 Hz'],
+    y: { min: 0, max: 16, ticks: [0, 4, 8, 12, 16], label: 'Drops of saliva' },
+    series: [{ color: 'c', vals: [3, 8, 14, 8, 2] }],
+    note: 'Modeled data showing the classic generalization gradient.',
+    questions: [
+      ['The dog salivated to the 800 Hz and 1,200 Hz tones even though they were never paired with food. This shows:', ['discrimination', 'generalization', 'extinction', 'higher-order conditioning'], 1,
+        'Responding to stimuli similar to the CS is generalization. The more similar the tone, the stronger the response.'],
+      ['If the researcher now gave food only after the 1,000 Hz tone and never after the others, how would the graph most likely change over many trials?', ['All bars would grow equally tall.', 'The 1,000 Hz bar would stay high while the other bars shrink.', 'All bars would drop to zero.', 'The 600 Hz bar would become the tallest.'], 1,
+        'This is discrimination training. The dog learns that only the true CS predicts food, so responses to look-alikes fade.']
+    ],
+    calcs: [
+      { q: 'The response to the 800 Hz tone is what percentage of the response to the CS (1,000 Hz)? Round to one decimal place.', ans: 57.1, tol: 0.15, label: 'Percent',
+        work: 'percent = 8 / 14 x 100\n        = 57.1%', after: 'A similar tone got just over half the response.' }
+    ]
+  },
+  { id: 'gGarcia', title: 'Graph 3: Not every pairing is equal', tag: 'Read the data',
+    intro: 'Rats drank water that had a sweet taste <strong>and</strong> came with a flash of light and a click. One group then got sick from radiation; the other got a foot shock. Later, each group was offered sweet water (taste only) or plain water with the light and click (sight and sound only). The graph shows how much they drank, compared with how much they drank before training.',
+    alt: 'Grouped bar graph. Group made sick: drank 25 percent of normal for the taste, 85 percent for the light and click. Group shocked: drank 85 percent of normal for the taste, 30 percent for the light and click.',
+    type: 'bar', cats: ['Group made sick', 'Group shocked'],
+    y: { min: 0, max: 100, ticks: [0, 20, 40, 60, 80, 100], label: 'Drinking (% of normal)', suffix: '%' },
+    series: [{ name: 'Sweet taste', color: 'b', vals: [25, 85] }, { name: 'Light and click', color: 'c', vals: [85, 30] }],
+    note: 'Modeled data in the pattern of Garcia and Koelling (1966). Lower bars mean stronger avoidance.',
+    questions: [
+      ['Which conclusion is best supported by the data?', ['Rats learn every pairing equally well.', 'Rats more readily link taste with illness and sights or sounds with pain.', 'Shock produces stronger taste aversions than illness.', 'The light and click were unconditioned stimuli.'], 1,
+        'The sick rats avoided the taste; the shocked rats avoided the light and click. Biology prepares animals to learn the associations that mattered for survival.'],
+      ['These findings challenged early behaviorists most directly because they showed that:', ['learning requires a model', 'any stimulus can be conditioned to any response equally well', 'biological predispositions constrain conditioning', 'animals cannot learn from a single trial'], 2,
+        'Behaviorists assumed all associations were equal. Garcia showed biology makes some links easy and others hard.']
+    ]
+  }
+];
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+<script>
+/* Graph Lab: data-driven charts with data questions and calculation checks.
+   Each page defines window.GRAPHS; nothing is saved or sent anywhere. */
+(function () {
+  var G = window.GRAPHS || [];
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { a: '#0f5c5e', b: '#a35617', c: '#2f5d80', d: '#9c2a2a', e: '#1b6b48', g: '#6b7885' };
+  var LET = ['A', 'B', 'C', 'D'];
+  function S(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function H(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    opts.querySelectorAll('button').forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  G.forEach(function (g) {
+    var box = document.getElementById(g.id);
+    if (!box) return;
+    var h = H('h3'); h.appendChild(document.createTextNode(g.title + ' '));
+    h.appendChild(H('span', 'tryit', g.tag || 'Read the data')); box.appendChild(h);
+    if (g.intro) { var ip = H('p', 'gintro'); ip.innerHTML = g.intro; box.appendChild(ip); }
+
+    var W = 760, HT = g.height || 420, L = 74, R = 26, T = 26, B = 66;
+    var PW = W - L - R, PH = HT - T - B;
+    var tg = H('div', 'gtoggles'); box.appendChild(tg);
+    var svg = S('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + HT, role: 'img' });
+    svg.setAttribute('aria-label', g.alt || g.title);
+    box.appendChild(svg);
+
+    var y = g.y, ymin = y.min || 0;
+    function py(v) { return T + PH - (v - ymin) / (y.max - ymin) * PH; }
+    /* gridlines and y ticks */
+    y.ticks.forEach(function (t) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(t), y2: py(t), stroke: '#dfe4e8', 'stroke-width': 1 }));
+      svg.appendChild(S('text', { x: L - 10, y: py(t) + 4.5, 'text-anchor': 'end', 'class': 'tick' }, (y.fmt ? y.fmt(t) : t) + (y.suffix || '')));
+    });
+    var yl = S('text', { x: 20, y: T + PH / 2, 'text-anchor': 'middle', 'class': 'axlab', transform: 'rotate(-90 20 ' + (T + PH / 2) + ')' }, y.label);
+    svg.appendChild(yl);
+
+    var layers = {};
+    function layer(name) { var gg = S('g', {}); svg.appendChild(gg); layers[name] = gg; return gg; }
+
+    if (g.type === 'bar') {
+      var cats = g.cats, ns = g.series.length, band = PW / cats.length;
+      var bw = Math.min(70, band * 0.72 / ns);
+      cats.forEach(function (c, i) {
+        var cx = L + band * (i + 0.5);
+        var lines = String(c).split('\n');
+        lines.forEach(function (ln, k) {
+          svg.appendChild(S('text', { x: cx, y: T + PH + 22 + k * 16, 'text-anchor': 'middle', 'class': 'tick', style: 'fill:#243c50;font-weight:600' }, ln));
+        });
+      });
+      var vals = layer('vals'); vals.style.display = g.showValues ? '' : 'none';
+      g.series.forEach(function (s, si) {
+        var col = COL[s.color] || s.color;
+        s.vals.forEach(function (v, i) {
+          var x0 = L + band * (i + 0.5) - bw * ns / 2 + bw * si;
+          var r = S('rect', { x: x0 + 2, y: py(v), width: bw - 4, height: py(ymin) - py(v), fill: col, rx: 2 });
+          if (s.hatch) r.setAttribute('fill-opacity', '.55');
+          r.appendChild(S('title', {}, (s.name ? s.name + ', ' : '') + cats[i].replace('\n', ' ') + ': ' + v + (y.suffix || '')));
+          svg.insertBefore(r, vals);
+          vals.appendChild(S('text', { x: x0 + bw / 2, y: py(v) - 7, 'text-anchor': 'middle', 'class': 'vlab', style: 'fill:' + col }, v + (y.suffix || '')));
+        });
+      });
+      if (g.series.length > 1 || g.series[0].name) {
+        g.series.forEach(function (s) {
+          var lab = H('label'); var sw = H('span', 'sw blk'); sw.style.background = COL[s.color] || s.color;
+          if (s.hatch) sw.style.opacity = '.55';
+          lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); lab.style.cursor = 'default';
+          tg.appendChild(lab);
+        });
+      }
+      var vlab = H('label'); var vcb = H('input'); vcb.type = 'checkbox'; vcb.checked = !!g.showValues;
+      vcb.addEventListener('change', function () { vals.style.display = vcb.checked ? '' : 'none'; });
+      vlab.appendChild(vcb); vlab.appendChild(document.createTextNode('Show exact values')); tg.appendChild(vlab);
+    } else {
+      var x = g.x;
+      var px = function (v) { return L + (v - x.min) / (x.max - x.min) * PW; };
+      /* shaded bands (phases) */
+      if (g.bands) {
+        var bl = layer('bands');
+        g.bands.forEach(function (b, i) {
+          bl.appendChild(S('rect', { x: px(b.from), y: T, width: px(b.to) - px(b.from), height: PH, fill: i % 2 ? '#fdf1e6' : '#eef4f4', opacity: .9 }));
+          var lines = b.text.split('\n');
+          lines.forEach(function (ln, k) {
+            bl.appendChild(S('text', { x: (px(b.from) + px(b.to)) / 2, y: T + 16 + k * 14, 'text-anchor': 'middle', 'class': 'band', style: 'fill:' + (i % 2 ? '#8a4a13' : '#0c4749') }, ln));
+          });
+        });
+        bl.style.display = g.bandsHidden ? 'none' : '';
+        svg.insertBefore(bl, svg.firstChild);
+        if (g.bandsHidden) {
+          var blab = H('label'); var bcb = H('input'); bcb.type = 'checkbox';
+          bcb.addEventListener('change', function () { bl.style.display = bcb.checked ? '' : 'none'; });
+          blab.appendChild(bcb); blab.appendChild(document.createTextNode(g.bandsToggle || 'Show labels')); tg.appendChild(blab);
+        }
+      }
+      x.ticks.forEach(function (t) {
+        svg.appendChild(S('line', { x1: px(t), x2: px(t), y1: T + PH, y2: T + PH + 6, stroke: '#5d6b78' }));
+        svg.appendChild(S('text', { x: px(t), y: T + PH + 22, 'text-anchor': 'middle', 'class': 'tick' }, t));
+      });
+      (g.vlines || []).forEach(function (vl) {
+        svg.appendChild(S('line', { x1: px(vl.x), x2: px(vl.x), y1: T, y2: T + PH, stroke: '#a35617', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+        svg.appendChild(S('text', { x: px(vl.x) + 6, y: T + 14, 'text-anchor': 'start', 'class': 'note', style: 'fill:#a35617' }, vl.text));
+      });
+      g.series.forEach(function (s) {
+        var col = COL[s.color] || s.color;
+        var sg = S('g', {});
+        var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' ');
+        var path = S('path', { d: d, fill: 'none', stroke: col, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        if (s.dash) path.setAttribute('stroke-dasharray', '9 6');
+        path.appendChild(S('title', {}, s.name));
+        sg.appendChild(path);
+        if (s.dots) s.pts.forEach(function (p) {
+          var c = S('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.5, fill: col });
+          c.appendChild(S('title', {}, s.name + ': ' + (x.pre || '') + p[0] + ', ' + p[1] + (y.suffix || '')));
+          sg.appendChild(c);
+        });
+        (s.ticks || []).forEach(function (p) { /* reinforcement hash marks */
+          sg.appendChild(S('line', { x1: px(p[0]) - 6, y1: py(p[1]) + 6, x2: px(p[0]) + 6, y2: py(p[1]) - 6, stroke: col, 'stroke-width': 2.2 }));
+        });
+        if (s.label) {
+          sg.appendChild(S('text', { x: px(s.label[0]), y: py(s.label[1]), 'text-anchor': s.label[2] || 'start', 'class': 'vlab', style: 'fill:' + col + ';font-size:14px' }, s.label[3] || s.name));
+        }
+        svg.appendChild(sg);
+        if (s.toggle !== false) {
+          var lab = H('label'); var cb = H('input'); cb.type = 'checkbox'; cb.checked = !s.hidden;
+          sg.style.display = s.hidden ? 'none' : '';
+          cb.addEventListener('change', function () { sg.style.display = cb.checked ? '' : 'none'; });
+          var sw = H('span', 'sw' + (s.dash ? ' dash' : '')); sw.style.color = col;
+          lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); tg.appendChild(lab);
+        }
+      });
+      (g.notes || []).forEach(function (n) {
+        svg.appendChild(S('text', { x: px(n[0]), y: py(n[1]), 'text-anchor': n[3] || 'middle', 'class': 'note', style: 'fill:#243c50' }, n[2]));
+      });
+    }
+    (g.hlines || []).forEach(function (hl) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(hl.y), y2: py(hl.y), stroke: '#9c2a2a', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+      svg.appendChild(S('text', { x: L + PW - 4, y: py(hl.y) - 7, 'text-anchor': 'end', 'class': 'note', style: 'fill:#9c2a2a;paint-order:stroke;stroke:#fff;stroke-width:5px' }, hl.text));
+    });
+    /* axes */
+    svg.appendChild(S('line', { x1: L, x2: L + PW, y1: T + PH, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    svg.appendChild(S('line', { x1: L, x2: L, y1: T, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    if (g.x && g.x.label) svg.appendChild(S('text', { x: L + PW / 2, y: HT - 12, 'text-anchor': 'middle', 'class': 'axlab' }, g.x.label));
+    if (!tg.childNodes.length) tg.style.display = 'none';
+
+    if (g.note) box.appendChild(H('p', 'gnote', g.note));
+
+    /* optional data table */
+    if (g.table) {
+      var det = H('details', 'gtable'); var sm = H('summary', '', 'Show the data as a table'); det.appendChild(sm);
+      var tb = H('table'); var th = H('thead'); var tr = H('tr');
+      g.table[0].forEach(function (c) { tr.appendChild(H('th', '', c)); }); th.appendChild(tr); tb.appendChild(th);
+      var bd = H('tbody');
+      g.table.slice(1).forEach(function (row) { var r = H('tr'); row.forEach(function (c) { r.appendChild(H('td', '', String(c))); }); bd.appendChild(r); });
+      tb.appendChild(bd); det.appendChild(tb); box.appendChild(det);
+    }
+
+    /* data questions */
+    if (g.questions && g.questions.length) {
+      box.appendChild(H('p', 'gsub', 'What does the graph show?'));
+      g.questions.forEach(function (q, i) {
+        var d = H('div', 'case');
+        d.appendChild(H('span', 'cnum', 'Data question ' + (i + 1)));
+        var p = H('p', 'ctext'); p.textContent = q[0]; d.appendChild(p);
+        var opts = H('div', 'opts stack'); var fb = H('div', 'fb'); fb.setAttribute('aria-live', 'polite');
+        q[1].forEach(function (txt, j) {
+          var b = H('button'); b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            markChoice(opts, fb, j, q[2], j === q[2] ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+          });
+          opts.appendChild(b);
+        });
+        d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
+      });
+    }
+
+    /* calculations */
+    if (g.calcs && g.calcs.length) {
+      box.appendChild(H('p', 'gsub', 'Run the numbers'));
+      var cw = H('div', 'gcalc'); box.appendChild(cw);
+      g.calcs.forEach(function (c, i) {
+        var d = H('div', 'calc');
+        var p = H('p', 'cprompt'); p.innerHTML = c.q; d.appendChild(p);
+        var row = H('div', 'crow');
+        var f = H('div', 'field'); var lb = H('label', '', c.label || 'Your answer');
+        var inp = H('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        lb.htmlFor = inp.id = g.id + 'c' + i; f.appendChild(lb); f.appendChild(inp); row.appendChild(f);
+        var chk = H('button', 'primary', 'Check'); chk.type = 'button';
+        var sw = H('button', '', 'Show the work'); sw.type = 'button';
+        row.appendChild(chk); row.appendChild(sw); d.appendChild(row);
+        var msg = H('p', 'cmsg'); msg.setAttribute('aria-live', 'polite'); d.appendChild(msg);
+        var wk = H('div', 'worked'); wk.textContent = c.work; d.appendChild(wk);
+        function check() {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v)) { msg.className = 'cmsg bad'; msg.textContent = 'Enter a number first.'; return; }
+          var ok = Math.abs(v - c.ans) <= (c.tol === undefined ? 0.05 : c.tol);
+          inp.className = ok ? 'ok' : 'bad';
+          msg.className = 'cmsg ' + (ok ? 'ok' : 'bad');
+          msg.textContent = ok ? 'Correct. ' + (c.after || '') : 'Not yet. Check your setup and try again, or open the work.';
+        }
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        sw.addEventListener('click', function () {
+          var o = wk.classList.toggle('open'); sw.textContent = o ? 'Hide the work' : 'Show the work';
+        });
+        cw.appendChild(d);
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
