@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Lab: Train the Rat | AP Psychology</title>
+<style><style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+/* ------------------------------------------------ interactive labs */
+.lab .stage{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){ .lab .stage{grid-template-columns:1fr} }
+.lab .scene{background:#f6f3ea;border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden}
+.lab .panel2{display:flex;flex-direction:column;gap:14px}
+.lab .bigbtns{display:flex;flex-wrap:wrap;gap:10px}
+.lab .bigbtns button{font-size:16px;padding:12px 18px;flex:1 1 140px}
+.lab .status{font-size:16px;margin:0;min-height:2.6em;color:var(--ink-soft)}
+.lab .status strong{color:var(--ink)}
+.lab .tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.lab .tagrow span{font-size:13px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:3px;background:var(--soft);color:var(--accent-d)}
+.lab .tagrow span.on{background:var(--accent2);color:#fff}
+.meter{height:18px;background:#e9edf0;border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s}
+.meterlab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.missions{list-style:none;padding:0;margin:8px 0 0;counter-reset:m}
+.missions li{position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);font-size:16px;margin:0}
+.missions li:last-child{border-bottom:1px solid var(--line)}
+.missions li::before{counter-increment:m;content:counter(m);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;
+  border:2px solid var(--line-d);color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.missions li.ok::before{content:'\2713';background:var(--green);border-color:var(--green);color:#fff}
+.missions li.ok{color:var(--muted)}
+.missions li .why{display:none;font-size:15px;color:var(--green);margin-top:4px}
+.missions li.ok .why{display:block}
+.lab .minichart{background:var(--surface);border:1px solid var(--line);border-radius:4px;margin-top:16px}
+.lab .seg{display:inline-flex;border:1px solid var(--accent);border-radius:3px;overflow:hidden}
+.lab .seg button{border:0;border-radius:0;padding:8px 12px;font-size:14px}
+.lab .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.lab .small{font-size:14px;color:var(--muted)}
+.pullbtn{font-size:22px!important;padding:22px 10px!important;width:100%;letter-spacing:.06em}
+.coinpop{position:absolute;font-weight:800;color:#b8860b;font-size:22px;pointer-events:none;animation:pop 0.9s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-50px)}}
+.lab table.res{width:100%;margin:12px 0 0;font-size:15.5px}
+.lab .guess{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lab .guess button{flex:1 1 120px}
+@media (prefers-reduced-motion:reduce){ .coinpop{animation:none;opacity:0} .meter i{transition:none} }
+
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 3</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">Lab: Train the Rat</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Train the Rat</h1>
+    <p class="tag">Rats don't press levers. Yours will, if your timing is good.</p>
+    <p class="meta">AP Psychology &bull; Interactive lab for Topic 3.8: Operant Conditioning</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<p class="lede">Nibbles is a hungry lab rat in an operant chamber. He sniffs, grooms, wanders, and stands up on his hind legs. He almost never presses the lever on his own, so waiting for a press to reward would take forever. Your job is to <strong>shape</strong> the press: reward behaviors that come closer and closer to it. Whatever Nibbles is doing at the moment you click <strong>Reward</strong> is what gets stronger. Click at the wrong moment and you will train the wrong thing.</p>
+
+<div class="box note">
+  <span class="label">How it works</span>
+  <p>Watch the label under the chamber to see what Nibbles is doing. Click <strong>Reward</strong> (or press the space bar) to drop a food pellet. The bars on the right show how strong each habit is right now; reinforced behaviors grow. Once a step happens reliably, raise the bar: stop rewarding it and wait for the next step. Unrewarded behaviors slowly drift back toward their starting levels. Nothing you do is saved or sent anywhere.</p>
+</div>
+
+<div class="widget lab" id="ratLab">
+  <h3>The operant chamber <span class="tryit">Play</span></h3>
+  <div class="stage">
+    <div>
+      <div class="scene">
+        <svg id="box" viewBox="0 0 600 360" role="img" aria-label="Top-down view of an operant chamber. A rat moves around the floor. A lever and food tray are on the right wall.">
+          <rect x="10" y="10" width="580" height="340" rx="6" fill="#f6f3ea" stroke="#5d6b78" stroke-width="6"/>
+          <g stroke="#e2dccb" stroke-width="2">
+            <line x1="10" y1="70" x2="590" y2="70"/><line x1="10" y1="130" x2="590" y2="130"/><line x1="10" y1="190" x2="590" y2="190"/><line x1="10" y1="250" x2="590" y2="250"/><line x1="10" y1="310" x2="590" y2="310"/>
+          </g>
+          <!-- light -->
+          <circle id="lamp" cx="560" cy="60" r="12" fill="#e9e3d0" stroke="#5d6b78" stroke-width="2"/>
+          <!-- lever -->
+          <rect x="574" y="150" width="16" height="60" fill="#5d6b78"/>
+          <rect id="lever" x="540" y="172" width="36" height="16" rx="3" fill="#a35617"/>
+          <!-- tray -->
+          <rect x="560" y="236" width="30" height="44" rx="4" fill="#cfd6dc" stroke="#5d6b78" stroke-width="2"/>
+          <circle id="pellet" cx="575" cy="258" r="6" fill="#8a4a13" opacity="0"/>
+          <g id="rat">
+            <path id="tail" d="M-30,0 C-55,4 -70,20 -95,14" stroke="#c9a7a0" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse id="body" cx="0" cy="0" rx="34" ry="21" fill="#e8e5df" stroke="#9c958a" stroke-width="2"/>
+            <g id="headg">
+              <ellipse cx="34" cy="0" rx="17" ry="13" fill="#eeebe5" stroke="#9c958a" stroke-width="2"/>
+              <circle cx="27" cy="-12" r="7" fill="#f1c6c6" stroke="#9c958a" stroke-width="1.5"/>
+              <circle cx="27" cy="12" r="7" fill="#f1c6c6" stroke="#9c958a" stroke-width="1.5"/>
+              <circle cx="40" cy="-5" r="2.4" fill="#9c2a2a"/><circle cx="40" cy="5" r="2.4" fill="#9c2a2a"/>
+              <circle cx="51" cy="0" r="3" fill="#d9546a"/>
+            </g>
+          </g>
+          <text id="flash" x="300" y="44" text-anchor="middle" font-size="22" font-weight="800" fill="#1b6b48" opacity="0">Reward!</text>
+        </svg>
+      </div>
+      <p class="status" id="doing" aria-live="polite" style="margin-top:10px;font-size:18px">Nibbles is <strong>exploring</strong>.</p>
+    </div>
+    <div class="panel2">
+      <button type="button" class="primary pullbtn" id="bReward">Reward (space)</button>
+      <div class="row">
+        <div class="ro"><span class="k">Rewards given</span><span class="v" id="nRew">0</span></div>
+        <div class="ro"><span class="k">Lever presses</span><span class="v" id="nPress">0</span></div>
+      </div>
+      <div id="bars" aria-label="Chance of each behavior"></div>
+      <label class="toggle-line" style="margin:0"><input type="checkbox" id="autoPress"> Reward every lever press automatically</label>
+      <label class="toggle-line" style="margin:0"><input type="checkbox" id="timer"> Skinner's experiment: food every 6 seconds, no matter what</label>
+      <div class="bigbtns"><button type="button" id="bReset">Start over</button><button type="button" id="bFast" aria-pressed="false">Speed: normal</button></div>
+    </div>
+  </div>
+
+  <p class="status" id="coach" aria-live="polite" style="margin-top:14px">Tip: start by rewarding Nibbles whenever he <strong>looks at the lever</strong> or <strong>walks toward it</strong>.</p>
+
+  <p class="gsub">Your missions</p>
+  <ol class="missions" id="missions">
+    <li data-m="first">Get Nibbles to <strong>press the lever once</strong>. <span class="why">Every press starts somewhere. Rewarding steps toward the lever (looking, approaching, sniffing it) is shaping by successive approximations.</span></li>
+    <li data-m="shaped">Shape it fully: <strong>5 lever presses within 30 seconds</strong>. <span class="why">Shaped! Reinforced behavior became more likely, exactly as the law of effect predicts.</span></li>
+    <li data-m="extinct">After shaping, turn off automatic rewards and stop rewarding. Wait until his <strong>pressing bar falls below a third of its peak</strong>. <span class="why">Extinction. A behavior that stops paying off fades, though it can come back if rewards return.</span></li>
+    <li data-m="super">Turn on Skinner's experiment (click <strong>Start over</strong> first for a clean test) and keep your hands off Reward until <strong>one non-lever behavior (pacing, grooming, rearing up, or turning in circles) becomes a habit</strong>. The lab tells you when. <span class="why">Superstitious behavior. Food arrived on a timer, but whatever Nibbles happened to be doing got reinforced anyway. That is how Skinner's pigeons developed their rituals.</span></li>
+  </ol>
+  <p class="done" id="allDone"></p>
+</div>
+
+<h2 id="debrief"><span class="num">1</span>What Just Happened?</h2>
+<ul>
+  <li><strong>Law of effect:</strong> every reward made the behavior it followed more likely. You watched that happen on the bars.</li>
+  <li><strong>Shaping:</strong> you could not wait for a full lever press, so you reinforced <em>successive approximations</em>: looking, approaching, sniffing, pressing.</li>
+  <li><strong>Timing:</strong> reinforcement strengthens whatever happens right before it. A late click rewards the wrong behavior. Animal trainers use a "clicker" to mark the exact moment.</li>
+  <li><strong>The food pellet</strong> is a <strong>primary reinforcer</strong>, and because it is added, this is <strong>positive reinforcement</strong>.</li>
+  <li><strong>Superstitious behavior:</strong> when food came on a timer, an unrelated behavior got strengthened by accident.</li>
+  <li><strong>Extinction:</strong> when the rewards stopped, pressing faded.</li>
+</ul>
+
+<div class="box warn">
+  <span class="label">One honest limit of this simulation</span>
+  <p>Nibbles is a simple model: each behavior has a chance, and rewards raise it. Real rats learn faster in some ways (they quickly connect the food tray with the click of the feeder) and slower in others, and instinctive drift means some behaviors cannot be shaped at all. The core idea, reinforcement strengthening whatever it follows, is exactly right.</p>
+</div>
+
+<h2 id="quiz"><span class="num">2</span>Lab Check</h2>
+<p>Four questions about what you just did.</p>
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<div class="pagenav">
+  <a href="lab-condition-the-dog.html"><span class="dir">&larr; Previous lab</span><span class="t">Condition the Dog</span></a>
+  <a href="lab-mystery-machine.html"><span class="dir">Next lab &rarr;</span><span class="t">The Mystery Machine</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 3: Development and Learning. Interactive lab for Topic 3.8.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = {
+  quiz: [
+    ['Nibbles almost never pressed the lever on his own, so you rewarded looking at it, then approaching it, then sniffing it. This technique is called:', ['shaping', 'extinction', 'negative reinforcement', 'generalization'], 0,
+      'Reinforcing successive approximations of a target behavior is shaping.'],
+    ['Dropping a food pellet after a behavior to make that behavior more likely is an example of:', ['positive punishment', 'negative reinforcement', 'positive reinforcement', 'negative punishment'], 2,
+      'Something pleasant was added (positive) and the behavior increased (reinforcement).'],
+    ['When food came every 6 seconds no matter what Nibbles did, he started repeating a random behavior more often. This demonstrates:', ['instinctive drift', 'superstitious behavior', 'learned helplessness', 'spontaneous recovery'], 1,
+      'A reinforcer that happened to follow an unrelated behavior strengthened it. Skinner saw the same thing with pigeons.'],
+    ['A student kept clicking Reward a second too late, just after Nibbles stopped looking at the lever and started grooming. What most likely happened?', ['Looking at the lever got stronger.', 'Grooming got stronger, because reinforcement strengthens whatever behavior it immediately follows.', 'Nothing changed, because late rewards have no effect.', 'Nibbles learned to avoid the lever.'], 1,
+      'Timing is everything in operant conditioning: the consequence strengthens the behavior happening right before it.']
+  ]
+};
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var B = {
+    explore: { label: 'pacing around the chamber', bar: 'Pacing around', base: 2.2 },
+    groom: { label: 'grooming his whiskers', bar: 'Grooming', base: 1.2 },
+    rear: { label: 'rearing up on his hind legs', bar: 'Rearing up', base: 1.0 },
+    spin: { label: 'turning in a circle', bar: 'Turning in circles', base: 0.5 },
+    look: { label: 'looking at the lever', bar: 'Looking at lever', base: 1.2 },
+    approach: { label: 'walking toward the lever', bar: 'Walking to lever', base: 0.9 },
+    sniff: { label: 'sniffing the lever', bar: 'Sniffing lever', base: 0.6, near: true },
+    press: { label: 'PRESSING THE LEVER', bar: 'Pressing lever', base: 0.2, near: true }
+  };
+  var KEYS = Object.keys(B);
+  var SPREAD = { look: { approach: 1.5 }, approach: { sniff: 1.6, look: 1.1 }, sniff: { press: 2.5 } };
+  var LEVER = { x: 505, y: 180 }, TRAY = { x: 528, y: 258 };
+  var superK = 'grooming', w, rat, cur, boutEnd, rewarded, eating, nRew, presses, pressTimes, done, pressPeak, shapedAt, timerRewards, speed, lastTimer, coachLock;
+  var baseShare = {};
+  (function () { var s = 0; KEYS.forEach(function (k) { s += B[k].base; }); KEYS.forEach(function (k) { baseShare[k] = B[k].base / s; }); })();
+
+  function reset() {
+    w = {}; KEYS.forEach(function (k) { w[k] = B[k].base; });
+    rat = { x: 160, y: 220, a: -0.3, tx: 160, ty: 220, scale: 1, wob: 0 };
+    cur = null; boutEnd = 0; rewarded = false; eating = 0; nRew = 0; presses = 0; pressTimes = []; done = {};
+    pressPeak = 0; shapedAt = 0; timerRewards = 0; lastTimer = performance.now(); coachLock = 0;
+    $('timer').checked = false; $('autoPress').checked = false;
+    document.querySelectorAll('#missions li').forEach(function (li) { li.classList.remove('ok'); });
+    $('allDone').className = 'done';
+    $('nRew').textContent = 0; $('nPress').textContent = 0;
+    coach('Tip: start by rewarding Nibbles whenever he <strong>looks at the lever</strong> or <strong>walks toward it</strong>.');
+    nextBout(performance.now());
+    bars();
+  }
+
+
+  function share(k) { var s = 0; KEYS.forEach(function (j) { s += w[j]; }); return w[k] / s; }
+  function near() { return Math.hypot(rat.x - LEVER.x, rat.y - LEVER.y) < 110; }
+  function coach(t) { $('coach').innerHTML = t; }
+
+  /* Near the lever, the urge to approach turns into sniffing, and sniffing spills into pressing. */
+  function eff(k) {
+    if (!near()) return B[k].near ? 0 : w[k];
+    if (k === 'approach') return 0;
+    if (k === 'sniff') return w.sniff + 0.6 * w.approach;
+    if (k === 'press') return w.press + 0.25 * w.sniff;
+    return w[k];
+  }
+  function pick() {
+    var s = 0; KEYS.forEach(function (k) { s += eff(k); });
+    var r = Math.random() * s;
+    for (var i = 0; i < KEYS.length; i++) { r -= eff(KEYS[i]); if (r <= 0) return KEYS[i]; }
+    return 'explore';
+  }
+
+  function endBout() {
+    if (cur && !rewarded && cur !== 'eat') {
+      var f = cur === 'press' ? 0.82 : 0.97;
+      w[cur] = B[cur].base + (w[cur] - B[cur].base) * f;
+    }
+  }
+
+  function nextBout(now) {
+    endBout();
+    rewarded = false;
+    if (eating) { cur = 'eat'; eating = 0; rat.tx = TRAY.x; rat.ty = TRAY.y; boutEnd = now + 1300 / speed; show(); return; }
+    cur = pick();
+    var dur = (1100 + Math.random() * 700) / speed;
+    boutEnd = now + dur;
+    rat.spin = 0;
+    if (cur === 'explore') {
+      var ang = Math.random() * Math.PI * 2, d = near() ? 30 + Math.random() * 60 : 70 + Math.random() * 110;
+      rat.tx = Math.min(480, Math.max(70, rat.x + Math.cos(ang) * d));
+      rat.ty = Math.min(300, Math.max(60, rat.y + Math.sin(ang) * d));
+    } else if (cur === 'approach') {
+      rat.tx = LEVER.x - 70; rat.ty = LEVER.y + (Math.random() * 40 - 20);
+    } else if (cur === 'sniff' || cur === 'press') {
+      rat.tx = LEVER.x; rat.ty = LEVER.y;
+    } else { rat.tx = rat.x; rat.ty = rat.y; }
+    if (cur === 'press') {
+      setTimeout(function () {
+        if (cur !== 'press') return;
+        presses++; $('nPress').textContent = presses;
+        var t = performance.now(); pressTimes.push(t);
+        var lv = $('lever'); lv.setAttribute('transform', 'translate(0 8)'); setTimeout(function () { lv.removeAttribute('transform'); }, 300);
+        if ($('autoPress').checked) reward();
+        check();
+      }, 450 / speed);
+    }
+    show();
+  }
+
+  function show() {
+    var lab = cur === 'eat' ? 'eating the food pellet' : B[cur].label;
+    $('doing').innerHTML = 'Nibbles is <strong>' + lab + '</strong>.';
+  }
+
+  function reward(fromTimer) {
+    if (cur === 'eat' || rewarded) return;
+    rewarded = true; nRew++; $('nRew').textContent = nRew;
+    var b = cur;
+    w[b] = Math.min(20, w[b] * 2.5);
+    if (SPREAD[b]) for (var k in SPREAD[b]) w[k] = Math.min(20, w[k] * SPREAD[b][k]);
+    if (b === 'press') pressPeak = Math.max(pressPeak, share('press'));
+    $('pellet').setAttribute('opacity', '1');
+    var f = $('flash'); f.textContent = 'Reward! (' + B[b].bar.toLowerCase() + ')'; f.setAttribute('opacity', '1');
+    setTimeout(function () { f.setAttribute('opacity', '0'); }, 900);
+    var lamp = $('lamp'); lamp.setAttribute('fill', '#f2c14e'); setTimeout(function () { lamp.setAttribute('fill', '#e9e3d0'); }, 400);
+    eating = 1;
+    if (fromTimer) timerRewards++;
+    boutEnd = Math.min(boutEnd, performance.now() + 250);
+    coachFor(b, fromTimer);
+    bars(); check();
+  }
+
+  function coachFor(b, fromTimer) {
+    if (fromTimer) { coach('The timer dropped food while Nibbles was <strong>' + B[b].bar.toLowerCase() + '</strong>. Watch which behavior starts to grow.'); return; }
+    var sup = ['groom', 'rear', 'spin', 'explore'];
+    if (sup.indexOf(b) > -1 && share(b) > baseShare[b] * 2) {
+      coach('Careful: you have rewarded <strong>' + B[b].bar.toLowerCase() + '</strong> several times, so Nibbles does it more. That is how a superstitious habit gets started. Reward only steps toward the lever.');
+    } else if (b === 'look' && share('look') > 0.35) coach('Nibbles looks at the lever a lot now. Real trainers raise the bar at this point: stop rewarding looking and wait for him to <strong>walk toward</strong> or <strong>sniff</strong> the lever.');
+    else if (b === 'look' || b === 'approach') coach('Good timing. Rewarding <strong>' + B[b].bar.toLowerCase() + '</strong> moves Nibbles one step closer to a press.');
+    else if (b === 'sniff') coach('Close! Sniffing the lever is the last step before pressing it. Keep rewarding it until he presses.');
+    else if (b === 'press') coach('A rewarded press. Now the lever behavior itself is being reinforced.');
+  }
+
+  function check() {
+    function hit(m) {
+      if (done[m]) return; done[m] = true;
+      document.querySelector('#missions li[data-m="' + m + '"]').classList.add('ok');
+      if (m === 'super') coach('There it is: <strong>' + B[superK].bar.toLowerCase() + '</strong> has become a habit, even though it never caused the food. That is a superstitious behavior.');
+      if (Object.keys(done).length === 4) { $('allDone').className = 'done open'; $('allDone').textContent = 'All four missions complete. You shaped a behavior, extinguished it, and created a superstition.'; }
+    }
+    var now = performance.now();
+    if (presses >= 1) hit('first');
+    var recent = pressTimes.filter(function (t) { return now - t < 30000; });
+    if (recent.length >= 5) { if (!done.shaped) { shapedAt = now; pressPeak = Math.max(pressPeak, share('press')); } hit('shaped'); }
+    if (done.shaped && !$('autoPress').checked && pressPeak > 0 && share('press') < pressPeak / 3) hit('extinct');
+    if ($('timer').checked && timerRewards >= 4) {
+      ['explore', 'groom', 'rear', 'spin'].forEach(function (k) { if (w[k] >= B[k].base * 4) { superK = k; hit('super'); } });
+    }
+  }
+
+  function bars() {
+    var el = $('bars'), html = '';
+    KEYS.forEach(function (k) {
+      var p = share(k) * 100;
+      var col = (k === 'press') ? '#a35617' : (['look', 'approach', 'sniff'].indexOf(k) > -1 ? '#0f5c5e' : '#6b7885');
+      html += '<div style="display:grid;grid-template-columns:132px 1fr 42px;gap:8px;align-items:center;font-size:13.5px;margin:4px 0">' +
+        '<span style="font-weight:600;color:#243c50">' + B[k].bar + '</span>' +
+        '<span style="background:#e9edf0;height:12px;border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:' + Math.min(100, p).toFixed(1) + '%;background:' + col + ';transition:width .3s"></i></span>' +
+        '<span style="text-align:right;color:#5d6b78">' + p.toFixed(0) + '%</span></div>';
+    });
+    el.innerHTML = '<div class="meterlab" style="margin-bottom:4px"><span>How strong each habit is</span></div>' + html;
+  }
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000) * speed; last = now;
+    if (now >= boutEnd) { if (cur === 'eat') $('pellet').setAttribute('opacity', '0'); nextBout(now); bars(); check(); }
+    if ($('timer').checked && now - lastTimer > 6000 / speed) { lastTimer = now; reward(true); }
+    if (!$('timer').checked) lastTimer = now;
+    var dx = rat.tx - rat.x, dy = rat.ty - rat.y, dist = Math.hypot(dx, dy), sp = (cur === 'eat' ? 260 : 150) * dt;
+    if (dist > 2) {
+      rat.x += dx / dist * Math.min(sp, dist); rat.y += dy / dist * Math.min(sp, dist);
+      rat.a = Math.atan2(dy, dx);
+    } else if (cur === 'look' || cur === 'sniff' || cur === 'press') {
+      var ta = Math.atan2(LEVER.y - rat.y, LEVER.x + 40 - rat.x); rat.a += (ta - rat.a) * Math.min(1, dt * 6);
+    } else if (cur === 'eat') {
+      rat.a += (0 - rat.a) * Math.min(1, dt * 6);
+    }
+    if (cur === 'spin') rat.a += dt * 5.5;
+    var sc = cur === 'rear' ? 1.18 : 1;
+    rat.scale += (sc - rat.scale) * Math.min(1, dt * 8);
+    rat.wob = (cur === 'groom' || cur === 'sniff' || cur === 'eat') ? Math.sin(now / 90) * 4 : 0;
+    $('rat').setAttribute('transform', 'translate(' + rat.x.toFixed(1) + ' ' + rat.y.toFixed(1) + ') rotate(' + (rat.a * 180 / Math.PI).toFixed(1) + ') scale(' + rat.scale.toFixed(3) + ')');
+    $('headg').setAttribute('transform', 'translate(' + (rat.wob / 2).toFixed(1) + ' ' + rat.wob.toFixed(1) + ')');
+    $('body').setAttribute('fill', cur === 'rear' ? '#f4f2ee' : '#e8e5df');
+    requestAnimationFrame(frame);
+  }
+
+  speed = 1;
+  $('bReward').addEventListener('click', function () { reward(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.code === 'Space' && !/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) { e.preventDefault(); reward(false); }
+  });
+  $('bReset').addEventListener('click', reset);
+  $('bFast').addEventListener('click', function () {
+    speed = speed === 1 ? 2 : 1;
+    this.textContent = 'Speed: ' + (speed === 1 ? 'normal' : 'fast');
+    this.setAttribute('aria-pressed', speed === 2 ? 'true' : 'false');
+  });
+  $('timer').addEventListener('change', function () { if (this.checked) { timerRewards = 0; coach('Skinner\'s experiment is running: food drops every 6 seconds no matter what Nibbles does. Keep your hands off the Reward button and watch the bars.'); } });
+  reset();
+  requestAnimationFrame(frame);
+})();
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+<script>
+/* Graph Lab: data-driven charts with data questions and calculation checks.
+   Each page defines window.GRAPHS; nothing is saved or sent anywhere. */
+(function () {
+  var G = window.GRAPHS || [];
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { a: '#0f5c5e', b: '#a35617', c: '#2f5d80', d: '#9c2a2a', e: '#1b6b48', g: '#6b7885' };
+  var LET = ['A', 'B', 'C', 'D'];
+  function S(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function H(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    opts.querySelectorAll('button').forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  G.forEach(function (g) {
+    var box = document.getElementById(g.id);
+    if (!box) return;
+    var h = H('h3'); h.appendChild(document.createTextNode(g.title + ' '));
+    h.appendChild(H('span', 'tryit', g.tag || 'Read the data')); box.appendChild(h);
+    if (g.intro) { var ip = H('p', 'gintro'); ip.innerHTML = g.intro; box.appendChild(ip); }
+
+    var W = 760, HT = g.height || 420, L = 74, R = 26, T = 26, B = 66;
+    var PW = W - L - R, PH = HT - T - B;
+    var tg = H('div', 'gtoggles'); box.appendChild(tg);
+    var svg = S('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + HT, role: 'img' });
+    svg.setAttribute('aria-label', g.alt || g.title);
+    box.appendChild(svg);
+
+    var y = g.y, ymin = y.min || 0;
+    function py(v) { return T + PH - (v - ymin) / (y.max - ymin) * PH; }
+    /* gridlines and y ticks */
+    y.ticks.forEach(function (t) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(t), y2: py(t), stroke: '#dfe4e8', 'stroke-width': 1 }));
+      svg.appendChild(S('text', { x: L - 10, y: py(t) + 4.5, 'text-anchor': 'end', 'class': 'tick' }, (y.fmt ? y.fmt(t) : t) + (y.suffix || '')));
+    });
+    var yl = S('text', { x: 20, y: T + PH / 2, 'text-anchor': 'middle', 'class': 'axlab', transform: 'rotate(-90 20 ' + (T + PH / 2) + ')' }, y.label);
+    svg.appendChild(yl);
+
+    var layers = {};
+    function layer(name) { var gg = S('g', {}); svg.appendChild(gg); layers[name] = gg; return gg; }
+
+    if (g.type === 'bar') {
+      var cats = g.cats, ns = g.series.length, band = PW / cats.length;
+      var bw = Math.min(70, band * 0.72 / ns);
+      cats.forEach(function (c, i) {
+        var cx = L + band * (i + 0.5);
+        var lines = String(c).split('\n');
+        lines.forEach(function (ln, k) {
+          svg.appendChild(S('text', { x: cx, y: T + PH + 22 + k * 16, 'text-anchor': 'middle', 'class': 'tick', style: 'fill:#243c50;font-weight:600' }, ln));
+        });
+      });
+      var vals = layer('vals'); vals.style.display = g.showValues ? '' : 'none';
+      g.series.forEach(function (s, si) {
+        var col = COL[s.color] || s.color;
+        s.vals.forEach(function (v, i) {
+          var x0 = L + band * (i + 0.5) - bw * ns / 2 + bw * si;
+          var r = S('rect', { x: x0 + 2, y: py(v), width: bw - 4, height: py(ymin) - py(v), fill: col, rx: 2 });
+          if (s.hatch) r.setAttribute('fill-opacity', '.55');
+          r.appendChild(S('title', {}, (s.name ? s.name + ', ' : '') + cats[i].replace('\n', ' ') + ': ' + v + (y.suffix || '')));
+          svg.insertBefore(r, vals);
+          vals.appendChild(S('text', { x: x0 + bw / 2, y: py(v) - 7, 'text-anchor': 'middle', 'class': 'vlab', style: 'fill:' + col }, v + (y.suffix || '')));
+        });
+      });
+      if (g.series.length > 1 || g.series[0].name) {
+        g.series.forEach(function (s) {
+          var lab = H('label'); var sw = H('span', 'sw blk'); sw.style.background = COL[s.color] || s.color;
+          if (s.hatch) sw.style.opacity = '.55';
+          lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); lab.style.cursor = 'default';
+          tg.appendChild(lab);
+        });
+      }
+      var vlab = H('label'); var vcb = H('input'); vcb.type = 'checkbox'; vcb.checked = !!g.showValues;
+      vcb.addEventListener('change', function () { vals.style.display = vcb.checked ? '' : 'none'; });
+      vlab.appendChild(vcb); vlab.appendChild(document.createTextNode('Show exact values')); tg.appendChild(vlab);
+    } else {
+      var x = g.x;
+      var px = function (v) { return L + (v - x.min) / (x.max - x.min) * PW; };
+      /* shaded bands (phases) */
+      if (g.bands) {
+        var bl = layer('bands');
+        g.bands.forEach(function (b, i) {
+          bl.appendChild(S('rect', { x: px(b.from), y: T, width: px(b.to) - px(b.from), height: PH, fill: i % 2 ? '#fdf1e6' : '#eef4f4', opacity: .9 }));
+          var lines = b.text.split('\n');
+          lines.forEach(function (ln, k) {
+            bl.appendChild(S('text', { x: (px(b.from) + px(b.to)) / 2, y: T + 16 + k * 14, 'text-anchor': 'middle', 'class': 'band', style: 'fill:' + (i % 2 ? '#8a4a13' : '#0c4749') }, ln));
+          });
+        });
+        bl.style.display = g.bandsHidden ? 'none' : '';
+        svg.insertBefore(bl, svg.firstChild);
+        if (g.bandsHidden) {
+          var blab = H('label'); var bcb = H('input'); bcb.type = 'checkbox';
+          bcb.addEventListener('change', function () { bl.style.display = bcb.checked ? '' : 'none'; });
+          blab.appendChild(bcb); blab.appendChild(document.createTextNode(g.bandsToggle || 'Show labels')); tg.appendChild(blab);
+        }
+      }
+      x.ticks.forEach(function (t) {
+        svg.appendChild(S('line', { x1: px(t), x2: px(t), y1: T + PH, y2: T + PH + 6, stroke: '#5d6b78' }));
+        svg.appendChild(S('text', { x: px(t), y: T + PH + 22, 'text-anchor': 'middle', 'class': 'tick' }, t));
+      });
+      (g.vlines || []).forEach(function (vl) {
+        svg.appendChild(S('line', { x1: px(vl.x), x2: px(vl.x), y1: T, y2: T + PH, stroke: '#a35617', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+        svg.appendChild(S('text', { x: px(vl.x) + 6, y: T + 14, 'text-anchor': 'start', 'class': 'note', style: 'fill:#a35617' }, vl.text));
+      });
+      g.series.forEach(function (s) {
+        var col = COL[s.color] || s.color;
+        var sg = S('g', {});
+        var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' ');
+        var path = S('path', { d: d, fill: 'none', stroke: col, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        if (s.dash) path.setAttribute('stroke-dasharray', '9 6');
+        path.appendChild(S('title', {}, s.name));
+        sg.appendChild(path);
+        if (s.dots) s.pts.forEach(function (p) {
+          var c = S('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.5, fill: col });
+          c.appendChild(S('title', {}, s.name + ': ' + (x.pre || '') + p[0] + ', ' + p[1] + (y.suffix || '')));
+          sg.appendChild(c);
+        });
+        (s.ticks || []).forEach(function (p) { /* reinforcement hash marks */
+          sg.appendChild(S('line', { x1: px(p[0]) - 6, y1: py(p[1]) + 6, x2: px(p[0]) + 6, y2: py(p[1]) - 6, stroke: col, 'stroke-width': 2.2 }));
+        });
+        if (s.label) {
+          sg.appendChild(S('text', { x: px(s.label[0]), y: py(s.label[1]), 'text-anchor': s.label[2] || 'start', 'class': 'vlab', style: 'fill:' + col + ';font-size:14px' }, s.label[3] || s.name));
+        }
+        svg.appendChild(sg);
+        if (s.toggle !== false) {
+          var lab = H('label'); var cb = H('input'); cb.type = 'checkbox'; cb.checked = !s.hidden;
+          sg.style.display = s.hidden ? 'none' : '';
+          cb.addEventListener('change', function () { sg.style.display = cb.checked ? '' : 'none'; });
+          var sw = H('span', 'sw' + (s.dash ? ' dash' : '')); sw.style.color = col;
+          lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); tg.appendChild(lab);
+        }
+      });
+      (g.notes || []).forEach(function (n) {
+        svg.appendChild(S('text', { x: px(n[0]), y: py(n[1]), 'text-anchor': n[3] || 'middle', 'class': 'note', style: 'fill:#243c50' }, n[2]));
+      });
+    }
+    (g.hlines || []).forEach(function (hl) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(hl.y), y2: py(hl.y), stroke: '#9c2a2a', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+      svg.appendChild(S('text', { x: L + PW - 4, y: py(hl.y) - 7, 'text-anchor': 'end', 'class': 'note', style: 'fill:#9c2a2a;paint-order:stroke;stroke:#fff;stroke-width:5px' }, hl.text));
+    });
+    /* axes */
+    svg.appendChild(S('line', { x1: L, x2: L + PW, y1: T + PH, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    svg.appendChild(S('line', { x1: L, x2: L, y1: T, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    if (g.x && g.x.label) svg.appendChild(S('text', { x: L + PW / 2, y: HT - 12, 'text-anchor': 'middle', 'class': 'axlab' }, g.x.label));
+    if (!tg.childNodes.length) tg.style.display = 'none';
+
+    if (g.note) box.appendChild(H('p', 'gnote', g.note));
+
+    /* optional data table */
+    if (g.table) {
+      var det = H('details', 'gtable'); var sm = H('summary', '', 'Show the data as a table'); det.appendChild(sm);
+      var tb = H('table'); var th = H('thead'); var tr = H('tr');
+      g.table[0].forEach(function (c) { tr.appendChild(H('th', '', c)); }); th.appendChild(tr); tb.appendChild(th);
+      var bd = H('tbody');
+      g.table.slice(1).forEach(function (row) { var r = H('tr'); row.forEach(function (c) { r.appendChild(H('td', '', String(c))); }); bd.appendChild(r); });
+      tb.appendChild(bd); det.appendChild(tb); box.appendChild(det);
+    }
+
+    /* data questions */
+    if (g.questions && g.questions.length) {
+      box.appendChild(H('p', 'gsub', 'What does the graph show?'));
+      g.questions.forEach(function (q, i) {
+        var d = H('div', 'case');
+        d.appendChild(H('span', 'cnum', 'Data question ' + (i + 1)));
+        var p = H('p', 'ctext'); p.textContent = q[0]; d.appendChild(p);
+        var opts = H('div', 'opts stack'); var fb = H('div', 'fb'); fb.setAttribute('aria-live', 'polite');
+        q[1].forEach(function (txt, j) {
+          var b = H('button'); b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            markChoice(opts, fb, j, q[2], j === q[2] ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+          });
+          opts.appendChild(b);
+        });
+        d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
+      });
+    }
+
+    /* calculations */
+    if (g.calcs && g.calcs.length) {
+      box.appendChild(H('p', 'gsub', 'Run the numbers'));
+      var cw = H('div', 'gcalc'); box.appendChild(cw);
+      g.calcs.forEach(function (c, i) {
+        var d = H('div', 'calc');
+        var p = H('p', 'cprompt'); p.innerHTML = c.q; d.appendChild(p);
+        var row = H('div', 'crow');
+        var f = H('div', 'field'); var lb = H('label', '', c.label || 'Your answer');
+        var inp = H('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        lb.htmlFor = inp.id = g.id + 'c' + i; f.appendChild(lb); f.appendChild(inp); row.appendChild(f);
+        var chk = H('button', 'primary', 'Check'); chk.type = 'button';
+        var sw = H('button', '', 'Show the work'); sw.type = 'button';
+        row.appendChild(chk); row.appendChild(sw); d.appendChild(row);
+        var msg = H('p', 'cmsg'); msg.setAttribute('aria-live', 'polite'); d.appendChild(msg);
+        var wk = H('div', 'worked'); wk.textContent = c.work; d.appendChild(wk);
+        function check() {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v)) { msg.className = 'cmsg bad'; msg.textContent = 'Enter a number first.'; return; }
+          var ok = Math.abs(v - c.ans) <= (c.tol === undefined ? 0.05 : c.tol);
+          inp.className = ok ? 'ok' : 'bad';
+          msg.className = 'cmsg ' + (ok ? 'ok' : 'bad');
+          msg.textContent = ok ? 'Correct. ' + (c.after || '') : 'Not yet. Check your setup and try again, or open the work.';
+        }
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        sw.addEventListener('click', function () {
+          var o = wk.classList.toggle('open'); sw.textContent = o ? 'Hide the work' : 'Show the work';
+        });
+        cw.appendChild(d);
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

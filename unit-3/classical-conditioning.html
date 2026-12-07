@@ -463,6 +463,44 @@ svg.chart .note{font-size:13px;font-weight:700}
 .gtable th,.gtable td{padding:8px 10px 8px 0}
 @media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
 
+/* ------------------------------------------------ interactive labs */
+.lab .stage{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){ .lab .stage{grid-template-columns:1fr} }
+.lab .scene{background:#f6f3ea;border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden}
+.lab .panel2{display:flex;flex-direction:column;gap:14px}
+.lab .bigbtns{display:flex;flex-wrap:wrap;gap:10px}
+.lab .bigbtns button{font-size:16px;padding:12px 18px;flex:1 1 140px}
+.lab .status{font-size:16px;margin:0;min-height:2.6em;color:var(--ink-soft)}
+.lab .status strong{color:var(--ink)}
+.lab .tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.lab .tagrow span{font-size:13px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:3px;background:var(--soft);color:var(--accent-d)}
+.lab .tagrow span.on{background:var(--accent2);color:#fff}
+.meter{height:18px;background:#e9edf0;border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s}
+.meterlab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.missions{list-style:none;padding:0;margin:8px 0 0;counter-reset:m}
+.missions li{position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);font-size:16px;margin:0}
+.missions li:last-child{border-bottom:1px solid var(--line)}
+.missions li::before{counter-increment:m;content:counter(m);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;
+  border:2px solid var(--line-d);color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.missions li.ok::before{content:'\2713';background:var(--green);border-color:var(--green);color:#fff}
+.missions li.ok{color:var(--muted)}
+.missions li .why{display:none;font-size:15px;color:var(--green);margin-top:4px}
+.missions li.ok .why{display:block}
+.lab .minichart{background:var(--surface);border:1px solid var(--line);border-radius:4px;margin-top:16px}
+.lab .seg{display:inline-flex;border:1px solid var(--accent);border-radius:3px;overflow:hidden}
+.lab .seg button{border:0;border-radius:0;padding:8px 12px;font-size:14px}
+.lab .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.lab .small{font-size:14px;color:var(--muted)}
+.pullbtn{font-size:22px!important;padding:22px 10px!important;width:100%;letter-spacing:.06em}
+.coinpop{position:absolute;font-weight:800;color:#b8860b;font-size:22px;pointer-events:none;animation:pop 0.9s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-50px)}}
+.lab table.res{width:100%;margin:12px 0 0;font-size:15.5px}
+.lab .guess{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lab .guess button{flex:1 1 120px}
+@media (prefers-reduced-motion:reduce){ .coinpop{animation:none;opacity:0} .meter i{transition:none} }
+
 </style>
 </head>
 
@@ -624,6 +662,11 @@ svg.chart .note{font-size:13px;font-weight:700}
 <div class="widget glab" id="gCurve"></div>
 <div class="widget glab" id="gGen"></div>
 <div class="widget glab" id="gGarcia"></div>
+
+<div class="box key">
+  <span class="label">Try it yourself: Condition the Dog</span>
+  <p>Run Pavlov's experiment on a virtual dog. Pair a tone with food, extinguish it, watch spontaneous recovery after a night of rest, and test generalization to new pitches while your own acquisition curve draws itself. <a href="lab-condition-the-dog.html">Open the Condition the Dog lab &rarr;</a></p>
+</div>
 
 <h2 id="emotion"><span class="num">7</span>Conditioned Emotions</h2>
 
