@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>1.1 Interaction of Heredity and Environment | AP Psychology</title>
+<style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+
+.hbar{display:flex;height:46px;border-radius:3px;overflow:hidden;background:#e9edf0;margin:24px 0 0}
+.hbar span{display:block;height:100%;transition:width .25s}
+.hbar .g,.hkey .g{background:var(--accent)} .hbar .e,.hkey .e{background:var(--accent2)}
+.hkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;font-weight:600;color:var(--ink-soft);margin:10px 0 0}
+.hkey i{display:inline-block;width:14px;height:14px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+@media (prefers-reduced-motion:reduce){.hbar span{transition:none}}
+
+/* phones: two-column tables wrap instead of scrolling; charts scroll so their labels stay readable */
+.cscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){ .tscroll > table{min-width:0} .cscroll svg.chart{min-width:600px} }
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.figscroll img{display:block;width:auto;max-width:100%;max-height:480px;height:auto;margin:0 auto}
+@media (max-width:600px){ .figscroll img{width:620px;max-width:none;max-height:none} .figscroll img.mid{width:500px;min-width:0} .figscroll img.fit{width:100%;min-width:0} }
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 1</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">1.1 Heredity and Environment</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Interaction of Heredity and Environment</h1>
+    <p class="tag">Born this way, or made this way? (Spoiler: yes.)</p>
+    <p class="meta">AP Psychology &bull; Unit 1: Biological Bases of Behavior &bull; CED Topic 1.1</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <ul>
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#terms">Key Terms</a></li>
+    <li><a href="#interact">Nature and Nurture</a></li>
+    <li><a href="#evolution">Evolutionary Perspective</a></li>
+    <li><a href="#eugenics">Eugenics</a></li>
+    <li><a href="#studies">Research Designs</a></li>
+    <li><a href="#heritability">Heritability</a></li>
+    <li><a href="#graph">Graph Lab</a></li>
+    <li><a href="#mixups">Don't Mix These Up</a></li>
+    <li><a href="#detective">Design Sorter</a></li>
+    <li><a href="#quiz">Self-Check Quiz</a></li>
+    <li><a href="#traps">AP Exam Traps</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<h2 id="start"><span class="num">1</span>Start Here</h2>
+
+<p class="lede">You have your mother's laugh, your grandfather's temper, and a deep loyalty to one particular bubble tea shop. Which of those did you inherit, and which did you pick up along the way? Psychologists stopped asking "nature <em>or</em> nurture?" a long time ago. The better question is how the two work together.</p>
+
+<ul class="eq">
+  <li>How do heredity and environment work together to shape who we are?</li>
+  <li>How can researchers separate the effects of genes from the effects of experience?</li>
+  <li>What happens when people twist the idea of "good genes" to justify harming others?</li>
+</ul>
+
+<div class="box note">
+  <span class="label">How to use this page</span>
+  <p>Read the key terms and sections, move the sliders in the <a href="#heritability">heritability activity</a>, work through the <a href="#graph">Graph Lab</a>, try the <a href="#detective">Design Sorter</a>, and finish with the <a href="#quiz">Self-Check Quiz</a>. Nothing you click or type is recorded, saved, or sent anywhere.</p>
+</div>
+
+<h2 id="terms"><span class="num">2</span>Key Terms at a Glance</h2>
+
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:32%">Term</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Heredity (nature)</td><td>Genetic or predisposed characteristics that influence physical, behavioral, and mental traits and processes.</td></tr>
+    <tr><td class="term">Environmental factors (nurture)</td><td>The external factors a person experiences, such as family interactions, education, culture, and nutrition.</td></tr>
+    <tr><td class="term">Genetic predisposition</td><td>An inherited increase in the likelihood of developing a trait or condition. Likelihood is not certainty.</td></tr>
+    <tr><td class="term">Evolutionary perspective</td><td>An approach that explores how natural selection affects behavior and mental processes to increase survival and reproductive success.</td></tr>
+    <tr><td class="term">Natural selection</td><td>The process by which inherited traits that help survival and reproduction become more common over generations.</td></tr>
+    <tr><td class="term">Eugenics</td><td>A discredited movement that misused ideas about heredity and evolution to discriminate against people by controlling who could have children.</td></tr>
+    <tr><td class="term">Twin study</td><td>Research comparing identical twins with fraternal twins, or twins raised together with twins raised apart.</td></tr>
+    <tr><td class="term">Adoption study</td><td>Research comparing adopted people with their biological relatives and their adoptive relatives.</td></tr>
+    <tr><td class="term">Family study</td><td>Research examining whether a trait is more common among blood relatives than in the general population.</td></tr>
+    <tr><td class="term">Heritability</td><td>The proportion of the differences among people <strong>in a group</strong> that can be attributed to genes. Never a statement about one person.</td></tr>
+    <tr><td class="term">Epigenetics</td><td>The study of how experience can change whether genes are active, without changing the genes themselves.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="interact"><span class="num">3</span>Nature and Nurture, Together</h2>
+
+<p><span class="term">Heredity</span>, or "nature," is what you were born with: genetic or predisposed characteristics. <span class="term">Environmental factors</span>, or "nurture," are everything that happens to you from the outside: your family, your school, your culture, what you eat, even conditions before birth. The CED's big idea for this topic is that the two <strong>interact</strong> to shape behavior and mental processes.</p>
+
+<p>Interaction means more than "a bit of both." It means the effect of one <em>depends on</em> the other. Genes make certain outcomes more or less likely, and the environment helps decide which outcome you get.</p>
+
+<h3>Same gene, different outcome: PKU</h3>
+<p>Babies born with phenylketonuria (PKU) cannot break down phenylalanine, a substance found in protein-rich foods and in some diet sodas. Without treatment it builds up and damages the developing brain. Taiwan screens newborns for PKU, and a baby who starts a special diet early can develop typically. The gene has not changed at all. The environment has, and so has the outcome.</p>
+
+<figure class="diagram">
+<svg class="dg dg-wide" viewBox="0 0 640 220" role="img" aria-labelledby="pk-t pk-d"><title id="pk-t">PKU: one gene, two outcomes</title><desc id="pk-d">A baby born with the PKU gene who eats an ordinary diet develops brain damage. A baby born with the same gene who starts a special diet early develops typically.</desc>
+<defs><marker id="pkA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<text class="lab" x="10" y="20">NATURE</text><text class="lab" x="235" y="20">NURTURE</text><text class="lab" x="460" y="20">OUTCOME</text>
+<rect class="start" x="10" y="82" width="160" height="60" rx="4"/><text class="tb" x="90" y="108" text-anchor="middle">Born with PKU</text><text class="ts" x="90" y="127" text-anchor="middle">same gene</text>
+<path class="ar" d="M174,102 L230,66" marker-end="url(#pkA)"/><path class="ar" d="M174,122 L230,162" marker-end="url(#pkA)"/>
+<rect class="q" x="235" y="34" width="170" height="60" rx="4"/><text class="tb" x="320" y="60" text-anchor="middle">Ordinary diet</text><text class="ts" x="320" y="79" text-anchor="middle">phenylalanine builds up</text>
+<rect class="q" x="235" y="134" width="170" height="60" rx="4"/><text class="tb" x="320" y="160" text-anchor="middle">Special diet</text><text class="ts" x="320" y="179" text-anchor="middle">started soon after birth</text>
+<path class="ar" d="M409,64 H455" marker-end="url(#pkA)"/><path class="arY" d="M409,164 H455" marker-end="url(#pkA)"/>
+<rect class="bad" x="460" y="34" width="170" height="60" rx="4"/><text class="tb" x="545" y="69" text-anchor="middle">Brain damage</text>
+<rect class="out" x="460" y="134" width="170" height="60" rx="4"/><text class="tb" x="545" y="169" text-anchor="middle">Typical development</text>
+</svg>
+<svg class="dg dg-narrow" viewBox="0 0 340 290" role="img" aria-label="A baby born with PKU who eats an ordinary diet develops brain damage. With a special diet started early, a baby with the same gene develops typically.">
+<defs><marker id="pkB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<rect class="start" x="70" y="8" width="200" height="54" rx="4"/><text class="tb" x="170" y="31" text-anchor="middle">Born with PKU</text><text class="ts" x="170" y="50" text-anchor="middle">same gene</text>
+<path class="ar" d="M125,66 L84,98" marker-end="url(#pkB)"/><path class="ar" d="M215,66 L256,98" marker-end="url(#pkB)"/>
+<rect class="q" x="4" y="102" width="158" height="54" rx="4"/><text class="tb" x="83" y="134" text-anchor="middle">Ordinary diet</text>
+<rect class="q" x="178" y="102" width="158" height="54" rx="4"/><text class="tb" x="257" y="134" text-anchor="middle">Special diet, early</text>
+<path class="ar" d="M83,160 V200" marker-end="url(#pkB)"/><path class="arY" d="M257,160 V200" marker-end="url(#pkB)"/>
+<rect class="bad" x="4" y="205" width="158" height="54" rx="4"/><text class="tb" x="83" y="237" text-anchor="middle">Brain damage</text>
+<rect class="out" x="178" y="205" width="158" height="54" rx="4"/><text class="tb" x="257" y="237" text-anchor="middle" style="font-size:14px">Typical development</text>
+</svg>
+<figcaption>Is the brain damage caused by the gene or by the diet? The question has no answer, because it takes both.</figcaption>
+</figure>
+
+<h3>Predisposed is not predestined</h3>
+<p>A <span class="term">genetic predisposition</span> raises the odds of something. It does not guarantee it. A person may inherit a higher risk of alcohol use disorder and never develop it, partly because of the choices, friends, and stresses in their life. A student may be born with a good ear for music and never touch an instrument.</p>
+
+<p>Experience can even affect how genes work. <span class="term">Epigenetics</span> studies how experience changes whether genes are switched on or off without changing the genes themselves. Astronaut Scott Kelly spent almost a year in space while his identical twin, Mark, stayed on Earth. Researchers found that the activity of some of Scott's genes had shifted, and most of it went back to normal after he came home. (The CED does not name epigenetics, but it is a great example of interaction.)</p>
+
+<div class="box key">
+  <span class="label">Worked example</span>
+  <p>Mei is a gifted pianist. She was born with excellent finger coordination, and she has practiced three hours a day since she was five, in a home full of musicians. <strong>Heredity:</strong> the coordination. <strong>Environment:</strong> the practice and the musical home. <strong>Interaction:</strong> her inherited coordination made practice more rewarding, so she practiced more, and the practice developed what she was born with. On the exam, that third sentence is the one that explains the <em>relationship</em>.</p>
+</div>
+
+<h2 id="evolution"><span class="num">4</span>The Evolutionary Perspective</h2>
+
+<p>The <span class="term">evolutionary perspective</span> explores how <span class="term">natural selection</span> affects behavior and mental processes in ways that increase <strong>survival</strong> and <strong>reproductive success</strong>. The logic takes four steps:</p>
+
+<ol class="loop">
+  <li>People in a population differ from one another, and some of those differences are inherited.</li>
+  <li>Some inherited tendencies helped our ancestors survive and have children.</li>
+  <li>Those ancestors passed the tendencies on to more descendants.</li>
+  <li>Over many generations, the helpful tendencies became common.</li>
+</ol>
+
+<div class="tscroll">
+<table>
+  <thead><tr><th>Tendency today</th><th>How it may have helped our ancestors</th></tr></thead>
+  <tbody>
+    <tr><td>We learn to fear snakes and heights more easily than cars and electrical outlets.</td><td>People who avoided bites and falls lived long enough to have children. Cars are far too new for evolution to have caught up.</td></tr>
+    <tr><td>We crave sweet and fatty foods.</td><td>Calories were scarce, so seeking them out prevented starvation. The night market came later.</td></tr>
+    <tr><td>Babies cry when separated from caregivers, and caregivers find the sound hard to ignore.</td><td>Staying close to an adult kept infants alive.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Evolutionary explanations have limits. They can be hard to test, because nobody can run an experiment on the distant past, and it is easy to invent a story that fits a behavior after the fact. They also describe why a tendency <em>may have</em> spread. They do not say that the behavior is good, or that it cannot change.</p>
+
+<h2 id="eugenics"><span class="num">5</span>When the Idea Is Misused: Eugenics</h2>
+
+<p>The CED asks you to know that some theorists applied evolutionary principles in ways that discriminate against others. <span class="term">Eugenics</span> was a movement that claimed humanity could be "improved" by encouraging some people to have children and preventing others. Francis Galton, Charles Darwin's cousin, coined the word in 1883.</p>
+
+<p>The results were terrible. In 1927 the U.S. Supreme Court case <em>Buck v. Bell</em> allowed states to sterilize people against their will, and tens of thousands were. Nazi Germany used eugenic ideas to justify forced sterilization and mass murder.</p>
+
+<div class="box warn">
+  <span class="label">Why the science was wrong, too</span>
+  <p><strong>It ignored environment.</strong> Eugenicists blamed poverty and low test scores on bad genes while overlooking schooling, nutrition, and discrimination.</p>
+  <p><strong>It ignored interaction.</strong> Complex traits come from many genes working with experience. There is no single gene for intelligence or character to select.</p>
+  <p><strong>It mistook a value judgment for a fact.</strong> "Desirable" was decided by the people in power. Natural selection has no opinion about who is worth more.</p>
+</div>
+
+<h2 id="studies"><span class="num">6</span>How Researchers Untangle Genes and Environment</h2>
+
+<p>You cannot randomly assign babies to parents. Instead, researchers use situations that already exist, where people share different amounts of genes and environment. The CED names three designs. For each one, ask: <strong>who is being compared with whom?</strong></p>
+
+<div class="mcard">
+  <div class="head"><span class="name">Twin studies</span><span class="tag">Compare pairs of twins</span></div>
+  <div class="body"><dl>
+    <dt>The setup</dt><dd>Identical (monozygotic) twins share essentially all of their genes. Fraternal (dizygotic) twins share about half, like any siblings. Both kinds of twins grow up at the same time in the same home.</dd>
+    <dt>The logic</dt><dd>If identical twins are more alike on a trait than fraternal twins, genes probably play a role. If identical twins raised <strong>apart</strong> differ from each other, environment probably plays a role.</dd>
+    <dt>The catch</dt><dd>Identical twins may be treated more alike than fraternal twins, which could make genes look more important than they are.</dd>
+  </dl></div>
+</div>
+
+<div class="mcard">
+  <div class="head"><span class="name">Adoption studies</span><span class="tag">Compare two sets of relatives</span></div>
+  <div class="body"><dl>
+    <dt>The setup</dt><dd>Adopted children got their genes from one family and their home environment from another.</dd>
+    <dt>The logic</dt><dd>Similarity to <strong>biological</strong> relatives points to genes. Similarity to <strong>adoptive</strong> relatives points to environment.</dd>
+    <dt>The catch</dt><dd>Adoptive homes are usually screened, so they are not a random sample of all homes.</dd>
+  </dl></div>
+</div>
+
+<div class="mcard">
+  <div class="head"><span class="name">Family studies</span><span class="tag">Compare relatives with everyone else</span></div>
+  <div class="body"><dl>
+    <dt>The setup</dt><dd>Researchers measure how common a trait is among close relatives, distant relatives, and the general population.</dd>
+    <dt>The logic</dt><dd>If a trait becomes more common as people share more genes, heredity may be involved.</dd>
+    <dt>The catch</dt><dd>Close relatives usually share a home as well as genes, so a family study alone cannot separate the two. Speaking Taiwanese runs in families, and there is no gene for that.</dd>
+  </dl></div>
+</div>
+
+<div class="box note">
+  <span class="label">Science practice link</span>
+  <p>All three designs are <strong>non-experimental</strong>. Nobody manipulates genes or homes, so the results show relationships. Write that genes "are associated with" or "may influence" a trait, not that the study "proves genes cause" it.</p>
+</div>
+
+<h2 id="heritability"><span class="num">7</span>Heritability: Handle With Care</h2>
+
+<p><span class="term">Heritability</span> is the proportion of the differences among people in a group that can be attributed to genes. If the heritability of a trait is 0.50, about half of the <em>differences between people in that group</em> are linked to genetic differences. It does <strong>not</strong> mean that half of <em>your</em> trait came from your genes.</p>
+
+<p>The CED does not name heritability, but it is the number twin studies are used to estimate, so it is worth reading correctly. It also is not a fixed number. Heritability depends on the group you measure and on how varied that group's environments are. See for yourself.</p>
+
+<div class="widget" id="hbox">
+  <h3>What happens to heritability? <span class="tryit">Move the sliders</span></h3>
+  <p>Imagine measuring reading scores in one group of students. You control how much the students differ in their genes and how much they differ in their environments.</p>
+  <div class="ctrls">
+    <div class="ctrl"><label for="hG">Genetic differences: <span class="val" id="hGv"></span></label><input type="range" id="hG" min="0" max="10" step="1" value="5"></div>
+    <div class="ctrl"><label for="hE">Environmental differences: <span class="val" id="hEv"></span></label><input type="range" id="hE" min="0" max="10" step="1" value="5"></div>
+  </div>
+  <div class="hbar" id="hBar" role="img"><span class="g" id="hBg"></span><span class="e" id="hBe"></span></div>
+  <p class="hkey"><span><i class="g"></i>Differences linked to genes</span><span><i class="e"></i>Differences linked to environment</span></p>
+  <div class="readouts"><div class="ro"><span class="k">Heritability</span><span class="v" id="hV"></span></div></div>
+  <p class="commentary" id="hMsg" aria-live="polite"></p>
+  <div class="btnrow">
+    <button type="button" data-g="5" data-e="5">A typical mix</button>
+    <button type="button" data-g="5" data-e="0">Everyone gets the same environment</button>
+    <button type="button" data-g="5" data-e="10">Very unequal schools</button>
+    <button type="button" data-g="0" data-e="5">A group of clones</button>
+  </div>
+  <p class="gnote">Simplified model: heritability = genetic differences &divide; total differences. Real studies also have to deal with interaction.</p>
+</div>
+
+<div class="box key">
+  <span class="label">High heritability does not mean "can't change"</span>
+  <p>Height is highly heritable, yet average height in Taiwan has risen over the past century as nutrition and health care improved. Genes explain much of why one person in a group is taller than another. Environment explains why the whole group got taller.</p>
+</div>
+
+<h2 id="graph"><span class="num">8</span>Graph Lab</h2>
+<p>Real data from two of the most famous collections of twin, family, and adoption research. Read each graph before you turn on the exact values.</p>
+
+<div class="widget glab" id="gIQ"></div>
+<div class="widget glab" id="gSz"></div>
+
+<h2 id="mixups"><span class="num">9</span>Don't Mix These Up</h2>
+
+<div class="pair">
+  <div class="head">Twin vs. adoption vs. family studies</div>
+  <div class="cols three">
+    <div class="col"><h4>Twin study</h4><p>Compares twin pairs with each other.</p><p class="ex">Are identical twins more alike in shyness than fraternal twins?</p></div>
+    <div class="col"><h4>Adoption study</h4><p>Compares adoptees with biological and adoptive relatives.</p><p class="ex">Whose shyness does an adopted child's resemble?</p></div>
+    <div class="col"><h4>Family study</h4><p>Compares blood relatives with the general population.</p><p class="ex">Is shyness more common among relatives of shy people?</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> look at who is compared. Twins raised in different adoptive homes are still a twin study if the comparison is twin with twin.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Heritability vs. heredity</div>
+  <div class="cols">
+    <div class="col"><h4>Heredity</h4><p>The passing of traits from parents to children. It applies to <strong>individuals</strong>.</p><p class="ex">Leo inherited his father's eye color.</p></div>
+    <div class="col"><h4>Heritability</h4><p>A statistic about differences within a <strong>group</strong>.</p><p class="ex">In this sample, 60% of the differences in extraversion are linked to genes.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> if a sentence gives a heritability percentage for one person, the sentence is wrong.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Identical vs. fraternal twins</div>
+  <div class="cols">
+    <div class="col"><h4>Identical (monozygotic)</h4><p>One fertilized egg that split. They share essentially all of their genes.</p></div>
+    <div class="col"><h4>Fraternal (dizygotic)</h4><p>Two separate fertilized eggs. They share about 50% of their genes, no more than other siblings.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> mono = one egg, di = two eggs. A boy and girl pair is fraternal.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Evolutionary perspective vs. eugenics</div>
+  <div class="cols">
+    <div class="col"><h4>Evolutionary perspective</h4><p>A scientific approach that <strong>explains</strong> why some behaviors may have become common.</p></div>
+    <div class="col"><h4>Eugenics</h4><p>A discriminatory movement that tried to <strong>control</strong> who could have children.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> explaining the past is evolutionary psychology. Ranking people and deciding who may reproduce is eugenics.</div>
+</div>
+
+<h2 id="detective"><span class="num">10</span>Design Sorter</h2>
+<p>Three rounds. Name the influence, identify the research design, then catch the faulty claims.</p>
+
+<div class="widget" id="det">
+  <h3>Sort it out <span class="tryit">Try it</span></h3>
+  <div class="tabs" role="tablist"></div>
+  <p class="score" aria-live="polite">Score: <b id="detScore">0</b> / <span id="detTotal">0</span> answered</p>
+  <div id="detCases"></div>
+  <p class="done" id="detDone"></p>
+  <div class="btnrow"><button type="button" id="detReset">Start this round over</button></div>
+</div>
+
+<h2 id="quiz"><span class="num">11</span>Self-Check Quiz</h2>
+<p>Ten AP-style questions. Click an answer to see whether you were right and why. Your score stays on this screen only.</p>
+
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<h2 id="traps"><span class="num">12</span>AP Exam Traps</h2>
+<div class="box warn">
+  <span class="label">Watch for these</span>
+  <ul>
+    <li><strong>"Purely genetic" and "purely environmental" are usually wrong answers.</strong> The CED's word is <em>interact</em>.</li>
+    <li><strong>Heritability is about groups.</strong> "70% of her anxiety is genetic" is always a misuse.</li>
+    <li><strong>Name the design by the comparison.</strong> The word "family" in a question does not make it a family study.</li>
+    <li><strong>Runs in families is not the same as genetic.</strong> Families share homes, food, and habits too.</li>
+    <li><strong>Evolutionary answers need survival or reproduction.</strong> "It is human nature" earns nothing. Say how the behavior helped ancestors survive or have children.</li>
+    <li><strong>No causal claims.</strong> Twin, adoption, and family studies are non-experimental.</li>
+    <li><strong>You can skip the biology class details.</strong> Genotype, phenotype, DNA, chromosomes, and dominant and recessive genes are outside the scope of the AP Psychology Exam.</li>
+  </ul>
+</div>
+
+<div class="box note">
+  <span class="label">Connections across the course</span>
+  <p><strong>Unit 0:</strong> these designs are non-experimental, so the correlation and causation rules apply. <strong>Unit 2:</strong> the nature and nurture question returns with intelligence. <strong>Unit 3:</strong> it returns again with temperament, attachment, and language, and biological preparedness (3.7) is evolution at work in learning. <strong>Unit 4:</strong> twin studies inform what we know about the Big Five traits. <strong>Unit 5:</strong> the diathesis-stress model says disorders develop when a predisposition meets stress.</p>
+</div>
+
+<div class="pagenav">
+  <a href="index.html"><span class="dir">Back to</span><span class="t">Unit 1 Resources</span></a>
+  <a href="nervous-system.html" class="next"><span class="dir">Next</span><span class="t">Topic 1.2: The Nervous System</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 1: Biological Bases of Behavior. Topic 1.1, aligned to the current Course and Exam Description.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = {
+  reviewHint: 'Review sections 3, 6, and 7, then start the round over.',
+  rounds: [
+    { tab: 'Round 1: Name the influence',
+      intro: 'Decide what each case mainly shows: heredity, environment, or the two interacting.',
+      options: ['Heredity', 'Environment', 'Interaction'],
+      cases: [
+        ['Two adopted brothers with no shared genes grow up in the same home and develop the same table manners.', 1, 'They share no genes, so the similarity comes from the home they share.'],
+        ['A baby with the PKU gene develops typically because of a special diet started in the first weeks of life.', 2, 'The gene creates the risk and the diet changes the outcome. The effect of one depends on the other.'],
+        ['Identical twins separated at birth and raised in very different homes turn out to be almost exactly the same height.', 0, 'Different homes but the same genes: the similarity points to heredity.'],
+        ['Anna moves from Canada to Taiwan at age four and grows up speaking fluent Mandarin.', 1, 'Which language a child speaks depends on the language they hear around them.'],
+        ['Children with an inherited tendency toward anxiety become highly anxious in chaotic homes but not in calm, supportive ones.', 2, 'The predisposition shows up only in certain environments, which is exactly what interaction means.'],
+        ['A naturally athletic child gets picked for teams, receives extra coaching, and improves even more.', 2, 'An inherited strength changed the environment, and the environment then developed the strength.']
+      ]},
+    { tab: 'Round 2: Name the design',
+      intro: 'Ask who is being compared with whom.',
+      options: ['Twin study', 'Adoption study', 'Family study'],
+      cases: [
+        ['Researchers compare how similar monozygotic pairs and dizygotic pairs are in extraversion.', 0, 'Comparing identical pairs with fraternal pairs is the classic twin study.'],
+        ['Researchers test whether children raised by nonbiological parents score more like the parents who raised them or their birth parents.', 1, 'Comparing resemblance to biological and adoptive parents is an adoption study.'],
+        ['Researchers find that depression is more common among the parents, siblings, and cousins of patients than in the general population.', 2, 'Comparing blood relatives with the general population is a family study.'],
+        ['Researchers locate identical twins who were adopted into different homes and compare each twin with the other.', 0, 'Adoption is part of the story, but the comparison is twin with twin, so this is a twin study.'],
+        ['Researchers trace a reading disability through three generations and check whether closer relatives are at higher risk.', 2, 'Tracking a trait across degrees of relatedness is a family study.'],
+        ['Researchers ask whether the political attitudes of adoptees match those of the parents who raised them.', 1, 'Resemblance to adoptive parents is evidence of environmental influence in an adoption study.']
+      ]},
+    { tab: 'Round 3: Sound or faulty?',
+      intro: 'Is each claim sound, or does it contain an error?',
+      options: ['Sound', 'Faulty'],
+      cases: [
+        ['"The heritability of this trait is 0.40, so 40% of Jack\'s trait comes from his genes."', 1, 'Heritability describes differences within a group. It says nothing about how one person\'s trait is made.'],
+        ['"In this sample, about 40% of the differences among people in this trait are linked to genetic differences."', 0, 'This applies heritability to a group and to differences, which is correct.'],
+        ['"Musical skill runs in the Lin family, so it must be genetic."', 1, 'Families share environments as well as genes. The Lins may also share a piano and a lot of practice time.'],
+        ['"Having a genetic predisposition to a disorder means the disorder is more likely but not certain."', 0, 'Predisposition is about likelihood, and environment matters too.'],
+        ['"This twin study proves that genes cause aggression."', 1, 'A twin study is non-experimental, so it can show a relationship but cannot prove cause.'],
+        ['"A trait can be highly heritable and still change when the environment changes."', 0, 'Height is the classic example: highly heritable, yet averages rise when nutrition improves.']
+      ]}
+  ],
+  quiz: [
+    ['Which statement best describes how psychologists today view heredity and environment?',
+      ['Heredity determines behavior, and environment has little effect.', 'Environment determines behavior, and heredity has little effect.', 'Heredity and environment interact to shape behavior and mental processes.', 'Heredity shapes the body, while environment shapes the mind.'], 2,
+      'The two interact. Both influence physical traits and mental processes, and the effect of one depends on the other.'],
+    ['Which of the following is an environmental factor that could influence a child\'s reading ability?',
+      ['An inherited predisposition for strong memory', 'Being read to by a parent every night', 'A genetic risk for a reading disability', 'Sharing genes with a sibling who reads well'], 1,
+      'Family interactions are part of nurture. The other three describe inherited influences.'],
+    ['A researcher finds that identical twins are much more similar in extraversion than fraternal twins raised in similar conditions. Which conclusion is best supported?',
+      ['Extraversion is caused entirely by genes.', 'Extraversion is probably influenced by genes.', 'Extraversion is learned from parents.', 'Fraternal twins do not share any genes.'], 1,
+      'Greater similarity in pairs with more shared genes suggests genetic influence. It does not show that genes are the only influence.'],
+    ['Adopted teenagers in a study have religious values more like those of their adoptive parents than those of their biological parents. This finding best supports the influence of:',
+      ['heredity', 'natural selection', 'environment', 'genetic predisposition'], 2,
+      'Adoptive parents share a home with the child but not genes, so this similarity points to environment.'],
+    ['A psychologist reports that the heritability of a trait is 0.60 in a sample of adults. What does this mean?',
+      ['Sixty percent of each adult\'s trait was inherited.', 'Sixty percent of the adults have the trait.', 'Children have a 60% chance of inheriting the trait.', 'About 60% of the differences among these adults are linked to genetic differences.'], 3,
+      'Heritability describes variation within a group. It never describes one person or the odds of inheriting something.'],
+    ['Which explanation best reflects the evolutionary perspective on why many people easily learn to fear snakes?',
+      ['They saw their parents react fearfully to snakes.', 'Ancestors who avoided snakes were more likely to survive and have children.', 'Snakes were paired with something painful in childhood.', 'Their culture teaches that snakes are bad luck.'], 1,
+      'Evolutionary explanations connect a tendency to survival and reproductive success. The others are learning or cultural explanations.'],
+    ['In the early 1900s, some governments sterilized people they labeled "unfit" and claimed this would improve the human population. This is an example of:',
+      ['natural selection', 'eugenics', 'epigenetics', 'an adoption study'], 1,
+      'Eugenics misused ideas about heredity and evolution to discriminate against people.'],
+    ['What is the main weakness of using only a family study to conclude that a disorder is genetic?',
+      ['Relatives usually share environments as well as genes.', 'Relatives do not share any genes.', 'Family studies include only identical twins.', 'Family studies require random assignment.'], 0,
+      'When genes and environment are shared together, a family study cannot tell which one explains the pattern.'],
+    ['Identical twins raised apart differ more in a certain skill than identical twins raised together. The difference between the two kinds of pairs is best explained by:',
+      ['genetic differences', 'natural selection', 'differences in environment', 'eugenics'], 2,
+      'Both kinds of pairs share essentially all their genes, so what differs is whether they shared an environment.'],
+    ['Every student in a school receives exactly the same high-quality instruction, home support, and nutrition. What would happen to the heritability of reading scores in that group?',
+      ['It would rise, because fewer differences could come from environment.', 'It would fall to zero, because everyone is the same.', 'It would stay the same, because heritability never changes.', 'It could not be affected by anything in the environment.'], 0,
+      'If environments are equal, the differences that remain must mostly come from genes, so heritability goes up. The number depends on the group and its environment.']
+  ]
+};
+
+window.GRAPHS = [
+  { id: 'gIQ', title: 'Graph 1: How similar are relatives in IQ?', tag: 'Read the data',
+    intro: 'Each bar shows the average correlation between the IQ scores of pairs of relatives. A correlation near 1.0 means the pairs score very much alike. As you read, notice who shares genes and who shares a home.',
+    alt: 'Bar graph of average IQ correlations. Identical twins raised together 0.86. Identical twins raised apart 0.72. Fraternal twins raised together 0.60. Siblings raised together 0.47. Siblings raised apart 0.24. Adoptive parent and adopted child 0.19.',
+    type: 'bar', cats: ['Identical\ntwins,\ntogether', 'Identical\ntwins,\napart', 'Fraternal\ntwins,\ntogether', 'Siblings,\ntogether', 'Siblings,\napart', 'Adoptive\nparent and\nchild'],
+    y: { min: 0, max: 1, ticks: [0, 0.2, 0.4, 0.6, 0.8, 1], label: 'Average correlation (r)' },
+    series: [{ color: 'c', vals: [0.86, 0.72, 0.60, 0.47, 0.24, 0.19] }],
+    note: 'Data: Bouchard and McGue (1981), a review of 111 studies.',
+    questions: [
+      ['Which comparison gives the clearest evidence that environment matters?', ['Identical twins raised together and fraternal twins raised together', 'Identical twins raised together and identical twins raised apart', 'Fraternal twins raised together and siblings raised apart', 'Siblings raised apart and adoptive parent with child'], 1,
+        'Both groups share essentially all their genes. Only the shared home differs, so the drop from 0.86 to 0.72 points to environment.'],
+      ['Fraternal twins and ordinary siblings share about the same percentage of genes, yet fraternal twins are more alike (0.60 and 0.47). What is the best explanation?', ['Fraternal twins share more genes than siblings do.', 'Fraternal twins come from one fertilized egg.', 'Fraternal twins share more similar environments because they grow up at the same age.', 'Siblings do not share any genes.'], 2,
+        'Twins share birthdays, classrooms, and life stages, so their environments are more alike than those of siblings born years apart.'],
+      ['Which conclusion is best supported by the whole graph?', ['Genes alone determine IQ.', 'Home environment has no relationship with IQ.', 'Both shared genes and shared environments are related to similarity in IQ.', 'Adopted children have lower IQ scores than other children.'], 2,
+        'Similarity rises with shared genes, and it also rises when relatives are raised together. The graph shows similarity between pairs. It does not show how high anyone scored.']
+    ],
+    calcs: [
+      { q: 'How much lower is the correlation for identical twins raised apart (0.72) than for identical twins raised together (0.86)?', ans: 0.14, tol: 0.001, label: 'Difference in r',
+        work: 'difference = 0.86 - 0.72\n           = 0.14', after: 'Same genes, different homes, and a small but real drop.' }
+    ]
+  },
+  { id: 'gSz', title: 'Graph 2: Shared genes and the risk of schizophrenia', tag: 'Read the data',
+    intro: 'Each bar shows the lifetime risk of developing schizophrenia for someone who has that kind of relative with the disorder. The last bar is the risk for people in general.',
+    alt: 'Bar graph of lifetime risk of schizophrenia. Identical twin of a person with schizophrenia 48 percent. Fraternal twin 17 percent. Sibling 9 percent. General population 1 percent.',
+    type: 'bar', cats: ['Identical twin', 'Fraternal twin', 'Sibling', 'General\npopulation'],
+    y: { min: 0, max: 60, ticks: [0, 10, 20, 30, 40, 50, 60], label: 'Lifetime risk', suffix: '%' },
+    series: [{ color: 'a', vals: [48, 17, 9, 1] }],
+    note: 'Data: Gottesman (1991), pooled from European family and twin studies.',
+    questions: [
+      ['Which feature of the graph best shows that genes are not the whole story?', ['The general population has a 1% risk.', 'An identical twin\'s risk is about 48%, not 100%.', 'Siblings have a lower risk than identical twins.', 'Risk increases with genetic relatedness.'], 1,
+        'If genes alone caused schizophrenia, an identical twin would nearly always develop it too. About half do not.'],
+      ['What do these data suggest about someone whose brother has schizophrenia?', ['They will develop schizophrenia.', 'They have no higher risk than anyone else.', 'They have a higher risk than the general population, but most people in this position never develop it.', 'They have the same risk as an identical twin.'], 2,
+        'A 9% risk is higher than 1%, but it also means about 91% do not develop the disorder. Predisposed is not predestined.']
+    ],
+    calcs: [
+      { q: 'How many times greater is the risk for a sibling (9%) than for the general population (1%)?', ans: 9, tol: 0.01, label: 'Times greater',
+        work: 'ratio = 9 / 1\n      = 9 times the risk', after: 'Notice how "9 times the risk" sounds scarier than "9%". Always check the actual numbers.' }
+    ]
+  }
+];
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+<script>
+/* Graph Lab: data-driven charts with data questions and calculation checks.
+   Each page defines window.GRAPHS; nothing is saved or sent anywhere. */
+(function () {
+  var G = window.GRAPHS || [];
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { a: '#0f5c5e', b: '#a35617', c: '#2f5d80', d: '#9c2a2a', e: '#1b6b48', g: '#6b7885' };
+  var LET = ['A', 'B', 'C', 'D'];
+  function S(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function H(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    opts.querySelectorAll('button').forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  G.forEach(function (g) {
+    var box = document.getElementById(g.id);
+    if (!box) return;
+    var h = H('h3'); h.appendChild(document.createTextNode(g.title + ' '));
+    h.appendChild(H('span', 'tryit', g.tag || 'Read the data')); box.appendChild(h);
+    if (g.intro) { var ip = H('p', 'gintro'); ip.innerHTML = g.intro; box.appendChild(ip); }
+
+    var W = 760, HT = g.height || 420, L = 74, R = 26, T = 26, B = 66;
+    var PW = W - L - R, PH = HT - T - B;
+    var tg = H('div', 'gtoggles'); box.appendChild(tg);
+    var svg = S('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + HT, role: 'img' });
+    svg.setAttribute('aria-label', g.alt || g.title);
+    var sc = H('div', 'cscroll'); sc.appendChild(svg); box.appendChild(sc);
+
+    var y = g.y, ymin = y.min || 0;
+    function py(v) { return T + PH - (v - ymin) / (y.max - ymin) * PH; }
+    /* gridlines and y ticks */
+    y.ticks.forEach(function (t) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(t), y2: py(t), stroke: '#dfe4e8', 'stroke-width': 1 }));
+      svg.appendChild(S('text', { x: L - 10, y: py(t) + 4.5, 'text-anchor': 'end', 'class': 'tick' }, (y.fmt ? y.fmt(t) : t) + (y.suffix || '')));
+    });
+    var yl = S('text', { x: 20, y: T + PH / 2, 'text-anchor': 'middle', 'class': 'axlab', transform: 'rotate(-90 20 ' + (T + PH / 2) + ')' }, y.label);
+    svg.appendChild(yl);
+
+    var layers = {};
+    function layer(name) { var gg = S('g', {}); svg.appendChild(gg); layers[name] = gg; return gg; }
+
+    if (g.type === 'bar') {
+      var cats = g.cats, ns = g.series.length, band = PW / cats.length;
+      var bw = Math.min(70, band * 0.72 / ns);
+      cats.forEach(function (c, i) {
+        var cx = L + band * (i + 0.5);
+        var lines = String(c).split('\n');
+        lines.forEach(function (ln, k) {
+          svg.appendChild(S('text', { x: cx, y: T + PH + 22 + k * 16, 'text-anchor': 'middle', 'class': 'tick', style: 'fill:#243c50;font-weight:600' }, ln));
+        });
+      });
+      var vals = layer('vals'); vals.style.display = g.showValues ? '' : 'none';
+      g.series.forEach(function (s, si) {
+        var col = COL[s.color] || s.color;
+        s.vals.forEach(function (v, i) {
+          var x0 = L + band * (i + 0.5) - bw * ns / 2 + bw * si;
+          var r = S('rect', { x: x0 + 2, y: py(v), width: bw - 4, height: py(ymin) - py(v), fill: col, rx: 2 });
+          if (s.hatch) r.setAttribute('fill-opacity', '.55');
+          r.appendChild(S('title', {}, (s.name ? s.name + ', ' : '') + cats[i].replace('\n', ' ') + ': ' + v + (y.suffix || '')));
+          svg.insertBefore(r, vals);
+          vals.appendChild(S('text', { x: x0 + bw / 2, y: py(v) - 7, 'text-anchor': 'middle', 'class': 'vlab', style: 'fill:' + col }, v + (y.suffix || '')));
+        });
+      });
+      if (g.series.length > 1 || g.series[0].name) {
+        g.series.forEach(function (s) {
+          var lab = H('label'); var sw = H('span', 'sw blk'); sw.style.background = COL[s.color] || s.color;
+          if (s.hatch) sw.style.opacity = '.55';
+          lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); lab.style.cursor = 'default';
+          tg.appendChild(lab);
+        });
+      }
+      var vlab = H('label'); var vcb = H('input'); vcb.type = 'checkbox'; vcb.checked = !!g.showValues;
+      vcb.addEventListener('change', function () { vals.style.display = vcb.checked ? '' : 'none'; });
+      vlab.appendChild(vcb); vlab.appendChild(document.createTextNode('Show exact values')); tg.appendChild(vlab);
+    } else {
+      var x = g.x;
+      var px = function (v) { return L + (v - x.min) / (x.max - x.min) * PW; };
+      /* shaded bands (phases) */
+      if (g.bands) {
+        var bl = layer('bands');
+        g.bands.forEach(function (b, i) {
+          bl.appendChild(S('rect', { x: px(b.from), y: T, width: px(b.to) - px(b.from), height: PH, fill: i % 2 ? '#fdf1e6' : '#eef4f4', opacity: .9 }));
+          var lines = b.text.split('\n');
+          lines.forEach(function (ln, k) {
+            bl.appendChild(S('text', { x: (px(b.from) + px(b.to)) / 2, y: T + 16 + k * 14, 'text-anchor': 'middle', 'class': 'band', style: 'fill:' + (i % 2 ? '#8a4a13' : '#0c4749') }, ln));
+          });
+        });
+        bl.style.display = g.bandsHidden ? 'none' : '';
+        svg.insertBefore(bl, svg.firstChild);
+        if (g.bandsHidden) {
+          var blab = H('label'); var bcb = H('input'); bcb.type = 'checkbox';
+          bcb.addEventListener('change', function () { bl.style.display = bcb.checked ? '' : 'none'; });
+          blab.appendChild(bcb); blab.appendChild(document.createTextNode(g.bandsToggle || 'Show labels')); tg.appendChild(blab);
+        }
+      }
+      x.ticks.forEach(function (t) {
+        svg.appendChild(S('line', { x1: px(t), x2: px(t), y1: T + PH, y2: T + PH + 6, stroke: '#5d6b78' }));
+        svg.appendChild(S('text', { x: px(t), y: T + PH + 22, 'text-anchor': 'middle', 'class': 'tick' }, t));
+      });
+      (g.vlines || []).forEach(function (vl) {
+        svg.appendChild(S('line', { x1: px(vl.x), x2: px(vl.x), y1: T, y2: T + PH, stroke: '#a35617', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+        svg.appendChild(S('text', { x: px(vl.x) + 6, y: T + 14, 'text-anchor': 'start', 'class': 'note', style: 'fill:#a35617' }, vl.text));
+      });
+      g.series.forEach(function (s) {
+        var col = COL[s.color] || s.color;
+        var sg = S('g', {});
+        var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' ');
+        var path = S('path', { d: d, fill: 'none', stroke: col, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        if (s.dash) path.setAttribute('stroke-dasharray', '9 6');
+        path.appendChild(S('title', {}, s.name));
+        sg.appendChild(path);
+        if (s.dots) s.pts.forEach(function (p) {
+          var c = S('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.5, fill: col });
+          c.appendChild(S('title', {}, s.name + ': ' + (x.pre || '') + p[0] + ', ' + p[1] + (y.suffix || '')));
+          sg.appendChild(c);
+        });
+        (s.ticks || []).forEach(function (p) { /* reinforcement hash marks */
+          sg.appendChild(S('line', { x1: px(p[0]) - 6, y1: py(p[1]) + 6, x2: px(p[0]) + 6, y2: py(p[1]) - 6, stroke: col, 'stroke-width': 2.2 }));
+        });
+        if (s.label) {
+          sg.appendChild(S('text', { x: px(s.label[0]), y: py(s.label[1]), 'text-anchor': s.label[2] || 'start', 'class': 'vlab', style: 'fill:' + col + ';font-size:14px' }, s.label[3] || s.name));
+        }
+        svg.appendChild(sg);
+        if (s.toggle !== false) {
+          var lab = H('label'); var cb = H('input'); cb.type = 'checkbox'; cb.checked = !s.hidden;
+          sg.style.display = s.hidden ? 'none' : '';
+          cb.addEventListener('change', function () { sg.style.display = cb.checked ? '' : 'none'; });
+          var sw = H('span', 'sw' + (s.dash ? ' dash' : '')); sw.style.color = col;
+          lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); tg.appendChild(lab);
+        }
+      });
+      (g.notes || []).forEach(function (n) {
+        svg.appendChild(S('text', { x: px(n[0]), y: py(n[1]), 'text-anchor': n[3] || 'middle', 'class': 'note', style: 'fill:#243c50' }, n[2]));
+      });
+    }
+    (g.hlines || []).forEach(function (hl) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(hl.y), y2: py(hl.y), stroke: '#9c2a2a', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+      svg.appendChild(S('text', { x: L + PW - 4, y: py(hl.y) - 7, 'text-anchor': 'end', 'class': 'note', style: 'fill:#9c2a2a;paint-order:stroke;stroke:#fff;stroke-width:5px' }, hl.text));
+    });
+    /* axes */
+    svg.appendChild(S('line', { x1: L, x2: L + PW, y1: T + PH, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    svg.appendChild(S('line', { x1: L, x2: L, y1: T, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    if (g.x && g.x.label) svg.appendChild(S('text', { x: L + PW / 2, y: HT - 12, 'text-anchor': 'middle', 'class': 'axlab' }, g.x.label));
+    if (!tg.childNodes.length) tg.style.display = 'none';
+
+    if (g.note) box.appendChild(H('p', 'gnote', g.note));
+
+    /* optional data table */
+    if (g.table) {
+      var det = H('details', 'gtable'); var sm = H('summary', '', 'Show the data as a table'); det.appendChild(sm);
+      var tb = H('table'); var th = H('thead'); var tr = H('tr');
+      g.table[0].forEach(function (c) { tr.appendChild(H('th', '', c)); }); th.appendChild(tr); tb.appendChild(th);
+      var bd = H('tbody');
+      g.table.slice(1).forEach(function (row) { var r = H('tr'); row.forEach(function (c) { r.appendChild(H('td', '', String(c))); }); bd.appendChild(r); });
+      tb.appendChild(bd); det.appendChild(tb); box.appendChild(det);
+    }
+
+    /* data questions */
+    if (g.questions && g.questions.length) {
+      box.appendChild(H('p', 'gsub', 'What does the graph show?'));
+      g.questions.forEach(function (q, i) {
+        var d = H('div', 'case');
+        d.appendChild(H('span', 'cnum', 'Data question ' + (i + 1)));
+        var p = H('p', 'ctext'); p.textContent = q[0]; d.appendChild(p);
+        var opts = H('div', 'opts stack'); var fb = H('div', 'fb'); fb.setAttribute('aria-live', 'polite');
+        q[1].forEach(function (txt, j) {
+          var b = H('button'); b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            markChoice(opts, fb, j, q[2], j === q[2] ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+          });
+          opts.appendChild(b);
+        });
+        d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
+      });
+    }
+
+    /* calculations */
+    if (g.calcs && g.calcs.length) {
+      box.appendChild(H('p', 'gsub', 'Run the numbers'));
+      var cw = H('div', 'gcalc'); box.appendChild(cw);
+      g.calcs.forEach(function (c, i) {
+        var d = H('div', 'calc');
+        var p = H('p', 'cprompt'); p.innerHTML = c.q; d.appendChild(p);
+        var row = H('div', 'crow');
+        var f = H('div', 'field'); var lb = H('label', '', c.label || 'Your answer');
+        var inp = H('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        lb.htmlFor = inp.id = g.id + 'c' + i; f.appendChild(lb); f.appendChild(inp); row.appendChild(f);
+        var chk = H('button', 'primary', 'Check'); chk.type = 'button';
+        var sw = H('button', '', 'Show the work'); sw.type = 'button';
+        row.appendChild(chk); row.appendChild(sw); d.appendChild(row);
+        var msg = H('p', 'cmsg'); msg.setAttribute('aria-live', 'polite'); d.appendChild(msg);
+        var wk = H('div', 'worked'); wk.textContent = c.work; d.appendChild(wk);
+        function check() {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v)) { msg.className = 'cmsg bad'; msg.textContent = 'Enter a number first.'; return; }
+          var ok = Math.abs(v - c.ans) <= (c.tol === undefined ? 0.05 : c.tol);
+          inp.className = ok ? 'ok' : 'bad';
+          msg.className = 'cmsg ' + (ok ? 'ok' : 'bad');
+          msg.textContent = ok ? 'Correct. ' + (c.after || '') : 'Not yet. Check your setup and try again, or open the work.';
+        }
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        sw.addEventListener('click', function () {
+          var o = wk.classList.toggle('open'); sw.textContent = o ? 'Hide the work' : 'Show the work';
+        });
+        cw.appendChild(d);
+      });
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var g = document.getElementById('hG'), e = document.getElementById('hE');
+  if (!g || !e) return;
+  function $(id) { return document.getElementById(id); }
+  function word(v) { return v === 0 ? 'none' : v < 4 ? 'small' : v < 8 ? 'medium' : 'large'; }
+  function draw() {
+    var G = +g.value, E = +e.value, tot = G + E, h = tot ? G / tot : 0, msg;
+    $('hGv').textContent = word(G); $('hEv').textContent = word(E);
+    g.setAttribute('aria-valuetext', word(G)); e.setAttribute('aria-valuetext', word(E));
+    $('hBg').style.width = (tot ? h * 100 : 0) + '%'; $('hBe').style.width = (tot ? (1 - h) * 100 : 0) + '%';
+    $('hV').textContent = tot ? h.toFixed(2) : 'n/a';
+    $('hBar').setAttribute('aria-label', tot ? Math.round(h * 100) + ' percent of the differences are linked to genes and ' + Math.round((1 - h) * 100) + ' percent to environment' : 'No differences to explain');
+    if (!tot) msg = 'Everyone is the same, so there are no differences to explain. Heritability has no meaning here.';
+    else if (!E) msg = 'With identical environments, any differences left must come from genes, so heritability is 1.00. Environment still matters to every student. It just cannot explain why they differ.';
+    else if (!G) msg = 'With identical genes, every difference comes from environment, so heritability is 0. These students still have genes, and genes still helped build their brains.';
+    else if (h > 0.6) msg = 'Environments are fairly similar here, so genes explain most of the differences between students.';
+    else if (h < 0.4) msg = 'Environments vary a lot here, so they explain most of the differences between students. The genes did not become less important to any one student.';
+    else msg = 'Genes and environment explain similar shares of the differences in this group. Now change only the environment slider and watch the number move.';
+    $('hMsg').textContent = msg;
+  }
+  g.addEventListener('input', draw); e.addEventListener('input', draw);
+  document.querySelectorAll('#hbox button[data-g]').forEach(function (b) {
+    b.addEventListener('click', function () { g.value = b.getAttribute('data-g'); e.value = b.getAttribute('data-e'); draw(); });
+  });
+  draw();
+})();
+</script>
+
+</body>
+</html>

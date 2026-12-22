@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>1.6A Sensation Basics | AP Psychology</title>
+<style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){.figscroll img{min-width:620px;max-width:none} .tscroll.many > table{min-width:520px!important}}
+
+/* phones: two-column tables wrap instead of scrolling; charts scroll so their labels stay readable */
+.cscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){ .tscroll > table{min-width:0} .cscroll svg.chart{min-width:600px} }
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.figscroll img{display:block;width:auto;max-width:100%;max-height:480px;height:auto;margin:0 auto}
+@media (max-width:600px){ .figscroll img{width:620px;max-width:none;max-height:none} .figscroll img.mid{width:500px;min-width:0} .figscroll img.fit{width:100%;min-width:0} }
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 1</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">1.6A Sensation Basics</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Sensation Basics</h1>
+    <p class="tag">Your brain has never seen anything. It only gets reports.</p>
+    <p class="meta">AP Psychology &bull; Unit 1: Biological Bases of Behavior &bull; CED Topic 1.6 (Learning Objective A)</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <ul>
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#terms">Key Terms</a></li>
+    <li><a href="#sensation">Sensation</a></li>
+    <li><a href="#thresholds">Thresholds</a></li>
+    <li><a href="#adaptation">Sensory Adaptation</a></li>
+    <li><a href="#interaction">Senses Together</a></li>
+    <li><a href="#graph">Graph Lab</a></li>
+    <li><a href="#mixups">Don't Mix These Up</a></li>
+    <li><a href="#detective">Sensation Sorter</a></li>
+    <li><a href="#quiz">Self-Check Quiz</a></li>
+    <li><a href="#traps">AP Exam Traps</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<h2 id="start"><span class="num">1</span>Start Here</h2>
+
+<p class="lede">Right now you can feel your socks. You could not a second ago, although they have been touching your feet all day. Your senses send your brain far more information than it could ever use, and it throws most of it away. This page is about what gets in, what gets noticed, and what gets ignored.</p>
+
+<ul class="eq">
+  <li>How does energy from the world become something your brain can use?</li>
+  <li>How strong does a signal have to be before you notice it?</li>
+  <li>Why do you stop noticing things that never change?</li>
+</ul>
+
+<div class="box note">
+  <span class="label">How to use this page</span>
+  <p>Read the key terms and sections, work through the <a href="#graph">Graph Lab</a>, try the <a href="#detective">Sensation Sorter</a>, and finish with the <a href="#quiz">Self-Check Quiz</a>. Nothing you click or type is recorded, saved, or sent anywhere.</p>
+</div>
+
+<h2 id="terms"><span class="num">2</span>Key Terms at a Glance</h2>
+
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:32%">Term</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Sensation</td><td>Detecting information from the environment and changing it into signals the brain can process.</td></tr>
+    <tr><td class="term">Perception</td><td>The brain's organization and interpretation of sensory information.</td></tr>
+    <tr><td class="term">Transduction</td><td>Converting stimulus energy, such as light or sound waves, into neurochemical messages.</td></tr>
+    <tr><td class="term">Absolute threshold</td><td>The minimum stimulation a person can detect at least 50% of the time.</td></tr>
+    <tr><td class="term">Just-noticeable difference (JND)</td><td>The smallest change in a stimulus that a person can detect. Also called the difference threshold.</td></tr>
+    <tr><td class="term">Weber's law</td><td>To be noticed, a change must be a constant <strong>proportion</strong> of the original stimulus, not a constant amount.</td></tr>
+    <tr><td class="term">Sensory adaptation</td><td>Reduced sensitivity to a stimulus that is constant or unchanging.</td></tr>
+    <tr><td class="term">Sensory interaction</td><td>The senses working together and influencing one another.</td></tr>
+    <tr><td class="term">Synesthesia</td><td>An experience in which one sense is experienced through another, such as hearing colors.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="sensation"><span class="num">3</span>From the World to the Brain</h2>
+
+<p><span class="term">Sensation</span> is detecting information from the environment and turning it into something the brain can use. <span class="term">Perception</span> is what the brain does next: organizing and interpreting it. Light reflecting from a face is sensed. "That's my cousin!" is perceived. This topic is about sensation. Perception gets its own topic in Unit 2.</p>
+
+<p>The brain cannot use light, sound waves, or scent molecules directly. It only understands neural signals. <span class="term">Transduction</span> is the conversion of stimulus energy into neurochemical messages. Every sense has special receptor cells that do this job.</p>
+
+<figure class="diagram">
+<svg class="dg dg-wide" viewBox="0 0 700 110" role="img" aria-label="Flow diagram: energy such as light, sound, or pressure reaches receptors, is transduced into neural signals, and is interpreted by the brain as perception.">
+<defs><marker id="sbA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<rect class="start" x="4" y="24" width="150" height="60" rx="4"/><text class="tb" x="79" y="50" text-anchor="middle">Energy</text><text class="ts" x="79" y="69" text-anchor="middle">light, sound, touch</text>
+<path class="ar" d="M158,54 H182" marker-end="url(#sbA)"/>
+<rect class="q" x="187" y="24" width="150" height="60" rx="4"/><text class="tb" x="262" y="50" text-anchor="middle">Receptors</text><text class="ts" x="262" y="69" text-anchor="middle">detect it</text>
+<path class="ar" d="M341,54 H365" marker-end="url(#sbA)"/>
+<rect class="warm" x="370" y="24" width="150" height="60" rx="4"/><text class="tb" x="445" y="50" text-anchor="middle">Transduction</text><text class="ts" x="445" y="69" text-anchor="middle">neural signal</text>
+<path class="ar" d="M524,54 H548" marker-end="url(#sbA)"/>
+<rect class="out" x="553" y="24" width="143" height="60" rx="4"/><text class="tb" x="624" y="50" text-anchor="middle">Perception</text><text class="ts" x="624" y="69" text-anchor="middle">"My phone!"</text>
+</svg>
+<svg class="dg dg-narrow" viewBox="0 0 300 300" role="img" aria-label="Flow: energy, receptors, transduction, perception.">
+<defs><marker id="sbB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+<rect class="start" x="30" y="4" width="240" height="50" rx="4"/><text class="t" x="150" y="35" text-anchor="middle"><tspan font-weight="700">Energy:</tspan> light, sound, touch</text>
+<path class="ar" d="M150,58 V78" marker-end="url(#sbB)"/><rect class="q" x="30" y="82" width="240" height="50" rx="4"/><text class="t" x="150" y="113" text-anchor="middle"><tspan font-weight="700">Receptors</tspan> detect it</text>
+<path class="ar" d="M150,136 V156" marker-end="url(#sbB)"/><rect class="warm" x="30" y="160" width="240" height="50" rx="4"/><text class="t" x="150" y="191" text-anchor="middle"><tspan font-weight="700">Transduction:</tspan> neural signal</text>
+<path class="ar" d="M150,214 V234" marker-end="url(#sbB)"/><rect class="out" x="30" y="238" width="240" height="50" rx="4"/><text class="t" x="150" y="269" text-anchor="middle"><tspan font-weight="700">Perception:</tspan> "My phone!"</text>
+</svg>
+<figcaption>Transduction is the translation step. Without it, the brain gets nothing.</figcaption>
+</figure>
+
+<h2 id="thresholds"><span class="num">4</span>How Much Is Enough? Two Kinds of Thresholds</h2>
+
+<h3>Absolute threshold: is anything there?</h3>
+
+<p>The <span class="term">absolute threshold</span> is the minimum stimulation you can detect <strong>at least 50% of the time</strong>. Why 50%? Because detection is not all or nothing. Your attention, your tiredness, and background noise all change from moment to moment, so a faint beep might be heard on one try and missed on the next.</p>
+
+<h3>Just-noticeable difference: did it change?</h3>
+
+<p>The <span class="term">just-noticeable difference</span> is the smallest <em>change</em> you can detect. <span class="term">Weber's law</span> explains why it is not a fixed amount: the change must be a constant <strong>proportion</strong> of what you started with. Add one candle to a room with one candle and everyone notices. Add one candle to a room with 100 and nobody does.</p>
+
+<div class="box key">
+  <span class="label">Worked example</span>
+  <p>For lifted weights, people need a change of about 2%. <strong>Starting at 100 grams:</strong> 2% of 100 is 2 grams. <strong>Starting at 1,000 grams:</strong> 2% of 1,000 is 20 grams. The proportion stays the same, and the amount grows. This is also why a NT$20 increase on a drink feels outrageous, while NT$20 on a laptop goes unnoticed.</p>
+</div>
+
+<h2 id="adaptation"><span class="num">5</span>Fading Out: Sensory Adaptation</h2>
+
+<p><span class="term">Sensory adaptation</span> is reduced sensitivity to a stimulus that does not change. You stop noticing your watch, the smell of your own home, and the chill of a swimming pool. This is useful. It frees your attention for things that are <em>new</em>, and new things are more likely to matter.</p>
+
+<p>Vision seems like an exception, because the page in front of you does not fade. Your eyes are always making tiny movements, so the image on your receptors keeps changing.</p>
+
+<h2 id="interaction"><span class="num">6</span>The Senses Work Together</h2>
+
+<p>In <span class="term">sensory interaction</span>, the senses constantly influence one another. Food seems bland when your nose is blocked. A crunchier sound makes a chip seem fresher. In a badly dubbed film, the actor's lips can change the word you think you hear.</p>
+
+<p><span class="term">Synesthesia</span> is a rarer experience in which one sense is experienced <em>through</em> another. A person might see blue whenever they hear a trumpet, or find that the number 7 is always green. It happens automatically, the pairings stay consistent, and it is not a disorder.</p>
+
+<h2 id="graph"><span class="num">7</span>Graph Lab</h2>
+
+<p>This topic includes statistics skills: mean, median, range, and percentile rank. Have a calculator ready.</p>
+
+<div class="widget glab" id="gAbs"></div>
+<div class="widget glab" id="gWeber"></div>
+<div class="widget glab" id="gSugar"></div>
+
+<h2 id="mixups"><span class="num">8</span>Don't Mix These Up</h2>
+
+<div class="pair">
+  <div class="head">Sensation vs. perception</div>
+  <div class="cols">
+    <div class="col"><h4>Sensation</h4><p>Detecting and transducing.</p><p class="ex">Your ear picks up a sound wave.</p></div>
+    <div class="col"><h4>Perception</h4><p>Organizing and interpreting.</p><p class="ex">You realize that it is your ringtone.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> has the brain given it a <em>meaning</em> yet? If so, it is perception.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Absolute threshold vs. JND</div>
+  <div class="cols">
+    <div class="col"><h4>Absolute threshold</h4><p>Something compared with <strong>nothing</strong>.</p><p class="ex">Can you hear the beep at all?</p></div>
+    <div class="col"><h4>Just-noticeable difference</h4><p>Something compared with <strong>something else</strong>.</p><p class="ex">Did the beep get louder?</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> is there one stimulus or a comparison between two?</div>
+</div>
+
+<div class="pair">
+  <div class="head">Sensory adaptation vs. habituation</div>
+  <div class="cols">
+    <div class="col"><h4>Sensory adaptation</h4><p>Your <strong>sensory system</strong> responds less to a constant stimulus.</p><p class="ex">You cannot smell your own perfume.</p></div>
+    <div class="col"><h4>Habituation (3.7)</h4><p>You <strong>learn</strong> to respond less to a repeated stimulus.</p><p class="ex">You stop looking up at every announcement.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> if you can easily notice it again by paying attention, it is probably habituation.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Sensory interaction vs. synesthesia</div>
+  <div class="cols">
+    <div class="col"><h4>Sensory interaction</h4><p>Normal teamwork between the senses. Everyone has it.</p><p class="ex">Smell adds to flavor.</p></div>
+    <div class="col"><h4>Synesthesia</h4><p>One sense triggers an experience in another. Uncommon.</p><p class="ex">Music has colors.</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> <em>influencing</em> a sense is interaction. Experiencing an <em>extra</em> sense is synesthesia.</div>
+</div>
+
+<h2 id="detective"><span class="num">9</span>Sensation Sorter</h2>
+
+<p>Three rounds: the basics, the thresholds, and a little math.</p>
+
+<div class="widget" id="det">
+  <h3>Sort it out <span class="tryit">Try it</span></h3>
+  <div class="tabs" role="tablist"></div>
+  <p class="score" aria-live="polite">Score: <b id="detScore">0</b> / <span id="detTotal">0</span> answered</p>
+  <div id="detCases"></div>
+  <p class="done" id="detDone"></p>
+  <div class="btnrow"><button type="button" id="detReset">Start this round over</button></div>
+</div>
+
+<h2 id="quiz"><span class="num">10</span>Self-Check Quiz</h2>
+
+<p>Ten AP-style questions. Click an answer to see whether you were right and why. Your score stays on this screen only.</p>
+
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<h2 id="traps"><span class="num">11</span>AP Exam Traps</h2>
+
+<div class="box warn">
+  <span class="label">Watch for these</span>
+  <ul>
+  <li><strong>The absolute threshold is 50%, not 100%.</strong></li>
+  <li><strong>Weber's law is about proportion.</strong> If an answer gives the same fixed amount for every situation, reject it.</li>
+  <li><strong>A lower threshold means greater sensitivity.</strong> The two move in opposite directions.</li>
+  <li><strong>Sensory adaptation needs a constant stimulus.</strong> It is not the same as choosing not to pay attention.</li>
+  <li><strong>Transduction happens in the receptors, not in the brain.</strong></li>
+  <li><strong>Bring your statistics.</strong> This topic is a favorite place for the exam to test mean, median, and percentile rank.</li>
+</ul>
+</div>
+
+<div class="box note">
+  <span class="label">Connections across the course</span>
+  <p><strong>Unit 0:</strong> mean, median, and outliers. <strong>Topic 1.3:</strong> neurons also have a threshold, but that is a different idea from the absolute threshold. <strong>Topic 1.4:</strong> each sense sends its signals to its own area of the cortex. <strong>Topic 2.1:</strong> perception picks up where sensation stops. <strong>Topic 3.7:</strong> habituation, the learned cousin of sensory adaptation.</p>
+</div>
+
+<div class="pagenav">
+  <a href="sleep.html"><span class="dir">&larr; Previous</span><span class="t">1.5 Sleep</span></a>
+  <a href="index.html"><span class="dir">Back to</span><span class="t">Unit 1 Resources</span></a>
+  <a href="vision.html"><span class="dir">Next &rarr;</span><span class="t">1.6B Vision</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 1: Biological Bases of Behavior. Topic 1.6 (Learning Objective A), aligned to the current Course and Exam Description.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = {
+ "reviewHint": "Review the sections above, then start the round over.",
+ "rounds": [
+  {
+   "tab": "Round 1: Name the process",
+   "options": [
+    "Transduction",
+    "Sensory adaptation",
+    "Sensory interaction",
+    "Synesthesia"
+   ],
+   "cases": [
+    [
+     "Cells in the ear change vibrations into neural signals.",
+     0,
+     "Changing energy into neural messages is transduction."
+    ],
+    [
+     "Grace smells her perfume at breakfast but not by second period.",
+     1,
+     "Sensitivity to a constant smell has faded."
+    ],
+    [
+     "Vanilla ice cream dyed pink seems to taste a little like strawberry.",
+     2,
+     "Sight is influencing taste."
+    ],
+    [
+     "For Nina, the letter A has always been red.",
+     3,
+     "One kind of input automatically produces another sensation."
+    ],
+    [
+     "The lake feels freezing at first and fine five minutes later.",
+     1,
+     "The temperature is constant, and the response to it fades."
+    ],
+    [
+     "Louder crunching makes people rate the same chips as fresher.",
+     2,
+     "Hearing is influencing the experience of eating."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 2: Which threshold?",
+   "options": [
+    "Absolute threshold",
+    "Just-noticeable difference"
+   ],
+   "cases": [
+    [
+     "An engineer lowers a warning beep until testers hear it on only half of the trials.",
+     0,
+     "Detecting a stimulus 50% of the time defines the absolute threshold."
+    ],
+    [
+     "Ben adds salt a pinch at a time until the soup tastes slightly saltier.",
+     1,
+     "He is detecting a change."
+    ],
+    [
+     "Tom compares paint chips to find the first one that looks darker than his wall.",
+     1,
+     "He is comparing two stimuli."
+    ],
+    [
+     "You are not sure whether there is a faint smell of smoke or no smell at all.",
+     0,
+     "The question is whether anything is there."
+    ],
+    [
+     "A company shrinks a chocolate bar by an amount too small for customers to notice.",
+     1,
+     "The change is kept below the just-noticeable difference."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 3: Weber's law",
+   "intro": "In each case, decide whether the person will notice.",
+   "options": [
+    "Will notice",
+    "Will not notice"
+   ],
+   "cases": [
+    [
+     "Jack can detect a 2% change in weight. Someone adds 10 grams to his 1,000-gram bag.",
+     1,
+     "He needs 2% of 1,000, or 20 grams. Ten grams is not enough."
+    ],
+    [
+     "Mia can detect a 10% change in loudness. The volume goes from 20 to 23.",
+     0,
+     "She needs 10% of 20, or 2 units. Three is enough."
+    ],
+    [
+     "Leo can detect a 5% change in line length. A 100 cm line grows by 3 cm.",
+     1,
+     "He needs 5 cm."
+    ],
+    [
+     "Ann can detect an 8% change in brightness. A 50-unit light rises by 5 units.",
+     0,
+     "She needs 8% of 50, or 4 units. Five is enough."
+    ]
+   ]
+  }
+ ],
+ "quiz": [
+  [
+   "The process of converting light into neural messages is called:",
+   [
+    "perception",
+    "transduction",
+    "adaptation",
+    "accommodation"
+   ],
+   1,
+   "Transduction turns stimulus energy into neurochemical messages."
+  ],
+  [
+   "Which is the best example of perception rather than sensation?",
+   [
+    "Light reaches the retina.",
+    "Pressure activates receptors in the skin.",
+    "You recognize a blurry shape as your dog.",
+    "Sound waves move the eardrum."
+   ],
+   2,
+   "Recognizing the shape gives meaning to sensory information."
+  ],
+  [
+   "In a hearing test, a person hears a tone at a certain level on 50 of 100 trials. That level is the person's:",
+   [
+    "absolute threshold",
+    "just-noticeable difference",
+    "Weber fraction",
+    "refractory period"
+   ],
+   0,
+   "It is the level detected 50% of the time."
+  ],
+  [
+   "According to Weber's law, a change is noticed when it is:",
+   [
+    "at least 5 units",
+    "a constant proportion of the original stimulus",
+    "larger than the absolute threshold",
+    "repeated several times"
+   ],
+   1,
+   "Proportion matters, not a fixed amount."
+  ],
+  [
+   "A person can just notice 1 candle added to 10. How many must be added to 50 candles to be just noticeable?",
+   [
+    "1",
+    "2",
+    "5",
+    "10"
+   ],
+   2,
+   "The proportion is 10%, and 10% of 50 is 5."
+  ],
+  [
+   "After an hour in a bakery, Rob no longer notices the smell of bread. This is:",
+   [
+    "synesthesia",
+    "sensory adaptation",
+    "a lower absolute threshold",
+    "transduction"
+   ],
+   1,
+   "His sensitivity to a constant smell has decreased."
+  ],
+  [
+   "Food tastes bland when you have a cold because of:",
+   [
+    "sensory interaction",
+    "synesthesia",
+    "Weber's law",
+    "the just-noticeable difference"
+   ],
+   0,
+   "Smell normally works together with taste."
+  ],
+  [
+   "When Carla hears a violin, she always sees a purple flash. Carla most likely experiences:",
+   [
+    "sensory adaptation",
+    "sensory interaction only",
+    "synesthesia",
+    "a high absolute threshold"
+   ],
+   2,
+   "One sense (hearing) is experienced through another (vision)."
+  ],
+  [
+   "Taste thresholds in a class are 2, 3, 3, 4, and 13 drops. Which statement is accurate?",
+   [
+    "The mean and median are equal.",
+    "The mean is higher than the median because of an outlier.",
+    "The median is higher than the mean.",
+    "The mode is 13."
+   ],
+   1,
+   "The mean is 5 and the median is 3. The score of 13 pulls the mean up."
+  ],
+  [
+   "Why is sensory adaptation useful?",
+   [
+    "It lets us focus on changes in the environment.",
+    "It makes every stimulus feel stronger.",
+    "It keeps all sensations at the same level forever.",
+    "It prevents transduction."
+   ],
+   0,
+   "Ignoring what stays the same frees attention for what is new."
+  ]
+ ]
+};
+
+window.GRAPHS = [
+ {
+  "id": "gAbs",
+  "title": "Graph 1: Finding the absolute threshold",
+  "tag": "Read the data",
+  "intro": "A student listened for beeps at nine loudness levels. Each level was played many times in random order. The curve shows how often the student heard the beep.",
+  "alt": "S-shaped curve of percent of beeps detected by loudness from 0 to 8 decibels. Detection is 2 percent at 0, 50 percent at 4, and 98 percent at 8.",
+  "type": "line",
+  "x": {
+   "min": 0,
+   "max": 8,
+   "ticks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "label": "Loudness (decibels)"
+  },
+  "y": {
+   "min": 0,
+   "max": 100,
+   "ticks": [
+    0,
+    25,
+    50,
+    75,
+    100
+   ],
+   "label": "Beeps detected",
+   "suffix": "%"
+  },
+  "series": [
+   {
+    "name": "Detection",
+    "color": "c",
+    "dots": true,
+    "toggle": false,
+    "pts": [
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      28
+     ],
+     [
+      4,
+      50
+     ],
+     [
+      5,
+      72
+     ],
+     [
+      6,
+      88
+     ],
+     [
+      7,
+      95
+     ],
+     [
+      8,
+      98
+     ]
+    ]
+   }
+  ],
+  "note": "Modeled data.",
+  "questions": [
+   [
+    "What is this student's absolute threshold?",
+    [
+     "0 decibels",
+     "2 decibels",
+     "4 decibels",
+     "8 decibels"
+    ],
+    2,
+    "The absolute threshold is the level detected 50% of the time."
+   ],
+   [
+    "On a noisy, tiring day, the student needs louder beeps to reach 50%. How would the curve change?",
+    [
+     "It would shift to the right.",
+     "It would shift to the left.",
+     "It would become a flat line at 50%.",
+     "It would not change, because thresholds are fixed."
+    ],
+    0,
+    "Needing more loudness means a higher threshold, so the curve moves right."
+   ]
+  ]
+ },
+ {
+  "id": "gWeber",
+  "title": "Graph 2: Weber's law with weights",
+  "tag": "Read the data",
+  "intro": "Volunteers held a weight while small amounts were added. The graph shows the smallest added weight they could notice.",
+  "alt": "Straight line graph. Just-noticeable difference is 2 grams at 100 grams, 6 at 300, 10 at 500, 14 at 700, and 20 at 1,000 grams.",
+  "type": "line",
+  "x": {
+   "min": 0,
+   "max": 1000,
+   "ticks": [
+    0,
+    200,
+    400,
+    600,
+    800,
+    1000
+   ],
+   "label": "Starting weight (g)"
+  },
+  "y": {
+   "min": 0,
+   "max": 24,
+   "ticks": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24
+   ],
+   "label": "Smallest noticeable change (g)"
+  },
+  "series": [
+   {
+    "name": "JND",
+    "color": "a",
+    "dots": true,
+    "toggle": false,
+    "pts": [
+     [
+      100,
+      2
+     ],
+     [
+      300,
+      6
+     ],
+     [
+      500,
+      10
+     ],
+     [
+      700,
+      14
+     ],
+     [
+      1000,
+      20
+     ]
+    ]
+   }
+  ],
+  "note": "Modeled data using a proportion of 2%, a typical value for weight.",
+  "questions": [
+   [
+    "What does the straight line show?",
+    [
+     "The noticeable change is always 2 grams.",
+     "The noticeable change grows in proportion to the starting weight.",
+     "Heavier weights are easier to compare.",
+     "People cannot detect changes in weight."
+    ],
+    1,
+    "The amount grows, while the proportion (2%) stays the same."
+   ]
+  ],
+  "calcs": [
+   {
+    "q": "Using the 2% proportion, how many grams must be added to a <strong>1,500-gram</strong> laptop before the change is noticeable?",
+    "ans": 30,
+    "tol": 0.1,
+    "label": "Grams",
+    "work": "2% of 1,500 = 0.02 x 1,500\n            = 30 grams"
+   },
+   {
+    "q": "Hana needs 6 more volume units to notice a change from 60. How many units would she need starting from <strong>40</strong>?",
+    "ans": 4,
+    "tol": 0.01,
+    "label": "Units",
+    "work": "proportion = 6 / 60 = 10%\n10% of 40 = 4 units"
+   }
+  ]
+ },
+ {
+  "id": "gSugar",
+  "title": "Graph 3: How sensitive is your sweet tooth?",
+  "tag": "Run the statistics",
+  "intro": "Ten students tasted plain water with sugar water added drop by drop. The graph shows how many drops each needed before tasting sweetness. <strong>Scores: 2, 3, 3, 4, 5, 5, 5, 6, 7, 12.</strong>",
+  "alt": "Bar graph of number of students by drops needed. 2 drops: 1 student. 3: 2. 4: 1. 5: 3. 6: 1. 7: 1. 8 to 11: 0. 12: 1.",
+  "type": "bar",
+  "cats": [
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "y": {
+   "min": 0,
+   "max": 4,
+   "ticks": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "label": "Number of students"
+  },
+  "series": [
+   {
+    "color": "e",
+    "vals": [
+     1,
+     2,
+     1,
+     3,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   }
+  ],
+  "note": "Horizontal axis: drops needed. Modeled class data.",
+  "questions": [
+   [
+    "Which measure of central tendency best represents this group?",
+    [
+     "The mean, because it uses every score",
+     "The median, because one extreme score pulls the mean up",
+     "The range, because it shows the spread",
+     "The highest score, because it is unusual"
+    ],
+    1,
+    "The score of 12 is an outlier. It pulls the mean above the median."
+   ],
+   [
+    "Which student is most sensitive to sweetness?",
+    [
+     "The one who needed 2 drops",
+     "The one who needed 5 drops",
+     "The one who needed 7 drops",
+     "The one who needed 12 drops"
+    ],
+    0,
+    "Needing less to detect a taste means a lower threshold and greater sensitivity."
+   ]
+  ],
+  "calcs": [
+   {
+    "q": "Find the <strong>mean</strong>.",
+    "ans": 5.2,
+    "tol": 0.01,
+    "label": "Mean",
+    "work": "sum = 2+3+3+4+5+5+5+6+7+12 = 52\nmean = 52 / 10 = 5.2"
+   },
+   {
+    "q": "Find the <strong>range</strong>.",
+    "ans": 10,
+    "tol": 0.01,
+    "label": "Range",
+    "work": "range = highest - lowest\n      = 12 - 2 = 10"
+   },
+   {
+    "q": "What percentage of the scores fall <strong>below 7</strong>? (This is the percentile rank of a student who needed 7 drops.)",
+    "ans": 80,
+    "tol": 0.1,
+    "label": "Percentile rank",
+    "work": "scores below 7: 2,3,3,4,5,5,5,6 = 8 scores\n8 / 10 x 100 = 80th percentile"
+   }
+  ]
+ }
+];
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+<script>
+/* Graph Lab: data-driven charts with data questions and calculation checks.
+   Each page defines window.GRAPHS; nothing is saved or sent anywhere. */
+(function () {
+  var G = window.GRAPHS || [];
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { a: '#0f5c5e', b: '#a35617', c: '#2f5d80', d: '#9c2a2a', e: '#1b6b48', g: '#6b7885' };
+  var LET = ['A', 'B', 'C', 'D'];
+  function S(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function H(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    opts.querySelectorAll('button').forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  G.forEach(function (g) {
+    var box = document.getElementById(g.id);
+    if (!box) return;
+    var h = H('h3'); h.appendChild(document.createTextNode(g.title + ' '));
+    h.appendChild(H('span', 'tryit', g.tag || 'Read the data')); box.appendChild(h);
+    if (g.intro) { var ip = H('p', 'gintro'); ip.innerHTML = g.intro; box.appendChild(ip); }
+
+    var W = 760, HT = g.height || 420, L = 74, R = 26, T = 26, B = 66;
+    var PW = W - L - R, PH = HT - T - B;
+    var tg = H('div', 'gtoggles'); box.appendChild(tg);
+    var svg = S('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + HT, role: 'img' });
+    svg.setAttribute('aria-label', g.alt || g.title);
+    var sc = H('div', 'cscroll'); sc.appendChild(svg); box.appendChild(sc);
+
+    var y = g.y, ymin = y.min || 0;
+    function py(v) { return T + PH - (v - ymin) / (y.max - ymin) * PH; }
+    /* gridlines and y ticks */
+    y.ticks.forEach(function (t) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(t), y2: py(t), stroke: '#dfe4e8', 'stroke-width': 1 }));
+      svg.appendChild(S('text', { x: L - 10, y: py(t) + 4.5, 'text-anchor': 'end', 'class': 'tick' }, (y.fmt ? y.fmt(t) : t) + (y.suffix || '')));
+    });
+    var yl = S('text', { x: 20, y: T + PH / 2, 'text-anchor': 'middle', 'class': 'axlab', transform: 'rotate(-90 20 ' + (T + PH / 2) + ')' }, y.label);
+    svg.appendChild(yl);
+
+    var layers = {};
+    function layer(name) { var gg = S('g', {}); svg.appendChild(gg); layers[name] = gg; return gg; }
+
+    if (g.type === 'bar') {
+      var cats = g.cats, ns = g.series.length, band = PW / cats.length;
+      var bw = Math.min(70, band * 0.72 / ns);
+      cats.forEach(function (c, i) {
+        var cx = L + band * (i + 0.5);
+        var lines = String(c).split('\n');
+        lines.forEach(function (ln, k) {
+          svg.appendChild(S('text', { x: cx, y: T + PH + 22 + k * 16, 'text-anchor': 'middle', 'class': 'tick', style: 'fill:#243c50;font-weight:600' }, ln));
+        });
+      });
+      var vals = layer('vals'); vals.style.display = g.showValues ? '' : 'none';
+      g.series.forEach(function (s, si) {
+        var col = COL[s.color] || s.color;
+        s.vals.forEach(function (v, i) {
+          var x0 = L + band * (i + 0.5) - bw * ns / 2 + bw * si;
+          var r = S('rect', { x: x0 + 2, y: py(v), width: bw - 4, height: py(ymin) - py(v), fill: col, rx: 2 });
+          if (s.hatch) r.setAttribute('fill-opacity', '.55');
+          r.appendChild(S('title', {}, (s.name ? s.name + ', ' : '') + cats[i].replace('\n', ' ') + ': ' + v + (y.suffix || '')));
+          svg.insertBefore(r, vals);
+          vals.appendChild(S('text', { x: x0 + bw / 2, y: py(v) - 7, 'text-anchor': 'middle', 'class': 'vlab', style: 'fill:' + col }, v + (y.suffix || '')));
+        });
+      });
+      if (g.series.length > 1 || g.series[0].name) {
+        g.series.forEach(function (s) {
+          var lab = H('label'); var sw = H('span', 'sw blk'); sw.style.background = COL[s.color] || s.color;
+          if (s.hatch) sw.style.opacity = '.55';
+          lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); lab.style.cursor = 'default';
+          tg.appendChild(lab);
+        });
+      }
+      var vlab = H('label'); var vcb = H('input'); vcb.type = 'checkbox'; vcb.checked = !!g.showValues;
+      vcb.addEventListener('change', function () { vals.style.display = vcb.checked ? '' : 'none'; });
+      vlab.appendChild(vcb); vlab.appendChild(document.createTextNode('Show exact values')); tg.appendChild(vlab);
+    } else {
+      var x = g.x;
+      var px = function (v) { return L + (v - x.min) / (x.max - x.min) * PW; };
+      /* shaded bands (phases) */
+      if (g.bands) {
+        var bl = layer('bands');
+        g.bands.forEach(function (b, i) {
+          bl.appendChild(S('rect', { x: px(b.from), y: T, width: px(b.to) - px(b.from), height: PH, fill: i % 2 ? '#fdf1e6' : '#eef4f4', opacity: .9 }));
+          var lines = b.text.split('\n');
+          lines.forEach(function (ln, k) {
+            bl.appendChild(S('text', { x: (px(b.from) + px(b.to)) / 2, y: T + 16 + k * 14, 'text-anchor': 'middle', 'class': 'band', style: 'fill:' + (i % 2 ? '#8a4a13' : '#0c4749') }, ln));
+          });
+        });
+        bl.style.display = g.bandsHidden ? 'none' : '';
+        svg.insertBefore(bl, svg.firstChild);
+        if (g.bandsHidden) {
+          var blab = H('label'); var bcb = H('input'); bcb.type = 'checkbox';
+          bcb.addEventListener('change', function () { bl.style.display = bcb.checked ? '' : 'none'; });
+          blab.appendChild(bcb); blab.appendChild(document.createTextNode(g.bandsToggle || 'Show labels')); tg.appendChild(blab);
+        }
+      }
+      x.ticks.forEach(function (t) {
+        svg.appendChild(S('line', { x1: px(t), x2: px(t), y1: T + PH, y2: T + PH + 6, stroke: '#5d6b78' }));
+        svg.appendChild(S('text', { x: px(t), y: T + PH + 22, 'text-anchor': 'middle', 'class': 'tick' }, t));
+      });
+      (g.vlines || []).forEach(function (vl) {
+        svg.appendChild(S('line', { x1: px(vl.x), x2: px(vl.x), y1: T, y2: T + PH, stroke: '#a35617', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+        svg.appendChild(S('text', { x: px(vl.x) + 6, y: T + 14, 'text-anchor': 'start', 'class': 'note', style: 'fill:#a35617' }, vl.text));
+      });
+      g.series.forEach(function (s) {
+        var col = COL[s.color] || s.color;
+        var sg = S('g', {});
+        var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' ');
+        var path = S('path', { d: d, fill: 'none', stroke: col, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        if (s.dash) path.setAttribute('stroke-dasharray', '9 6');
+        path.appendChild(S('title', {}, s.name));
+        sg.appendChild(path);
+        if (s.dots) s.pts.forEach(function (p) {
+          var c = S('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.5, fill: col });
+          c.appendChild(S('title', {}, s.name + ': ' + (x.pre || '') + p[0] + ', ' + p[1] + (y.suffix || '')));
+          sg.appendChild(c);
+        });
+        (s.ticks || []).forEach(function (p) { /* reinforcement hash marks */
+          sg.appendChild(S('line', { x1: px(p[0]) - 6, y1: py(p[1]) + 6, x2: px(p[0]) + 6, y2: py(p[1]) - 6, stroke: col, 'stroke-width': 2.2 }));
+        });
+        if (s.label) {
+          sg.appendChild(S('text', { x: px(s.label[0]), y: py(s.label[1]), 'text-anchor': s.label[2] || 'start', 'class': 'vlab', style: 'fill:' + col + ';font-size:14px' }, s.label[3] || s.name));
+        }
+        svg.appendChild(sg);
+        if (s.toggle !== false) {
+          var lab = H('label'); var cb = H('input'); cb.type = 'checkbox'; cb.checked = !s.hidden;
+          sg.style.display = s.hidden ? 'none' : '';
+          cb.addEventListener('change', function () { sg.style.display = cb.checked ? '' : 'none'; });
+          var sw = H('span', 'sw' + (s.dash ? ' dash' : '')); sw.style.color = col;
+          lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); tg.appendChild(lab);
+        }
+      });
+      (g.notes || []).forEach(function (n) {
+        svg.appendChild(S('text', { x: px(n[0]), y: py(n[1]), 'text-anchor': n[3] || 'middle', 'class': 'note', style: 'fill:#243c50' }, n[2]));
+      });
+    }
+    (g.hlines || []).forEach(function (hl) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(hl.y), y2: py(hl.y), stroke: '#9c2a2a', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+      svg.appendChild(S('text', { x: L + PW - 4, y: py(hl.y) - 7, 'text-anchor': 'end', 'class': 'note', style: 'fill:#9c2a2a;paint-order:stroke;stroke:#fff;stroke-width:5px' }, hl.text));
+    });
+    /* axes */
+    svg.appendChild(S('line', { x1: L, x2: L + PW, y1: T + PH, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    svg.appendChild(S('line', { x1: L, x2: L, y1: T, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    if (g.x && g.x.label) svg.appendChild(S('text', { x: L + PW / 2, y: HT - 12, 'text-anchor': 'middle', 'class': 'axlab' }, g.x.label));
+    if (!tg.childNodes.length) tg.style.display = 'none';
+
+    if (g.note) box.appendChild(H('p', 'gnote', g.note));
+
+    /* optional data table */
+    if (g.table) {
+      var det = H('details', 'gtable'); var sm = H('summary', '', 'Show the data as a table'); det.appendChild(sm);
+      var tb = H('table'); var th = H('thead'); var tr = H('tr');
+      g.table[0].forEach(function (c) { tr.appendChild(H('th', '', c)); }); th.appendChild(tr); tb.appendChild(th);
+      var bd = H('tbody');
+      g.table.slice(1).forEach(function (row) { var r = H('tr'); row.forEach(function (c) { r.appendChild(H('td', '', String(c))); }); bd.appendChild(r); });
+      tb.appendChild(bd); det.appendChild(tb); box.appendChild(det);
+    }
+
+    /* data questions */
+    if (g.questions && g.questions.length) {
+      box.appendChild(H('p', 'gsub', 'What does the graph show?'));
+      g.questions.forEach(function (q, i) {
+        var d = H('div', 'case');
+        d.appendChild(H('span', 'cnum', 'Data question ' + (i + 1)));
+        var p = H('p', 'ctext'); p.textContent = q[0]; d.appendChild(p);
+        var opts = H('div', 'opts stack'); var fb = H('div', 'fb'); fb.setAttribute('aria-live', 'polite');
+        q[1].forEach(function (txt, j) {
+          var b = H('button'); b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            markChoice(opts, fb, j, q[2], j === q[2] ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+          });
+          opts.appendChild(b);
+        });
+        d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
+      });
+    }
+
+    /* calculations */
+    if (g.calcs && g.calcs.length) {
+      box.appendChild(H('p', 'gsub', 'Run the numbers'));
+      var cw = H('div', 'gcalc'); box.appendChild(cw);
+      g.calcs.forEach(function (c, i) {
+        var d = H('div', 'calc');
+        var p = H('p', 'cprompt'); p.innerHTML = c.q; d.appendChild(p);
+        var row = H('div', 'crow');
+        var f = H('div', 'field'); var lb = H('label', '', c.label || 'Your answer');
+        var inp = H('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        lb.htmlFor = inp.id = g.id + 'c' + i; f.appendChild(lb); f.appendChild(inp); row.appendChild(f);
+        var chk = H('button', 'primary', 'Check'); chk.type = 'button';
+        var sw = H('button', '', 'Show the work'); sw.type = 'button';
+        row.appendChild(chk); row.appendChild(sw); d.appendChild(row);
+        var msg = H('p', 'cmsg'); msg.setAttribute('aria-live', 'polite'); d.appendChild(msg);
+        var wk = H('div', 'worked'); wk.textContent = c.work; d.appendChild(wk);
+        function check() {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v)) { msg.className = 'cmsg bad'; msg.textContent = 'Enter a number first.'; return; }
+          var ok = Math.abs(v - c.ans) <= (c.tol === undefined ? 0.05 : c.tol);
+          inp.className = ok ? 'ok' : 'bad';
+          msg.className = 'cmsg ' + (ok ? 'ok' : 'bad');
+          msg.textContent = ok ? 'Correct. ' + (c.after || '') : 'Not yet. Check your setup and try again, or open the work.';
+        }
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        sw.addEventListener('click', function () {
+          var o = wk.classList.toggle('open'); sw.textContent = o ? 'Hide the work' : 'Show the work';
+        });
+        cw.appendChild(d);
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
