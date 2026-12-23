@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>How to Write EBQs</title>
+<style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+
+/* ------------------------------------------------ EBQ guide extras */
+.box.frame{background:var(--soft);border-color:var(--accent)}
+.box.frame .label{color:var(--accent)}
+.frame-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.frame-text{font-family:APSerif,Georgia,serif;font-size:19px;margin:0!important}
+.copy{font-size:13px;padding:6px 12px;flex:none}
+.box.trap{background:var(--red-s);border-color:var(--red)}
+.box.trap .label{color:var(--red)}
+.box.cb{background:#f4f5f6;border-color:var(--line-d)}
+.box.cb .label{color:var(--muted)}
+.prompt{font-weight:600}
+.pts{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+     color:var(--accent2);margin-left:6px}
+
+/* score it */
+.si-item{border-top:1px solid var(--line);padding:18px 0}
+.si-item:last-child{border-bottom:1px solid var(--line)}
+.si-item .resp{font-family:APSerif,Georgia,serif;font-size:18px;margin:0 0 12px}
+.si-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.si-btns .ask{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.si-btns button{min-width:48px;padding:7px 14px}
+.fb{margin:12px 0 0;padding:12px 16px;border-radius:3px;font-size:16.5px;display:none}
+.fb.show{display:block}
+.fb.right{background:var(--green-s);border-left:3px solid var(--green)}
+.fb.wrong{background:var(--soft2);border-left:3px solid var(--accent2)}
+.fb strong{display:block;margin-bottom:2px}
+button.picked{background:var(--accent2);border-color:var(--accent2);color:#fff}
+button.correct-pick{background:var(--green);border-color:var(--green);color:#fff}
+.tally{font-size:15px;color:var(--muted);margin:14px 0 0}
+
+/* drills */
+.dr-item{border-top:1px solid var(--line);padding:18px 0}
+.dr-item:last-child{border-bottom:1px solid var(--line)}
+.dr-item .stem{margin:0 0 12px}
+.dr-btns{display:flex;flex-wrap:wrap;gap:8px}
+.dr-btns button{padding:7px 13px;font-size:14px}
+
+/* map the source */
+.mini-source{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 22px 14px}
+.mini-source h4{margin:18px 0 4px;font-size:13px;font-family:APSans,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sent{padding:12px 0;border-bottom:1px solid var(--line)}
+.sent:last-child{border-bottom:0}
+.sent p{margin:0 0 10px;font-family:APSerif,Georgia,serif;font-size:17.5px}
+.part-btns{display:flex;flex-wrap:wrap;gap:6px}
+.part-btns button{min-width:44px;padding:6px 10px;font-size:14px}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:20px 0}
+.check li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--green);flex:none;cursor:pointer}
+.check label{cursor:pointer}
+.check .p{font-weight:700;color:var(--accent);margin-right:6px}
+
+.totop{position:fixed;right:18px;bottom:18px;padding:9px 14px;font-size:13.5px;display:none;
+       box-shadow:0 1px 4px rgba(20,41,58,.15)}
+.totop.show{display:block}
+
+@media print{
+  .copy,.totop,.si-btns,.dr-btns,.part-btns,.tally{display:none!important}
+  .fb{display:block!important;background:none!important;border:0!important;padding:4px 0!important}
+  .si-item,.dr-item,.sent{break-inside:avoid}
+}
+
+/* plan builder */
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin:18px 0 0}
+.plan .full{grid-column:1/-1}
+.plan label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.plan select{width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.plan select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.plan-out{list-style:none;padding:0;margin:20px 0 0}
+.plan-out li{padding:10px 14px;margin:0 0 8px;border-radius:3px;font-size:16.5px}
+.plan-out .ok{background:var(--green-s);border-left:3px solid var(--green)}
+.plan-out .fix{background:var(--soft2);border-left:3px solid var(--accent2)}
+@media (max-width:760px){.plan{grid-template-columns:1fr} .tscroll > table:not(.wide){min-width:0}}
+@media print{#planner{display:none!important}}
+</style>
+</head>
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">FRQ Skills</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">How to Write EBQs</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>How to Write EBQs</h1>
+    <p class="tag">The Evidence-Based Question, part by part: one claim, two sources, two concepts, and practice you can do right here</p>
+    <p class="meta">AP Psychology &bull; FRQ Skills &bull; FRQ 2: Evidence-Based Question &bull; Science Practices 1 and 4</p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Sections on this page">
+  <ul>
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#rules">Rules</a></li>
+    <li><a href="#part-a">Part A</a></li>
+    <li><a href="#part-b1">Part B (i)</a></li>
+    <li><a href="#part-b2">Part B (ii)</a></li>
+    <li><a href="#part-c1">Part C (i)</a></li>
+    <li><a href="#part-c2">Part C (ii)</a></li>
+    <li><a href="#menu">Concept Menu</a></li>
+    <li><a href="#map">Map Three Sources</a></li>
+    <li><a href="#planner">Plan Checker</a></li>
+    <li><a href="#example1">Worked Examples</a></li>
+    <li><a href="#quickref">Quick Reference</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<h2 id="start"><span class="num">1</span>Start Here: What the EBQ Is</h2>
+<p class="lede">The EBQ is FRQ 2 on the AP Psychology exam: three summarized, peer-reviewed sources on one topic, and 7 points for building your own argument. It is worth 16.65% of your total exam score, the same as the AAQ.</p>
+<div class="tscroll"><table>
+  <caption>The five tasks</caption>
+  <thead><tr><th>Part</th><th>What you do</th><th class="center">Points</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#part-a">A</a></td><td>Propose a claim</td><td class="center">1</td></tr>
+    <tr><td><a href="#part-b1">B (i)</a></td><td>Give evidence from one source, with a citation</td><td class="center">1</td></tr>
+    <tr><td><a href="#part-b2">B (ii)</a></td><td>Explain how that evidence supports your claim, using a psychology concept</td><td class="center">2</td></tr>
+    <tr><td><a href="#part-c1">C (i)</a></td><td>Give evidence from a different source, with a citation</td><td class="center">1</td></tr>
+    <tr><td><a href="#part-c2">C (ii)</a></td><td>Explain how that evidence supports your claim, using a different psychology concept</td><td class="center">2</td></tr>
+  </tbody>
+</table></div>
+<div class="box key"><span class="label">Remember it as 1, 2, 2</span>
+  <p><strong>One claim, two sources, two concepts.</strong> If you can say that sentence, you can plan any EBQ.</p>
+</div>
+<p><strong>Time:</strong> 45 minutes, including a 15-minute reading period. A good plan is 15 minutes reading, about 5 planning, about 20 writing, and 5 checking.</p>
+<h3>Where the points go missing</h3>
+<p>On the 2025 exam (Set 1), most students earned the claim and evidence points. The two explanation tasks are where scores fell.</p>
+<div class="tscroll"><table>
+  <caption>Students earning full credit, 2025 exam, Set 1</caption>
+  <thead><tr><th>Task</th><th class="center">Full credit</th></tr></thead>
+  <tbody>
+    <tr><td>A: claim</td><td class="center">94%</td></tr>
+    <tr><td>B (i): evidence</td><td class="center">86%</td></tr>
+    <tr><td class="term">B&nbsp;(ii): explain and apply</td><td class="center"><strong>22%</strong></td></tr>
+    <tr><td>C (i): new evidence</td><td class="center">84%</td></tr>
+    <tr><td class="term">C&nbsp;(ii): new concept</td><td class="center"><strong>14%</strong></td></tr>
+  </tbody>
+</table></div>
+<p>So spend most of your practice on <a href="#part-b2">Part B (ii)</a> and <a href="#part-c2">Part C (ii)</a>. Together they are worth 4 of the 7 points.</p>
+<div class="box key">
+  <span class="label">Your 15-minute reading routine</span>
+  <ol style="margin:0;padding-left:22px"><li>Read the question first. What is it asking you to argue?</li><li>Go to Results and Discussion in each source. Findings are your evidence.</li><li>Write one sentence per source: &ldquo;People who ___ showed ___.&rdquo;</li><li>Mark each finding: supports, goes against, or no difference.</li><li>Next to each finding, write one AP Psychology concept that could explain it.</li><li>Only now, choose your claim. Pick the side with findings from two different sources.</li></ol>
+</div>
+<p>Try this routine on <a href="#map">Practice: Map Three Sources</a> near the end of the page.</p>
+
+<h2 id="rules"><span class="num">2</span>Rules for Every Part</h2>
+<ul>
+  <li><strong>Write in complete sentences</strong> and label every part: A, B (i), B (ii), C (i), C (ii).</li>
+  <li><strong>Pick a side and stay on it.</strong> Your evidence and reasoning must all support the same claim.</li>
+  <li><strong>Cite every piece of evidence.</strong> &ldquo;According to Source 1...&rdquo; and &ldquo;(Source 1)&rdquo; both work.</li>
+  <li><strong>Put your reasoning after the citation.</strong> Readers treat the text before a citation as evidence and the text after it as reasoning.</li>
+  <li><strong>Define briefly, then apply.</strong> A definition alone earns 0, but a clear definition can support your application.</li>
+  <li><strong>Bring your own psychology.</strong> A concept the sources already use does not count for the application point.</li>
+  <li><strong>You do not have to agree with your claim.</strong> Choose the side you can support best.</li>
+</ul>
+<div class="box note"><span class="label">The examples on this page</span>
+  <p>Most examples use the question from our EBQ workshop: <strong>should young people limit their use of social media?</strong> In Source 1, students limited social media to 10 minutes per app per day for three weeks. In Source 2, students viewed a stranger&rsquo;s profile. In Source 3, students gave up social media for one day. The <a href="#example1">worked example</a> summarizes all three.</p>
+</div>
+
+<h2 id="part-a"><span class="num">Part A</span>The Claim</h2>
+<p>State a position that answers the question. Recommend something, or say what the effect is.</p>
+<p class="prompt">Prompt: Propose a specific and defensible claim based in psychological science that responds to the question.<span class="pts">1 point</span></p>
+<div class="box frame"><span class="label">Sentence frame</span>
+  <div class="frame-row"><p class="frame-text">&ldquo;______ should ______ because ______.&rdquo;</p><button class="copy" type="button">Copy</button></div>
+</div>
+<h3>Three quick tests</h3>
+<ul>
+  <li><strong>The Argue Test:</strong> could a reasonable person disagree?</li>
+  <li><strong>The Answer Test:</strong> does it respond to this exact question?</li>
+  <li><strong>The Two-Source Test:</strong> can you support it with findings from two different sources?</li>
+</ul>
+<div class="box trap"><span class="label">Traps</span>
+  <p><strong>Too vague.</strong> &ldquo;Social media affects people.&rdquo; Affects them how?</p>
+  <p><strong>Both sides at once.</strong> &ldquo;Limits can be good or bad.&rdquo; Your evidence has nothing to support.</p>
+  <p><strong>Too extreme.</strong> &ldquo;Social media always causes depression.&rdquo; No source can defend &ldquo;always.&rdquo;</p>
+</div>
+<div class="widget" id="claimDrill">
+  <h3>Topic, Finding, Question, or Claim? <span class="tryit">Try it</span></h3>
+  <p style="margin-top:0">Only one of these four things earns the point.</p>
+  <div class="dr-item" data-ans="Topic" data-why="True, but nobody would argue with it. It takes no position."><p class="stem">1. &ldquo;Many young people use social media every day.&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Finding" data-why="This is a result from a source. Save it for Part B."><p class="stem">2. &ldquo;Students who limited social media were less lonely after three weeks.&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Claim" data-why="It recommends something specific, gives a reason, and someone could disagree."><p class="stem">3. &ldquo;Schools should teach students to set their own social media limits because habits people choose tend to last.&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Question" data-why="You are supposed to answer the question, not ask it."><p class="stem">4. &ldquo;Is social media good or bad for young people?&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Claim" data-why="It takes a side and gives a reason. The opposite side is just as defensible."><p class="stem">5. &ldquo;Young people should not give up social media completely because it helps them feel connected.&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Topic" data-why="It announces the topic. Ask yourself: what should people do, or what is the effect?"><p class="stem">6. &ldquo;Social media and mental health is an important issue today.&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <p class="tally" id="claimTally"></p>
+</div>
+<h3>Score it</h3>
+<div class="scoreit" data-max="1">
+  <div class="si-item" data-score="0" data-why="It reports evidence from a source without making a claim."><p class="resp">&ldquo;Participants who limited social media had fewer depressive symptoms.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="0" data-why="It describes the topic and takes no position."><p class="resp">&ldquo;Social media is a big part of many young people&rsquo;s lives.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="1" data-why="It recommends something specific and gives a reason."><p class="resp">&ldquo;Young people should limit social media to a set amount of time each day because it protects how they feel about themselves.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+</div>
+
+<h2 id="part-b1"><span class="num">Part B (i)</span>Evidence</h2>
+<p>Give one specific, accurate finding that supports your claim, and say which source it came from.</p>
+<p class="prompt">Prompt: Support your claim using at least one piece of specific and relevant evidence from one of the sources.<span class="pts">1 point</span></p>
+<div class="box frame"><span class="label">Sentence frame</span>
+  <div class="frame-row"><p class="frame-text">&ldquo;According to Source ___, participants who ______ had ______ than participants who ______.&rdquo;</p><button class="copy" type="button">Copy</button></div>
+</div>
+<p>Exact numbers are not required, and a small slip in a number can still earn the point. The <strong>direction</strong> of the result must be right.</p>
+<div class="box trap"><span class="label">Traps</span>
+  <p><strong>No citation.</strong> A perfect finding with no source number earns 0.</p>
+  <p><strong>The method instead of the result.</strong> Who took part and what they did is not evidence for your claim. What the researchers found is.</p>
+  <p><strong>A change that happened in every group.</strong> Compare the groups before you use a result. If both groups changed, the treatment does not explain it.</p>
+</div>
+<div class="widget" id="evDrill">
+  <h3>Finding or Just a Detail? <span class="tryit">Try it</span></h3>
+  <p style="margin-top:0">The claim is that young people should limit social media. Could each sentence earn the evidence point?</p>
+  <div class="dr-item" data-ans="Earns 0" data-why="This describes the participants. It supports nothing."><p class="stem">1. &ldquo;Participants were 143 undergraduates (Source 1).&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Could earn" data-why="It compares the groups, it supports the claim, and it is cited."><p class="stem">2. &ldquo;The group that limited social media was less lonely after three weeks than the group that did not (Source 1).&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Earns 0" data-why="Fear of missing out went down in both groups, so the limit does not explain it."><p class="stem">3. &ldquo;Fear of missing out went down in the group that limited social media (Source 1).&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Could earn" data-why="Specific, accurate, and cited. Part B (ii) is where you explain why it matters."><p class="stem">4. &ldquo;Students rated a healthy-looking stranger higher than they rated themselves (Source 2).&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Earns 0" data-why="The finding is right, but &ldquo;studies show&rdquo; is not a citation. Give the source number."><p class="stem">5. &ldquo;Studies show that students who limited social media were less lonely.&rdquo;</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <p class="tally" id="evTally"></p>
+</div>
+<h3>Score it</h3>
+<div class="scoreit" data-max="1">
+  <div class="si-item" data-score="0" data-why="The 10-minute study is Source 1, so the citation is wrong."><p class="resp">&ldquo;According to Source 2, students who used each app for only 10 minutes a day were less lonely.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="0" data-why="It is too vague to be evidence."><p class="resp">&ldquo;Source 1 shows that social media is bad.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="1" data-why="Specific, accurate, and cited. It needed no numbers."><p class="resp">&ldquo;Students who limited social media for three weeks were less lonely than students who used it as usual (Source 1).&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+</div>
+
+<h2 id="part-b2"><span class="num">Part B (ii)</span>Explain and Apply</h2>
+<p>This is where you stop reporting and start being the psychologist. Explain <em>why</em> the evidence supports your claim, using a concept you learned in this course.</p>
+<p class="prompt">Prompt: Explain how the evidence from Part B (i) supports your claim using a psychological perspective, theory, concept, or research finding learned in AP Psychology.<span class="pts">2 points</span></p>
+<h3>The three moves</h3>
+<div class="box frame"><span class="label">Sentence frames</span>
+  <div class="frame-row"><p class="frame-text">Name it: &ldquo;______ is ______.&rdquo;</p><button class="copy" type="button">Copy</button></div>
+  <div class="frame-row" style="margin-top:12px"><p class="frame-text">Use it: &ldquo;In this study, ______ because ______.&rdquo;</p><button class="copy" type="button">Copy</button></div>
+  <div class="frame-row" style="margin-top:12px"><p class="frame-text">Link it: &ldquo;This supports my claim because ______.&rdquo;</p><button class="copy" type="button">Copy</button></div>
+</div>
+<div class="tscroll"><table class="wide">
+  <caption>The three moves in action</caption>
+  <thead><tr><th>Move</th><th>What you do</th><th>Example (Source 1: limited-use students were less lonely)</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Name it</td><td>Name the concept and define it in a few words</td><td>&ldquo;Upward social comparison is judging yourself against people who seem better off.&rdquo;</td></tr>
+    <tr><td class="term">Use it</td><td>Use the concept to explain what happened to the people in the study</td><td>&ldquo;Social media is full of other people&rsquo;s best moments, so students who spent less time on it had fewer chances to compare their ordinary lives with someone else&rsquo;s highlights.&rdquo;</td></tr>
+    <tr><td class="term">Link it</td><td>Say how that supports your claim</td><td>&ldquo;This supports my claim because a time limit reduces the comparisons that can leave young people feeling left out.&rdquo;</td></tr>
+  </tbody>
+</table></div>
+<div class="box good"><span class="label">Test yourself</span>
+  <p>Cover the concept&rsquo;s name. If the explanation still works without it, you only named the concept. You did not use it. The word &ldquo;because&rdquo; should appear at least once.</p>
+</div>
+<div class="tscroll"><table>
+  <caption>How it is scored</caption>
+  <thead><tr><th class="center">Points</th><th>What the response does</th></tr></thead>
+  <tbody>
+    <tr><td class="center"><strong>2</strong></td><td>Explains how the evidence supports the claim AND correctly applies a psychology concept</td></tr>
+    <tr><td class="center"><strong>1</strong></td><td>Explains how the evidence supports the claim, with no concept</td></tr>
+    <tr><td class="center"><strong>0</strong></td><td>A definition alone, an opinion with no link to the source, the evidence repeated, or the evidence misread</td></tr>
+  </tbody>
+</table></div>
+<h3 id="off-limits">The trap nobody warns you about</h3>
+<p>Concepts the sources already use do not count for the application point. College Board publishes a list of them for every EBQ, but only after the exam.</p>
+<ul>
+  <li>On the 2026 exam, the question was about memory, and &ldquo;rehearsal&rdquo; and &ldquo;retrieval&rdquo; did not count.</li>
+  <li>In the College Board sample about school start times, &ldquo;sleep deprivation&rdquo; and &ldquo;mood disorders&rdquo; did not count.</li>
+</ul>
+<div class="box trap"><span class="label">The highlighter rule</span>
+  <p>If you can highlight the concept in a source, find a different one. For our social media sources, that rules out self-esteem, loneliness, depression, emotions, social support, random assignment, mean, and statistical significance.</p>
+</div>
+<div class="widget" id="conDrill">
+  <h3>Match the Evidence to a Concept <span class="tryit">Try it</span></h3>
+  <p style="margin-top:0">Which concept best explains each finding?</p>
+  <div class="dr-item" data-ans="Upward social comparison" data-why="The profile gave students someone who seemed better off to measure themselves against."><p class="stem">1. Students rated a healthy-looking stranger higher than themselves (Source 2).</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Need to belong" data-why="Social media is one way people keep up relationships, so removing it left that need less satisfied."><p class="stem">2. Students felt less close to important people on days without social media (Source 3).</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Variable-ratio reinforcement" data-why="Likes and good posts come after an unpredictable number of checks, which produces steady checking that is hard to stop."><p class="stem">3. Some students went over their time limit even though they had agreed to it (Source 1).</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Social learning" data-why="They learned a behavior by watching a model."><p class="stem">4. Imagine a new study: teens who watched a popular creator put their phone away during dinner started doing the same.</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <p class="tally" id="conTally"></p>
+</div>
+<h3>Score it: 0, 1, or 2?</h3>
+<p>The evidence: the group that limited social media was less lonely (Source 1).</p>
+<div class="scoreit" data-max="2">
+  <div class="si-item" data-score="0" data-why="A definition alone does not score."><p class="resp">&ldquo;Upward social comparison is when you compare yourself to someone who seems better off than you.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="1" data-why="It links the evidence to the claim, but there is no concept."><p class="resp">&ldquo;This supports my claim because the only thing the researchers changed was the time limit, so using less social media helped students feel less lonely.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="2" data-why="It applies a concept to these students and links it to the claim."><p class="resp">&ldquo;This supports my claim because less social media means fewer upward social comparisons. Students saw fewer perfect-looking lives to measure their own against, so they felt less left out.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="0" data-why="It is an opinion with no link to the source."><p class="resp">&ldquo;This supports my claim because everyone knows social media is toxic.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+</div>
+<h3>Turn a 1 into a 2</h3>
+<p>This response earned 1 point: &ldquo;This supports my claim because the students who limited social media felt less lonely, which shows that spending less time online is good for young people.&rdquo; Add one concept, then check.</p>
+<details>
+  <summary>Show one possible fix</summary>
+  <p>&ldquo;This supports my claim because the students who limited social media felt less lonely. <strong>Relative deprivation is feeling worse off because others seem to have more, and social feeds are full of parties and friendships that make an ordinary week look empty. Less time online meant fewer reminders of what they were missing,</strong> which shows why a limit is good for young people.&rdquo;</p>
+</details>
+
+<h2 id="part-c1"><span class="num">Part C (i)</span>New Source, Same Claim</h2>
+<p>Everything Part B (i) needed, from a different source.</p>
+<p class="prompt">Prompt: Support your claim using an additional piece of specific and relevant evidence from a different source than the one used in Part B (i).<span class="pts">1 point</span></p>
+<div class="box frame"><span class="label">Sentence frame</span>
+  <div class="frame-row"><p class="frame-text">&ldquo;Source ___ also supports this claim, because it found that ______.&rdquo;</p><button class="copy" type="button">Copy</button></div>
+</div>
+<div class="box trap"><span class="label">Traps</span>
+  <p><strong>The same source again.</strong> A second finding from your Part B source earns 0 here.</p>
+  <p><strong>A finding that fights your claim.</strong> It can be accurate and cited and still earn 0 if it supports the other side.</p>
+</div>
+<h3>What do I do with the source that disagrees?</h3>
+<p>Nothing. You need two of the three sources, not all of them. Leave it out, or switch your claim if more evidence fits the other side. One source can even help both sides, depending on the finding you choose.</p>
+<h3>Score it</h3>
+<p>The claim: young people should limit social media. Part B used Source 1.</p>
+<div class="scoreit" data-max="1">
+  <div class="si-item" data-score="0" data-why="It is a good finding, but it comes from the same source as Part B."><p class="resp">&ldquo;Source 1 also found that students with more depressive symptoms improved after limiting social media.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="0" data-why="It is accurate and cited, but it works against this claim."><p class="resp">&ldquo;According to Source 3, students felt less close to others on days without social media.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="1" data-why="A new source, a specific finding, and it fits the claim."><p class="resp">&ldquo;Source 2 found that students who viewed a healthy-looking profile rated that stranger higher than they rated themselves.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+</div>
+
+<h2 id="part-c2"><span class="num">Part C (ii)</span>A Different Concept</h2>
+<p>Same three moves, but the concept must be new. This was the hardest task on the 2025 exam (Set 1): 14% of students earned both points.</p>
+<p class="prompt">Prompt: Explain how the evidence from Part C (i) supports your claim using a different psychological perspective, theory, concept, or research finding than the one used in Part B (ii).<span class="pts">2 points</span></p>
+<div class="box frame"><span class="label">Sentence frame</span>
+  <div class="frame-row"><p class="frame-text">&ldquo;A different concept, ______, is ______. In this study, ______ because ______. This supports my claim because ______.&rdquo;</p><button class="copy" type="button">Copy</button></div>
+</div>
+<div class="split">
+  <div class="panel is-tool"><h4>Still the same concept</h4>
+    <p>Part B: upward social comparison. Part C: &ldquo;comparing yourself to people who are doing better.&rdquo;</p>
+    <p style="margin-bottom:0">The second is the definition of the first with the name removed.</p></div>
+  <div class="panel is-method"><h4>Two different concepts</h4>
+    <p>Part B: upward social comparison. Part C: reciprocal determinism.</p>
+    <p style="margin-bottom:0">Choosing concepts from two different topics is the easiest way to be sure.</p></div>
+</div>
+<h3>Score it: 0, 1, or 2?</h3>
+<p>The evidence: students rated a healthy-looking stranger higher than themselves (Source 2). Part B used upward social comparison.</p>
+<div class="scoreit" data-max="2">
+  <div class="si-item" data-score="1" data-why="It links the evidence to the claim, but it repeats the Part B concept."><p class="resp">&ldquo;This is upward social comparison again. Students came away rating a stranger above themselves, so spending less time looking at profiles would protect how they see themselves.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="2" data-why="It applies a new concept and links it to the claim."><p class="resp">&ldquo;Reciprocal determinism says that environment, behavior, and self-beliefs shape each other. A feed full of impressive profiles is an environment that can lower how students see themselves, and that can change how they act. Limiting social media changes that environment, which supports my claim.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+  <div class="si-item" data-score="0" data-why="It misreads the evidence: students rated the stranger higher."><p class="resp">&ldquo;Students rated themselves higher than the stranger, so social media builds confidence.&rdquo;</p><div class="si-btns"></div><div class="fb"></div></div>
+</div>
+
+<h2 id="menu"><span class="num">8</span>A Starter Concept Menu</h2>
+<p>These concepts explain many kinds of behavior, so they are useful on many EBQs. You need two different ones. Pick the two you can explain best, not the two that sound smartest. Any concept from the course can work if you apply it correctly.</p>
+<div class="tscroll"><table class="wide">
+  <thead><tr><th>Concept</th><th>Topic</th><th>What it means</th><th>Useful when a source shows...</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Upward social comparison</td><td>4.1</td><td>Judging yourself against people who seem better off</td><td>people feeling worse after seeing others succeed</td></tr>
+    <tr><td class="term">Relative deprivation</td><td>4.1</td><td>Feeling worse off because others seem to have more</td><td>unhappiness that depends on what others have</td></tr>
+    <tr><td class="term">Normative social influence</td><td>4.3</td><td>Going along with a group to be accepted</td><td>people matching what their friends do</td></tr>
+    <tr><td class="term">Reciprocal determinism</td><td>4.5</td><td>Environment, behavior, and thoughts about yourself shape each other</td><td>a setting that changes both actions and self-beliefs</td></tr>
+    <tr><td class="term">Need to belong</td><td>4.6</td><td>People are motivated to form and keep relationships</td><td>connection, exclusion, or loss of contact</td></tr>
+    <tr><td class="term">Intrinsic and extrinsic motivation</td><td>4.6</td><td>Doing something for its own sake or for an outside reward</td><td>rules, rewards, or free choice</td></tr>
+    <tr><td class="term">Variable-ratio reinforcement</td><td>3.8</td><td>Rewards after an unpredictable number of responses</td><td>habits that are hard to stop</td></tr>
+    <tr><td class="term">Social learning</td><td>3.9</td><td>Learning by watching models</td><td>people copying parents, peers, or media</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="map"><span class="num">9</span>Practice: Map Three Sources</h2>
+<p>These three short sources are fictional. The question: should students listen to music while they study? Suppose your claim is <strong>&ldquo;Students should study without music.&rdquo;</strong> For each sentence, decide what it does for that claim.</p>
+<div class="widget" id="mapDrill">
+  <h3>Music and Studying <span class="tryit">Try it</span></h3>
+  <div class="mini-source">
+    <h4>Source 1</h4>
+    <div class="sent" data-part="Not evidence" data-why="This describes the participants and the task. It is not a finding."><p>Participants were 90 high school students who read a science passage.</p><div class="part-btns"></div><div class="fb"></div></div>
+    <div class="sent" data-part="Supports it" data-why="A group comparison that favors silence. This would earn Part B (i) with a citation."><p>Students who were randomly assigned to read in silence answered more questions correctly than students who heard songs with lyrics.</p><div class="part-btns"></div><div class="fb"></div></div>
+    <h4>Source 2</h4>
+    <div class="sent" data-part="Goes against it" data-why="Longer study time is a point in favor of music, so it fights this claim."><p>Students who chose their own music studied for 20 minutes longer than students who studied in silence.</p><div class="part-btns"></div><div class="fb"></div></div>
+    <div class="sent" data-part="Not evidence" data-why="Both groups said the same thing, so music does not explain it."><p>Students in both groups said the study room was comfortable.</p><div class="part-btns"></div><div class="fb"></div></div>
+    <h4>Source 3</h4>
+    <div class="sent" data-part="Supports it" data-why="A second finding for silence, from a different source than Source 1. That gives you Part C (i)."><p>Students who played music while memorizing vocabulary remembered fewer words one day later than students who did not.</p><div class="part-btns"></div><div class="fb"></div></div>
+    <div class="sent" data-part="Not evidence" data-why="This is the method, not a result."><p>Researchers tested memory with a list of 40 words.</p><div class="part-btns"></div><div class="fb"></div></div>
+  </div>
+  <p class="tally" id="mapTally"></p>
+</div>
+<p><strong>Notice the plan:</strong> Sources 1 and 3 support the claim, so you use those two and leave Source 2 alone.</p>
+<div class="widget" id="eligDrill">
+  <h3>Can I Use This Concept? <span class="tryit">Try it</span></h3>
+  <p style="margin-top:0">Now you need two concepts. Suppose the full versions of these three sources mention attention, memory, and random assignment. Which concepts could earn the application point?</p>
+  <div class="dr-item" data-ans="Off limits" data-why="The sources use it, so it does not count."><p class="stem">1. Attention</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Use it" data-why="It is not in the sources. Lyrics compete with the passage, so students may process it in a shallow way instead of thinking about its meaning."><p class="stem">2. Levels of processing</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Off limits" data-why="The sources use it, and a research term does not explain why music would hurt reading."><p class="stem">3. Random assignment</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <div class="dr-item" data-ans="Use it" data-why="It is not in the sources. Vocabulary that never gets fully processed is never stored, so it cannot be remembered a day later."><p class="stem">4. Encoding failure</p><div class="dr-btns"></div><div class="fb"></div></div>
+  <p class="tally" id="eligTally"></p>
+</div>
+
+<h2 id="planner"><span class="num">10</span>Plan Your EBQ</h2>
+<p>Build a plan for the social media question and check it against the rules: one claim, two sources, two concepts.</p>
+<div class="widget">
+  <h3>EBQ Plan Checker <span class="tryit">Try it</span></h3>
+  <div class="plan">
+    <div class="full"><label for="pA">Part A: your claim</label><select id="pA"><option value="">Choose one</option><option value="for">Young people should limit their use of social media</option><option value="against">Young people should not follow strict limits on social media</option></select></div>
+    <div><label for="pB1">Part B (i): evidence</label><select id="pB1"><option value="">Choose one</option></select></div>
+    <div><label for="pB2">Part B (ii): concept</label><select id="pB2"><option value="">Choose one</option></select></div>
+    <div><label for="pC1">Part C (i): evidence</label><select id="pC1"><option value="">Choose one</option></select></div>
+    <div><label for="pC2">Part C (ii): concept</label><select id="pC2"><option value="">Choose one</option></select></div>
+  </div>
+  <div class="btnrow"><button type="button" class="primary" id="pGo">Check my plan</button></div>
+  <ul class="plan-out" id="pOut" aria-live="polite"></ul>
+</div>
+
+<h2 id="example1"><span class="num">11</span>Worked Example 1: Should You Log Off?</h2>
+<p>This is the question from our EBQ workshop, with two full responses. The complete sources are in the Canvas quiz &ldquo;EBQ Workshop: Should You Log Off?&rdquo;</p>
+<div class="box warn"><span class="label">Doing the workshop soon?</span>
+  <p>Write your own answers in Canvas before you open these.</p>
+</div>
+<p><strong>Question:</strong> Using the sources provided, develop and justify an argument about whether young people should limit their use of social media.</p>
+<div class="tscroll"><table class="wide">
+  <caption>The three sources in short</caption>
+  <thead><tr><th>Source</th><th>What they did</th><th>What they found</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Source&nbsp;1</td><td>143 U.S. undergraduates were randomly assigned to limit Facebook, Instagram, and Snapchat to 10 minutes each per day, or to use them as usual, for three weeks</td><td>The limited group was less lonely. Students who began with more depressive symptoms and limited use fell from 23.0 to 14.5, while similar control students stayed at 22.8. No group difference in self-esteem or social support.</td></tr>
+    <tr><td class="term">Source&nbsp;2</td><td>128 U.S. undergraduates viewed one version of a fictitious stranger&rsquo;s profile for three minutes</td><td>After healthy posts, students rated the stranger (5.37) above themselves (4.54). Profiles with many likes and comments led to lower self-esteem than profiles with few.</td></tr>
+    <tr><td class="term">Source&nbsp;3</td><td>600 university students in the UK, the US, and Hong Kong had one day with no social media and one normal day</td><td>Emotions and self-esteem did not improve. Students felt less close and connected on the day without social media, although this was no longer significant once age and gender were taken into account.</td></tr>
+  </tbody>
+</table></div>
+<details>
+  <summary>Show a 7-point response for limits</summary>
+  <p><strong>(A)</strong> Young people should set a daily time limit on social media, because heavy use can harm how they feel about themselves and their lives.</p>
+  <p><strong>(B)(i)</strong> According to Source 1, students who limited Facebook, Instagram, and Snapchat to 10 minutes each per day were less lonely after three weeks than students who used social media as usual.</p>
+  <p><strong>(B)(ii)</strong> This evidence supports my claim because of upward social comparison, which is judging yourself against people who seem better off. Social media shows mostly other people&rsquo;s best moments, so students who cut back had fewer chances to compare their everyday lives with someone else&rsquo;s highlights. With fewer of these comparisons, they felt less lonely, which is why a daily limit would help young people.</p>
+  <p><strong>(C)(i)</strong> Source 2 also supports this claim. Students who viewed the profile of a healthy, active stranger rated that person higher (5.37 out of 7) than they rated themselves (4.54 out of 7) on qualities such as attractive, fit, and likable.</p>
+  <p><strong>(C)(ii)</strong> This evidence supports my claim because of reciprocal determinism, the idea that a person&rsquo;s environment, behavior, and beliefs about themselves all influence each other. For these students, the online environment was the profile of someone healthy and active, and they came away rating that stranger above themselves. If young people spend hours in an environment like that, it can shape a more negative self-concept and then affect how they behave. A daily limit changes the environment, which protects how they see themselves.</p>
+</details>
+<details>
+  <summary>Show a 7-point response against strict limits</summary>
+  <p><strong>(A)</strong> Young people should manage how they use social media instead of following strict limits, because it helps them stay connected.</p>
+  <p><strong>(B)(i)</strong> According to Source 3, students in all three places felt less close to important people on the day they gave up social media.</p>
+  <p><strong>(B)(ii)</strong> The need to belong is the motivation to form and keep relationships. Social media is one way students keep up with friends, so a day without it left that need less satisfied. This supports my claim because a strict limit can cut young people off from people who matter to them.</p>
+  <p><strong>(C)(i)</strong> In Source 1, students who limited social media for three weeks did not differ from the control group in self-esteem or social support.</p>
+  <p><strong>(C)(ii)</strong> A limit set by someone else is an extrinsic motivator, an outside reason for acting. Students followed the rule for the study, not because they valued it, so it makes sense that their view of themselves did not change. This supports my claim because habits young people choose for themselves should matter more than strict limits.</p>
+</details>
+<p>Readers score the argument, not the opinion. Both responses use one claim, two sources, and two concepts.</p>
+<p style="font-size:15.5px;color:var(--muted)">Sources adapted from Hunt, Marx, Lipson, and Young (2018), <em>Journal of Social and Clinical Psychology</em>; Vogel, Rose, Roberts, and Eckles (2014), <em>Psychology of Popular Media Culture</em>; and Przybylski, Nguyen, Law, and Weinstein (2021), <em>Journal of Technology in Behavioral Science</em>.</p>
+
+<h2 id="example2"><span class="num">12</span>Worked Example 2: The College Board Sample</h2>
+<p>The sample EBQ in the AP Psychology Course and Exam Description asks when the school day should start for secondary students. Its scoring guide, summarized here in our own words, shows the same pattern.</p>
+<div class="tscroll"><table class="wide">
+  <thead><tr><th>Part</th><th>What earns</th><th>What does not</th></tr></thead>
+  <tbody>
+    <tr><td class="term">A</td><td>Taking a position on start times, such as starting later in the day</td><td>Saying that sleep matters for teenagers, or that choosing a start time is difficult</td></tr>
+    <tr><td class="term">B&nbsp;(i)</td><td>A specific result with its source number, such as the percent of students who fall asleep in school (Source 1)</td><td>&ldquo;Sources say...&rdquo; with no source number</td></tr>
+    <tr><td class="term">B&nbsp;(ii), 2 points</td><td>Using memory consolidation to explain why an extra hour of sleep helps learning</td><td>Saying only that students would get one more hour of sleep (1 point: a link, but no concept)</td></tr>
+    <tr><td class="term">C&nbsp;(i)</td><td>A GPA result from Source 2</td><td>Another fact from Source 1</td></tr>
+    <tr><td class="term">C&nbsp;(ii), 2 points</td><td>Using a second concept, circadian rhythm</td><td>Using memory consolidation again</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="quickref"><span class="num">13</span>Quick Reference</h2>
+<p>Keep this open during practice.</p>
+<div class="tscroll"><table>
+  <caption>Sentence frames</caption>
+  <thead><tr><th>Part</th><th>Frame</th></tr></thead>
+  <tbody>
+    <tr><td class="term">A</td><td>&ldquo;______ should ______ because ______.&rdquo;</td></tr>
+    <tr><td class="term">B&nbsp;(i)</td><td>&ldquo;According to Source ___, participants who ______ had ______ than participants who ______.&rdquo;</td></tr>
+    <tr><td class="term">B&nbsp;(ii)</td><td>&ldquo;[Concept] is ______. In this study, ______ because ______. This supports my claim because ______.&rdquo;</td></tr>
+    <tr><td class="term">C&nbsp;(i)</td><td>&ldquo;Source ___ also supports this claim, because it found that ______.&rdquo;</td></tr>
+    <tr><td class="term">C&nbsp;(ii)</td><td>&ldquo;A different concept, ______, is ______. In this study, ______ because ______. This supports my claim because ______.&rdquo;</td></tr>
+  </tbody>
+</table></div>
+<h3>Self-score checklist</h3>
+<p style="font-size:16px;color:var(--muted)">Tick each part after a practice EBQ. Tick a 2-point part only if you did both things. Your ticks are saved on this device only.</p>
+<ul class="check" id="checklist">
+  <li><input type="checkbox" id="ck-a"><label for="ck-a"><span class="p">A (1)</span>I took a side that answers the question.</label></li>
+  <li><input type="checkbox" id="ck-b1"><label for="ck-b1"><span class="p">B (i) (1)</span>I gave one specific finding AND cited the right source.</label></li>
+  <li><input type="checkbox" id="ck-b2"><label for="ck-b2"><span class="p">B (ii) (2)</span>I explained how it supports my claim AND applied a concept that is not in the sources.</label></li>
+  <li><input type="checkbox" id="ck-c1"><label for="ck-c1"><span class="p">C (i) (1)</span>I used a different source AND a finding that supports the same claim.</label></li>
+  <li><input type="checkbox" id="ck-c2"><label for="ck-c2"><span class="p">C (ii) (2)</span>I explained the link AND applied a different concept.</label></li>
+</ul>
+<p class="tally" id="ckTotal"></p>
+<div class="btnrow" style="margin-top:8px"><button type="button" id="ckReset">Clear ticks</button></div>
+<div class="box key"><span class="label">The five costliest mistakes</span>
+  <ol style="margin:0;padding-left:22px"><li>No citation: a perfect finding with no source number earns 0.</li><li>Naming a concept without using it: &ldquo;This is social comparison&rdquo; is a label, not an explanation.</li><li>Using a concept from the sources: it will not count for the application point.</li><li>Repeating yourself in Part C: new source, new concept, every time.</li><li>Citing the method instead of the results.</li></ol>
+</div>
+<div class="pagenav">
+  <a href="index.html"><span class="dir">&larr; Back</span><span class="t">FRQ Skills</span></a>
+  <a href="aaq-guide.html"><span class="dir">Related</span><span class="t">How to Write AAQs</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, FRQ Skills. Aligned to the AP Psychology Course and Exam Description and the 2025 and 2026 AP Psychology scoring materials.</p>
+  <p>Questions about anything on this page? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<button class="totop" id="toTop" type="button">&uarr; Top</button>
+
+<script>
+(function () {
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ---------- copy buttons ---------- */
+  $all('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = btn.parentNode.querySelector('.frame-text').textContent.replace(/^(Name it|Use it|Link it):\s*/, '');
+      function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, function () { fallback(t); done(); });
+      } else { fallback(t); done(); }
+    });
+  });
+  function fallback(t) {
+    var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+  }
+
+  /* ---------- score it ---------- */
+  $all('.scoreit').forEach(function (box) {
+    var max = parseInt(box.getAttribute('data-max'), 10);
+    $all('.si-item', box).forEach(function (item) {
+      var right = parseInt(item.getAttribute('data-score'), 10);
+      var btns = item.querySelector('.si-btns'), fb = item.querySelector('.fb');
+      var ask = document.createElement('span'); ask.className = 'ask'; ask.textContent = 'Your score:'; btns.appendChild(ask);
+      for (var v = 0; v <= max; v++) {
+        (function (v) {
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = v;
+          b.setAttribute('aria-label', 'Score this response ' + v);
+          b.addEventListener('click', function () {
+            $all('button', btns).forEach(function (x) { x.classList.remove('picked', 'correct-pick'); });
+            b.classList.add(v === right ? 'correct-pick' : 'picked');
+            fb.className = 'fb show ' + (v === right ? 'right' : 'wrong');
+            fb.innerHTML = '<strong>' + (v === right ? 'Yes: it earns ' : 'Not quite: it earns ') + right +
+              (right === 1 ? ' point.' : ' points.') + '</strong>' + item.getAttribute('data-why');
+          });
+          btns.appendChild(b);
+        })(v);
+      }
+      fb.setAttribute('aria-live', 'polite');
+    });
+  });
+
+  /* ---------- choice drills ---------- */
+  function drill(rootId, itemSel, options, ansAttr, tallyId, label) {
+    var root = document.getElementById(rootId); if (!root) return;
+    var items = $all(itemSel, root), tally = document.getElementById(tallyId), score = {};
+    function update() {
+      var n = Object.keys(score).length, c = 0;
+      Object.keys(score).forEach(function (k) { if (score[k]) c++; });
+      tally.textContent = n ? (c + ' of ' + items.length + ' correct on your first try' + (n < items.length ? ' (' + (items.length - n) + ' to go)' : '.')) : '';
+    }
+    items.forEach(function (item, i) {
+      var ans = item.getAttribute(ansAttr), btns = item.querySelector('.dr-btns, .part-btns'), fb = item.querySelector('.fb');
+      fb.setAttribute('aria-live', 'polite');
+      options.forEach(function (opt) {
+        var b = document.createElement('button'); b.type = 'button'; b.innerHTML = opt;
+        b.addEventListener('click', function () {
+          var txt = b.textContent, ok = txt === item.getAttribute(ansAttr).replace('&rsquo;', '’');
+          if (!(i in score)) { score[i] = ok; update(); }
+          $all('button', btns).forEach(function (x) { x.classList.remove('picked', 'correct-pick'); });
+          b.classList.add(ok ? 'correct-pick' : 'picked');
+          fb.className = 'fb show ' + (ok ? 'right' : 'wrong');
+          fb.innerHTML = '<strong>' + (ok ? 'Correct.' : 'Not quite. ' + label + item.getAttribute(ansAttr) + '.') + '</strong>' + item.getAttribute('data-why');
+        });
+        btns.appendChild(b);
+      });
+    });
+  }
+  drill('claimDrill', '.dr-item', ['Topic', 'Finding', 'Question', 'Claim'], 'data-ans', 'claimTally', 'Answer: ');
+  drill('evDrill', '.dr-item', ['Could earn', 'Earns 0'], 'data-ans', 'evTally', 'Answer: ');
+  drill('conDrill', '.dr-item', ['Need to belong', 'Upward social comparison', 'Variable-ratio reinforcement', 'Social learning'], 'data-ans', 'conTally', 'Best answer: ');
+  drill('mapDrill', '.sent', ['Supports it', 'Goes against it', 'Not evidence'], 'data-part', 'mapTally', 'Answer: ');
+  drill('eligDrill', '.dr-item', ['Use it', 'Off limits'], 'data-ans', 'eligTally', 'Answer: ');
+
+  /* ---------- plan builder ---------- */
+  (function () {
+    var F = [
+      ['1', 'for', 'Source 1: limited-use group was less lonely'],
+      ['1', 'for', 'Source 1: depressive symptoms fell most in the limited group that started high'],
+      ['1', 'none', 'Source 1: fear of missing out fell'],
+      ['1', 'against', 'Source 1: no group difference in self-esteem or social support'],
+      ['2', 'for', 'Source 2: healthy-looking stranger rated above self'],
+      ['2', 'for', 'Source 2: popular profile led to lower self-esteem'],
+      ['3', 'against', 'Source 3: felt less close to others on the no-social-media day']
+    ];
+    var C = [['Upward social comparison', 1], ['Relative deprivation', 1], ['Reciprocal determinism', 1], ['Need to belong', 1],
+      ['Extrinsic motivation', 1], ['Variable-ratio reinforcement', 1], ['Social learning', 1], ['Self-esteem', 0], ['Loneliness', 0]];
+    function $(id) { return document.getElementById(id); }
+    function fill(id, arr, f) { arr.forEach(function (x, i) { var o = document.createElement('option'); o.value = i; o.textContent = f(x); $(id).appendChild(o); }); }
+    ['pB1', 'pC1'].forEach(function (id) { fill(id, F, function (x) { return x[2]; }); });
+    ['pB2', 'pC2'].forEach(function (id) { fill(id, C, function (x) { return x[0]; }); });
+    $('pGo').addEventListener('click', function () {
+      var side = $('pA').value, out = $('pOut'), msgs = [];
+      var ids = ['pA', 'pB1', 'pB2', 'pC1', 'pC2'];
+      if (ids.some(function (i) { return $(i).value === ''; })) { out.innerHTML = '<li class="fix">Choose something in all five boxes first.</li>'; return; }
+      var b = F[$('pB1').value], c = F[$('pC1').value], bc = C[$('pB2').value], cc = C[$('pC2').value];
+      [['B (i)', b], ['C (i)', c]].forEach(function (p) {
+        if (p[1][1] === side) msgs.push(['ok', 'Part ' + p[0] + ': this finding supports your claim.']);
+        else if (p[1][1] === 'none') msgs.push(['fix', 'Part ' + p[0] + ': fear of missing out fell in both groups, so the time limit does not explain it. Choose a finding that compares the groups.']);
+        else msgs.push(['fix', 'Part ' + p[0] + ': this finding works against your claim. Change the finding or change the claim.']);
+      });
+      msgs.push(b[0] !== c[0] ? ['ok', 'You used two different sources.'] : ['fix', 'Both findings come from Source ' + b[0] + '. Part C (i) needs a different source.']);
+      [['B (ii)', bc], ['C (ii)', cc]].forEach(function (p) { if (!p[1][1]) msgs.push(['fix', 'Part ' + p[0] + ': ' + p[1][0].toLowerCase() + ' appears in the sources, so it does not count for the application point.']); });
+      msgs.push(bc !== cc ? ['ok', 'You used two different concepts.'] : ['fix', 'You used the same concept twice. Part C (ii) needs a new one.']);
+      if (!msgs.some(function (m) { return m[0] === 'fix'; })) msgs.push(['ok', '<strong>This plan follows every rule.</strong> Now the hard part: can you finish this sentence for each concept? "In this study, ______ because ______." If you can\u2019t, choose a concept that fits the finding better.']);
+      out.innerHTML = msgs.map(function (m) { return '<li class="' + m[0] + '">' + m[1] + '</li>'; }).join('');
+    });
+  })();
+
+  /* ---------- checklist (saved on this device only) ---------- */
+  (function () {
+    var KEY = 'apPsych.ebqChecklist', boxes = $all('#checklist input'), total = document.getElementById('ckTotal');
+    var pts = { 'ck-a': 1, 'ck-b1': 1, 'ck-b2': 2, 'ck-c1': 1, 'ck-c2': 2 };
+    var saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+    function sum() { var s = 0; boxes.forEach(function (b) { if (b.checked) s += pts[b.id]; });
+      total.textContent = 'Estimated score: ' + s + ' out of 7'; }
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.id];
+      b.addEventListener('change', function () { saved[b.id] = b.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} sum(); });
+    });
+    document.getElementById('ckReset').addEventListener('click', function () {
+      saved = {}; boxes.forEach(function (b) { b.checked = false; });
+      try { localStorage.removeItem(KEY); } catch (e) {} sum(); });
+    sum();
+  })();
+
+  /* ---------- back to top ---------- */
+  var top = document.getElementById('toTop');
+  window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 900); }, { passive: true });
+  top.addEventListener('click', function () { window.scrollTo(0, 0); });
+})();
+</script>
+
+</body>
+</html>
