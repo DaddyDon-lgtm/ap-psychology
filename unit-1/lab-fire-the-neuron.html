@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Lab: Fire the Neuron | AP Psychology</title>
+<style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+/* ------------------------------------------------ interactive labs */
+.lab .stage{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){ .lab .stage{grid-template-columns:1fr} }
+.lab .scene{background:#f6f3ea;border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden}
+.lab .panel2{display:flex;flex-direction:column;gap:14px}
+.lab .bigbtns{display:flex;flex-wrap:wrap;gap:10px}
+.lab .bigbtns button{font-size:16px;padding:12px 18px;flex:1 1 140px}
+.lab .status{font-size:16px;margin:0;min-height:2.6em;color:var(--ink-soft)}
+.lab .status strong{color:var(--ink)}
+.lab .tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.lab .tagrow span{font-size:13px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:3px;background:var(--soft);color:var(--accent-d)}
+.lab .tagrow span.on{background:var(--accent2);color:#fff}
+.meter{height:18px;background:#e9edf0;border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s}
+.meterlab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.missions{list-style:none;padding:0;margin:8px 0 0;counter-reset:m}
+.missions li{position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);font-size:16px;margin:0}
+.missions li:last-child{border-bottom:1px solid var(--line)}
+.missions li::before{counter-increment:m;content:counter(m);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;
+  border:2px solid var(--line-d);color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.missions li.ok::before{content:'\2713';background:var(--green);border-color:var(--green);color:#fff}
+.missions li.ok{color:var(--muted)}
+.missions li .why{display:none;font-size:15px;color:var(--green);margin-top:4px}
+.missions li.ok .why{display:block}
+.lab .minichart{background:var(--surface);border:1px solid var(--line);border-radius:4px;margin-top:16px}
+.lab .seg{display:inline-flex;border:1px solid var(--accent);border-radius:3px;overflow:hidden}
+.lab .seg button{border:0;border-radius:0;padding:8px 12px;font-size:14px}
+.lab .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.lab .small{font-size:14px;color:var(--muted)}
+.pullbtn{font-size:22px!important;padding:22px 10px!important;width:100%;letter-spacing:.06em}
+.coinpop{position:absolute;font-weight:800;color:#b8860b;font-size:22px;pointer-events:none;animation:pop 0.9s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-50px)}}
+.lab table.res{width:100%;margin:12px 0 0;font-size:15.5px}
+.lab .guess{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lab .guess button{flex:1 1 120px}
+@media (prefers-reduced-motion:reduce){ .coinpop{animation:none;opacity:0} .meter i{transition:none} }
+
+
+.figscroll{overflow-x:auto}
+.lab .strength{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 0}
+.lab .strength button{padding:12px 4px}
+#trace{display:block;width:100%;height:auto;background:#fff;touch-action:auto}
+#trace text,#rate text,#cell text{font-family:APSans,'Segoe UI',Arial,sans-serif}
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 1</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">Lab: Fire the Neuron</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Fire the Neuron</h1>
+    <p class="tag">One cell. One threshold. No half measures.</p>
+    <p class="meta">AP Psychology &bull; Interactive lab for Topic 1.3: The Neuron and Neural Firing</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<p class="lede">You are in charge of a single neuron. Other cells send it messages. Some push it toward firing (<strong>excitatory</strong>) and some hold it back (<strong>inhibitory</strong>). Your job is to work out the rules it lives by. We slowed everything down several hundred times, because a real neuron finishes firing in a few thousandths of a second.</p>
+
+<div class="box note">
+  <span class="label">How it works</span>
+  <p>Click <strong>Excite</strong> or <strong>Inhibit</strong> to send the neuron a message, and watch the charge on the graph. A message fades quickly, so a single click may not be enough. If the charge reaches the dashed line, the neuron fires. Nothing you do is saved or sent anywhere.</p>
+</div>
+
+<div class="widget lab" id="neuronLab">
+  <h3>The neuron <span class="tryit">Play</span></h3>
+  <div class="stage">
+    <div>
+      <div class="scene" style="background:#fff">
+        <svg id="cell" viewBox="0 0 600 250" role="img" aria-label="A neuron. Dendrites and soma on the left, a myelinated axon in the middle, and axon terminals on the right facing the next neuron.">
+          <g stroke="#7d84b8" stroke-width="7" stroke-linecap="round" fill="none"><path d="M88,112 L34,66 M60,88 L50,52 M84,126 L22,126 M46,126 L26,150 M90,140 L42,190 M64,166 L68,200"/></g>
+          <path d="M120,125 H470" stroke="#7d84b8" stroke-width="10"/>
+          <g id="myelin" fill="#f0dca0" stroke="#c9ae62" stroke-width="2"><rect x="168" y="110" width="56" height="30" rx="12"/><rect x="236" y="110" width="56" height="30" rx="12"/><rect x="304" y="110" width="56" height="30" rx="12"/><rect x="372" y="110" width="56" height="30" rx="12"/></g>
+          <circle id="soma" cx="112" cy="125" r="36" fill="#c9cdec" stroke="#7d84b8" stroke-width="3"/><circle cx="112" cy="125" r="13" fill="#7d84b8"/>
+          <path d="M468,125 C480,96 488,92 500,92 M468,125 H500 M468,125 C480,154 488,158 500,158" stroke="#7d84b8" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <g fill="#c9cdec" stroke="#7d84b8" stroke-width="2.5"><circle cx="504" cy="92" r="11"/><circle cx="504" cy="125" r="11"/><circle cx="504" cy="158" r="11"/></g>
+          <path d="M556,60 C540,90 540,160 556,190 L600,190 V60 Z" fill="#dfe7e3" stroke="#6d9a86" stroke-width="2.5"/>
+          <g id="dots" fill="#d98324"></g>
+          <circle id="pulse" r="13" cy="125" cx="150" fill="#f2c14e" stroke="#a35617" stroke-width="3" opacity="0"/>
+          <g font-size="14" font-weight="700" fill="#243c50"><text x="16" y="30">Dendrites</text><text x="112" y="186" text-anchor="middle">Soma</text><text x="298" y="96" text-anchor="middle" id="myLab">Myelin sheath</text><text x="298" y="164" text-anchor="middle">Axon</text><text x="488" y="70" text-anchor="middle">Terminals</text><text x="592" y="48" text-anchor="end">Next neuron</text></g>
+          <text id="cellMsg" x="300" y="228" text-anchor="middle" font-size="18" font-weight="700" fill="#1b6b48"></text>
+        </svg>
+      </div>
+      <div class="minichart"><svg id="trace" viewBox="0 0 600 240" role="img" aria-label="Live graph of the charge inside the neuron over the last twelve seconds.">
+        <path id="traceLine" fill="none" stroke="#0f5c5e" stroke-width="3" stroke-linejoin="round"/><g id="traceGrid"></g></svg></div>
+    </div>
+    <div class="panel2">
+      <div class="bigbtns"><button type="button" class="primary" id="bEx">Excite</button><button type="button" id="bIn">Inhibit</button></div>
+      <p class="status" id="state" aria-live="polite"></p>
+      <div class="row">
+        <div class="ro"><span class="k">Charge</span><span class="v" id="rV">-70 mV</span></div>
+        <div class="ro"><span class="k">Times fired</span><span class="v" id="rN">0</span></div>
+        <div class="ro"><span class="k">Last peak</span><span class="v" id="rP">none</span></div>
+      </div>
+      <div><p class="meterlab"><span>Neurotransmitter in the gap</span></p><div class="meter"><i id="gapBar" style="transition:none"></i></div></div>
+      <label class="toggle-line" style="margin:0"><input type="checkbox" id="tMS"> Damage the myelin (multiple sclerosis)</label>
+      <label class="toggle-line" style="margin:0"><input type="checkbox" id="tRe"> Block reuptake (add a reuptake inhibitor)</label>
+      <div class="bigbtns"><button type="button" id="bReset">Start over</button></div>
+    </div>
+  </div>
+
+  <p class="gsub">Experiment: does a stronger stimulus make a bigger spike?</p>
+  <p class="small" style="margin:4px 0 0">Pick a strength. The neuron gets that much steady stimulation for 10 seconds, and the graph counts how often it fires.</p>
+  <div class="strength" id="strengths"><button type="button" data-s="1">1<br>Very weak</button><button type="button" data-s="2">2<br>Weak</button><button type="button" data-s="3">3<br>Medium</button><button type="button" data-s="4">4<br>Strong</button><button type="button" data-s="5">5<br>Very strong</button></div>
+  <p class="status" id="testMsg" aria-live="polite" style="margin-top:12px">No test run yet.</p>
+  <div class="minichart"><svg id="rate" viewBox="0 0 600 230" role="img" aria-label="Bar graph of times fired in ten seconds at each stimulus strength."></svg></div>
+
+  <p class="gsub">Your missions</p>
+  <ol class="missions" id="missions">
+    <li data-m="fade">Excite the neuron <strong>without making it fire</strong>, then let the charge fade back to rest. <span class="why">The stimulation was below threshold, so nothing was sent. There is no such thing as half an action potential.</span></li>
+    <li data-m="fire">Make it <strong>fire</strong>. <span class="why">Several excitatory messages arrived close together, and the total reached threshold.</span></li>
+    <li data-m="refract">Click <strong>Excite</strong> while the neuron is still recovering from a spike. <span class="why">Ignored. During the refractory period a neuron cannot fire again.</span></li>
+    <li data-m="inhibit">Push the charge above -62, then use <strong>Inhibit</strong> to stop it from firing. <span class="why">Inhibitory messages move the neuron away from threshold.</span></li>
+    <li data-m="rate">Test <strong>at least three strengths</strong>, including one that never fires. <span class="why">Stronger stimulation raises the firing rate. The height of the spike does not change.</span></li>
+    <li data-m="ms"><strong>Damage the myelin</strong> and make the neuron fire. <span class="why">Without its insulation, the signal crawls along the axon and may never arrive.</span></li>
+    <li data-m="reup"><strong>Block reuptake</strong> with healthy myelin, make it fire, and watch the gap for three seconds. <span class="why">The neurotransmitters stay in the synapse longer, so the next neuron keeps getting the message.</span></li>
+  </ol>
+  <p class="done" id="allDone"></p>
+</div>
+
+<h2 id="debrief"><span class="num">1</span>What Just Happened?</h2>
+<ul>
+  <li><strong>Resting potential:</strong> with no messages, the charge sat at about -70 millivolts, ready to go.</li>
+  <li><strong>Threshold:</strong> small pushes faded away. Only when enough of them arrived close together did the charge reach -55 and set off an action potential.</li>
+  <li><strong>All-or-none:</strong> every spike peaked at the same height. A stronger stimulus made the neuron fire <em>more often</em>, never <em>bigger</em>.</li>
+  <li><strong>Refractory period:</strong> right after firing, the neuron ignored you. It has to reset first.</li>
+  <li><strong>Excitatory and inhibitory:</strong> the neuron adds up both kinds of message, and the total decides.</li>
+  <li><strong>Reuptake:</strong> after each spike, the sending neuron took its neurotransmitters back. With reuptake blocked, they stayed in the gap much longer. Many antidepressants work this way.</li>
+</ul>
+
+<div class="box warn">
+  <span class="label">Honest limits of this simulation</span>
+  <p>This neuron is slowed down hundreds of times and listens to one student at a time. A real neuron may receive messages from thousands of others at once. In real life MS usually slows or blocks signals in some places and not in others, and symptoms can come and go.</p>
+</div>
+
+
+<h2 id="quiz"><span class="num">2</span>Lab Check</h2>
+<p>Four questions about what you just did.</p>
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<div class="pagenav">
+  <a href="neuron-and-neural-firing.html"><span class="dir">Study page</span><span class="t">1.3 The Neuron</span></a>
+  <a href="lab-split-brain-tester.html"><span class="dir">Next lab &rarr;</span><span class="t">Split-Brain Tester</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 1: Biological Bases of Behavior. Interactive lab for Topic 1.3.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = { quiz: [
+ [
+  "One click of Excite raised the charge, but the neuron did not fire. Why?",
+  [
+   "The stimulation did not reach threshold.",
+   "The neuron was in its refractory period.",
+   "The neuron fired a smaller action potential.",
+   "Reuptake was blocked."
+  ],
+  0,
+  "A neuron fires only when its total stimulation reaches threshold."
+ ],
+ [
+  "In the experiment, what changed when the stimulus became stronger?",
+  [
+   "The height of each action potential",
+   "The resting potential",
+   "How often the neuron fired",
+   "The speed of reuptake"
+  ],
+  2,
+  "Stimulus strength is shown by the rate of firing. Each action potential is the same size."
+ ],
+ [
+  "You clicked Excite right after a spike and nothing happened. This shows the:",
+  [
+   "all-or-none principle",
+   "reflex arc",
+   "refractory period",
+   "resting potential"
+  ],
+  2,
+  "The neuron must reset before it can fire again."
+ ],
+ [
+  "When you blocked reuptake, the neurotransmitters:",
+  [
+   "were destroyed right away",
+   "stayed in the synapse longer",
+   "stopped being released",
+   "traveled through the bloodstream"
+  ],
+  1,
+  "Reuptake normally returns them to the sending neuron. Blocking it leaves more in the gap."
+ ]
+] };
+var $ = function (id) { return document.getElementById(id); };
+var Missions = (function () {
+  var done = {};
+  return {
+    hit: function (m) {
+      if (done[m]) return; done[m] = true;
+      document.querySelector('#missions li[data-m="' + m + '"]').classList.add('ok');
+      if (Object.keys(done).length === document.querySelectorAll('#missions li').length) { $('allDone').className = 'done open'; $('allDone').textContent = 'All missions complete. Now try the Lab Check below.'; }
+    },
+    has: function (m) { return !!done[m]; },
+    reset: function () { done = {}; document.querySelectorAll('#missions li').forEach(function (li) { li.classList.remove('ok'); }); $('allDone').className = 'done'; }
+  };
+})();
+/* A row of buttons where exactly one is pressed. */
+function segs(id, cb) {
+  var bs = $(id).querySelectorAll('button');
+  bs.forEach(function (b) { b.addEventListener('click', function () { bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); cb(b.dataset.v); }); });
+}
+(function () {
+  var REST = -70, THR = -55, TAU = 1.2, SPIKE = 0.6, SPAN = 12;
+  var V, t, spike, count, trace, drive, test, results, fadeWatch, inhibWatch, pulses, gap, reupWatch, note;
+  function reset() {
+    V = REST; t = 0; spike = -1; count = 0; trace = [[0, REST]]; drive = 0; test = null; results = {}; fadeWatch = null; inhibWatch = null; pulses = []; gap = 0; reupWatch = null; note = 0;
+    $('tMS').checked = false; $('tRe').checked = false; myelin(); Missions.reset();
+    $('rN').textContent = 0; $('rP').textContent = 'none'; $('testMsg').textContent = 'No test run yet.'; $('cellMsg').textContent = '';
+    say('The neuron is at rest. Try one click of <strong>Excite</strong>.'); rateChart(); lockTest(false);
+  }
+  function say(h) { $('state').innerHTML = h; }
+  function msg(s, c) { $('cellMsg').textContent = s; $('cellMsg').setAttribute('fill', c || '#1b6b48'); note = t + 1.6; }
+  function lockTest(on) { ['bEx', 'bIn'].forEach(function (i) { $(i).disabled = on; }); $('strengths').querySelectorAll('button').forEach(function (b) { b.disabled = on; }); }
+
+  function excite() {
+    if (spike >= 0) { say('<strong>Refractory period.</strong> The neuron ignored that message because it is still recovering.'); Missions.hit('refract'); return; }
+    V += 6.5; inhibWatch = null;
+    if (V < THR) { say('The charge went up, but it is still below threshold. It is already fading.'); fadeWatch = true; }
+  }
+  function inhibit() {
+    if (spike >= 0) { say('The neuron has already fired. It is too late to stop this one.'); return; }
+    if (V > -62) inhibWatch = t + 1.2;
+    V = Math.max(-80, V - 7); fadeWatch = null;
+    say('An <strong>inhibitory</strong> message moved the charge away from threshold.');
+  }
+  function fire() {
+    spike = 0; count++; fadeWatch = null; inhibWatch = null;
+    $('rN').textContent = count; $('rP').textContent = '+40 mV';
+    if (test) test.n++;
+    pulses.push({ x: 150, ms: $('tMS').checked, fail: $('tMS').checked && count % 2 === 0, re: $('tRe').checked });
+    say('<strong>Threshold reached: action potential!</strong> The signal is traveling down the axon.');
+    Missions.hit('fire');
+  }
+  function shape(s) {
+    var p = s / SPIKE;
+    if (p < 0.12) return THR + (40 - THR) * (p / 0.12);
+    if (p < 0.38) return 40 - 120 * ((p - 0.12) / 0.26);
+    return -80 + 10 * ((p - 0.38) / 0.62);
+  }
+
+  function step(dt) {
+    t += dt;
+    if (spike >= 0) {
+      spike += dt; V = shape(Math.min(spike, SPIKE));
+      if (spike >= SPIKE) { spike = -1; V = REST; if (!test) say('Back at rest and ready to fire again.'); }
+    } else {
+      V += (-(V - REST) / TAU + drive) * dt;
+      if (V >= THR) { V = THR; fire(); }
+      else {
+        if (fadeWatch && V < REST + 1) { fadeWatch = null; say('The charge faded back to rest. The neuron sent nothing.'); Missions.hit('fade'); }
+        if (inhibWatch && t > inhibWatch) { inhibWatch = null; Missions.hit('inhibit'); }
+      }
+    }
+    pulses.forEach(function (p) {
+      p.x += (p.ms ? 90 : 420) * dt;
+      if (p.fail && p.x > 330) { p.dead = true; msg('Signal lost', '#9c2a2a'); }
+      else if (p.x >= 500) { p.dead = true; gap = Math.min(1, gap + 0.6); msg('Message delivered'); if (p.re && !p.ms) reupWatch = t + 3; }
+      if (p.dead && p.ms) Missions.hit('ms');
+    });
+    pulses = pulses.filter(function (p) { return !p.dead; });
+    gap *= Math.exp(-dt / ($('tRe').checked ? 7 : 0.6)); if (gap < 0.004) gap = 0;
+    if (reupWatch && t > reupWatch) { if (gap > 0.2) Missions.hit('reup'); reupWatch = null; }
+    if (note && t > note) { note = 0; $('cellMsg').textContent = ''; }
+    if (test) {
+      var left = Math.max(0, test.end - t);
+      $('testMsg').innerHTML = 'Testing strength ' + test.s + ': <strong>' + left.toFixed(0) + ' seconds left</strong>. Fired ' + test.n + ' times so far.';
+      if (left <= 0) endTest();
+    }
+    trace.push([t, V]); while (trace.length > 2 && trace[1][0] < t - SPAN) trace.shift();
+  }
+  function startTest(s) {
+    if (test) return;
+    V = REST; spike = -1; fadeWatch = null; inhibWatch = null; drive = [0, 9, 18, 27, 40, 62][s]; test = { s: s, n: 0, end: t + 10 }; lockTest(true);
+    say('Steady stimulation at strength <strong>' + s + '</strong>.');
+  }
+  function endTest() {
+    results[test.s] = test.n;
+    $('testMsg').innerHTML = 'Strength ' + test.s + ': fired <strong>' + test.n + ' times</strong> in 10 seconds. ' + (test.n ? 'Every spike reached +40 mV.' : 'It never reached threshold.');
+    drive = 0; test = null; lockTest(false); rateChart(); say('Test finished. Compare another strength.');
+    var k = Object.keys(results);
+    if (k.length >= 3 && k.some(function (x) { return results[x] === 0; })) Missions.hit('rate');
+  }
+
+  function rateChart() {
+    var h = '', mx = 12, x0 = 60, y0 = 180, H = 150;
+    for (var g = 0; g <= mx; g += 3) { var y = y0 - g / mx * H; h += '<line x1="' + x0 + '" x2="585" y1="' + y + '" y2="' + y + '" stroke="#dfe4e8"/><text x="50" y="' + (y + 5) + '" text-anchor="end" font-size="14" fill="#5d6b78">' + g + '</text>'; }
+    for (var s = 1; s <= 5; s++) {
+      var x = x0 + 52 + (s - 1) * 105, v = results[s];
+      if (v !== undefined) { var bh = v / mx * H; h += '<rect x="' + (x - 26) + '" y="' + (y0 - bh) + '" width="52" height="' + bh + '" fill="#2f5d80"/><text x="' + x + '" y="' + (y0 - bh - 6) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#14293a">' + v + '</text>'; }
+      else h += '<text x="' + x + '" y="' + (y0 - 8) + '" text-anchor="middle" font-size="14" fill="#5d6b78">not tested</text>';
+      h += '<text x="' + x + '" y="200" text-anchor="middle" font-size="15" font-weight="600" fill="#14293a">' + s + '</text>';
+    }
+    h += '<line x1="60" x2="585" y1="180" y2="180" stroke="#243c50" stroke-width="2"/><text x="322" y="223" text-anchor="middle" font-size="15" font-weight="700" fill="#243c50">Stimulus strength</text><text transform="translate(16 105) rotate(-90)" text-anchor="middle" font-size="15" font-weight="700" fill="#243c50">Times fired in 10 s</text>';
+    $('rate').innerHTML = h;
+  }
+  var Y = function (v) { return 14 + (50 - v) / 140 * 200; };
+  (function () {
+    var h = '';
+    [40, 0, -70].forEach(function (v) { h += '<line x1="60" x2="590" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#dfe4e8"/><text x="50" y="' + (Y(v) + 5) + '" text-anchor="end" font-size="14" fill="#5d6b78">' + (v > 0 ? '+' : '') + v + '</text>'; });
+    h += '<line x1="60" x2="590" y1="' + Y(THR) + '" y2="' + Y(THR) + '" stroke="#9c2a2a" stroke-width="2" stroke-dasharray="6 5"/><text x="66" y="' + (Y(THR) - 7) + '" font-size="14" font-weight="700" fill="#9c2a2a" stroke="#fff" stroke-width="5" paint-order="stroke">Threshold (-55)</text><text transform="translate(14 112) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700" fill="#243c50">Charge (mV)</text><text x="590" y="235" text-anchor="end" font-size="13" fill="#5d6b78">now</text>';
+    $('traceGrid').innerHTML = h;
+  })();
+  function draw() {
+    $('traceLine').setAttribute('d', trace.map(function (p, i) { return (i ? 'L' : 'M') + (590 - (t - p[0]) / SPAN * 530).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join('').replace(/[ML]-?[0-5]?\d(\.\d+)?,/g, function (m) { return m[0] + '60,'; }));
+    $('rV').textContent = (V > 0 ? '+' : '') + Math.round(V) + ' mV';
+    $('soma').setAttribute('fill', spike >= 0 && spike < 0.25 ? '#f2c14e' : V > -62 ? '#f6dfb0' : V < -72 ? '#b9cfe0' : '#c9cdec');
+    var p = pulses[pulses.length - 1];
+    if (p) { $('pulse').setAttribute('cx', p.x); $('pulse').setAttribute('opacity', p.ms ? 0.75 : 1); } else $('pulse').setAttribute('opacity', 0);
+    $('gapBar').style.width = (gap * 100).toFixed(0) + '%';
+    var n = Math.round(gap * 24), h = '';
+    for (var i = 0; i < n; i++) h += '<circle cx="' + (521 + (i * 7) % 21) + '" cy="' + (84 + (i * 31) % 84) + '" r="3.6"/>';
+    $('dots').innerHTML = h;
+  }
+  function myelin() {
+    var bad = $('tMS').checked;
+    $('myelin').setAttribute('opacity', bad ? 0.28 : 1); $('myelin').setAttribute('stroke-dasharray', bad ? '5 6' : 'none');
+    $('myLab').textContent = bad ? 'Damaged myelin' : 'Myelin sheath';
+  }
+  $('bEx').addEventListener('click', excite); $('bIn').addEventListener('click', inhibit); $('bReset').addEventListener('click', reset);
+  $('tMS').addEventListener('change', myelin);
+  $('strengths').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) startTest(+b.dataset.s); });
+  reset();
+  window.LAB = { step: step, draw: draw, excite: excite, inhibit: inhibit, test: startTest, get: function () { return { V: V, t: t, spike: spike, count: count, gap: gap, results: results, testing: !!test }; } };
+  var last = performance.now();
+  requestAnimationFrame(function frame(now) {
+    var dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (!window.LAB.paused) { for (var k = 0; k < 4; k++) step(dt / 4); draw(); }
+    requestAnimationFrame(frame);
+  });
+})();
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+</body>
+</html>

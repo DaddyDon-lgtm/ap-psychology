@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Lab: Find Your Blind Spot | AP Psychology</title>
+<style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+/* ------------------------------------------------ interactive labs */
+.lab .stage{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){ .lab .stage{grid-template-columns:1fr} }
+.lab .scene{background:#f6f3ea;border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden}
+.lab .panel2{display:flex;flex-direction:column;gap:14px}
+.lab .bigbtns{display:flex;flex-wrap:wrap;gap:10px}
+.lab .bigbtns button{font-size:16px;padding:12px 18px;flex:1 1 140px}
+.lab .status{font-size:16px;margin:0;min-height:2.6em;color:var(--ink-soft)}
+.lab .status strong{color:var(--ink)}
+.lab .tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.lab .tagrow span{font-size:13px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:3px;background:var(--soft);color:var(--accent-d)}
+.lab .tagrow span.on{background:var(--accent2);color:#fff}
+.meter{height:18px;background:#e9edf0;border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s}
+.meterlab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.missions{list-style:none;padding:0;margin:8px 0 0;counter-reset:m}
+.missions li{position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);font-size:16px;margin:0}
+.missions li:last-child{border-bottom:1px solid var(--line)}
+.missions li::before{counter-increment:m;content:counter(m);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;
+  border:2px solid var(--line-d);color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.missions li.ok::before{content:'\2713';background:var(--green);border-color:var(--green);color:#fff}
+.missions li.ok{color:var(--muted)}
+.missions li .why{display:none;font-size:15px;color:var(--green);margin-top:4px}
+.missions li.ok .why{display:block}
+.lab .minichart{background:var(--surface);border:1px solid var(--line);border-radius:4px;margin-top:16px}
+.lab .seg{display:inline-flex;border:1px solid var(--accent);border-radius:3px;overflow:hidden}
+.lab .seg button{border:0;border-radius:0;padding:8px 12px;font-size:14px}
+.lab .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.lab .small{font-size:14px;color:var(--muted)}
+.pullbtn{font-size:22px!important;padding:22px 10px!important;width:100%;letter-spacing:.06em}
+.coinpop{position:absolute;font-weight:800;color:#b8860b;font-size:22px;pointer-events:none;animation:pop 0.9s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-50px)}}
+.lab table.res{width:100%;margin:12px 0 0;font-size:15.5px}
+.lab .guess{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lab .guess button{flex:1 1 120px}
+@media (prefers-reduced-motion:reduce){ .coinpop{animation:none;opacity:0} .meter i{transition:none} }
+
+
+.figscroll{overflow-x:auto}
+#field{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px;touch-action:auto}
+.widget .cardbox{display:flex;justify-content:flex-start;margin:12px 0}
+#card{flex:none;aspect-ratio:1;border:2px solid var(--accent);background:var(--soft);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:600;color:var(--accent-d);line-height:1.35;padding:0 6px}
+.stepno{font-family:APSerif,Georgia,serif;font-size:20px;font-weight:700;margin:26px 0 6px}
+#map text{font-family:APSans,'Segoe UI',Arial,sans-serif}
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 1</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">Lab: Find Your Blind Spot</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Find Your Blind Spot</h1>
+    <p class="tag">Watch something disappear while you look straight at the screen.</p>
+    <p class="meta">AP Psychology &bull; Interactive lab for Topic 1.6: Sensation (Vision)</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<p class="lede">Each of your eyes has a spot where it sees nothing at all. The optic nerve leaves the eye there, so there is no room for rods or cones. You have carried these two holes around your whole life without noticing. In the next five minutes you will find both of them, measure them, and catch your brain filling them in.</p>
+
+<div class="box note">
+  <span class="label">Before you start</span>
+  <p>Do this alone, not with the whole class watching one screen, because the distance from your eyes to the screen matters. If you wear glasses, keep them on. Anyone who can see with only one eye can do that eye's test. Your results stay on this page and are not saved or sent anywhere.</p>
+</div>
+
+<div class="widget lab" id="blindLab">
+  <h3>The blind spot test <span class="tryit">Try it</span></h3>
+
+  <p class="stepno">Step 1: Set the size of your screen</p>
+  <p style="margin:0">Hold an <strong>NT$10 coin</strong> flat against the circle on your screen. Move the slider until the circle is exactly as big as the coin. No coin? Set the circle to 26 mm with a ruler.</p>
+  <div class="cardbox"><div id="card">NT$10</div></div>
+  <div class="ctrl"><label for="size">Circle size</label><input type="range" id="size" min="70" max="220" step="1" value="98"></div>
+
+  <p class="stepno">Step 2: Sit at the right distance</p>
+  <p style="margin:0" id="distMsg"></p>
+
+  <p class="stepno">Step 3: Look at the cross, not the dot</p>
+  <div class="row" style="margin:8px 0 12px">
+    <div class="seg" id="sEye"><button type="button" data-v="R" aria-pressed="true">Test right eye</button><button type="button" data-v="L" aria-pressed="false">Test left eye</button><button type="button" data-v="B" aria-pressed="false">Both eyes open</button></div>
+    <div class="seg" id="sBg"><button type="button" data-v="plain" aria-pressed="true">Plain</button><button type="button" data-v="line" aria-pressed="false">Line</button><button type="button" data-v="stripes" aria-pressed="false">Stripes</button></div>
+  </div>
+  <p class="status" id="how" aria-live="polite"></p>
+  <svg id="field" role="img" aria-label="A cross to stare at, and a dot that slowly moves away from it."></svg>
+  <div class="bigbtns" style="margin-top:14px"><button type="button" class="primary" id="bGo">Start the dot</button><button type="button" id="bMark" disabled>It vanished!</button></div>
+  <p class="small" style="margin:10px 0 0">You can also press the space bar to mark the moment, so that you never have to look away from the cross.</p>
+
+  <div id="fillq" style="display:none">
+    <p class="gsub">What did you see when the dot vanished?</p>
+    <div class="opts" id="fillOpts"><button type="button" data-k="hole">A dark hole</button><button type="button" data-k="gap">A white gap in the pattern</button><button type="button" data-k="fill">The pattern, with no gap</button></div>
+    <div class="fb" id="fillFb"></div>
+  </div>
+
+  <p class="gsub">Your blind spot map</p>
+  <div class="minichart"><svg id="map" viewBox="0 0 600 170" role="img" aria-label="Map of the blind spots you measured, in degrees from the center of your gaze."></svg></div>
+  <p class="status" id="mapMsg" style="margin-top:10px">Nothing measured yet.</p>
+
+  <p class="gsub">Your missions</p>
+  <ol class="missions" id="missions">
+    <li data-m="right">Find the blind spot of your <strong>right eye</strong>: mark when the dot vanishes and when it returns. <span class="why">It sits to the right of the point you are looking at.</span></li>
+    <li data-m="left">Find the blind spot of your <strong>left eye</strong>. <span class="why">It is a mirror image. Each eye covers the gap in the other.</span></li>
+    <li data-m="both">Run the test with <strong>both eyes open</strong>, and do not press anything unless the dot disappears. <span class="why">No gap. While the image falls on one eye's blind spot, the other eye still sees it.</span></li>
+    <li data-m="fill">Test either eye again with the <strong>Line</strong> or <strong>Stripes</strong> background, and report what replaced the dot. <span class="why">Your brain fills the gap with whatever surrounds it.</span></li>
+  </ol>
+  <p class="done" id="allDone"></p>
+  <div class="btnrow"><button type="button" id="bReset">Start over</button></div>
+</div>
+
+<h2 id="debrief"><span class="num">1</span>What Just Happened?</h2>
+<ul>
+  <li><strong>The blind spot:</strong> ganglion cell fibers gather into the optic nerve and leave through the back of the eye. That exit has no receptors, so light landing there is never <strong>transduced</strong>.</li>
+  <li><strong>Mirror images:</strong> your right eye's blind spot is to the right of where you look, and your left eye's is to the left. The two never overlap, so with both eyes open each eye covers for the other.</li>
+  <li><strong>Filling in:</strong> you did not see a black hole. Your brain used the surrounding pattern to guess what should be there. This is a first look at <strong>perception</strong>: the brain does not just receive a picture, it builds one.</li>
+</ul>
+
+<div class="box warn">
+  <span class="label">This is not an eye test</span>
+  <p>Results depend on how still you sit and how well you keep looking at the cross, so your numbers will change a little each time. Everyone has these two blind spots. If you ever notice a missing or blurry area in normal vision, tell an adult and see an eye doctor.</p>
+</div>
+
+
+<h2 id="quiz"><span class="num">2</span>Lab Check</h2>
+<p>Four questions about what you just did.</p>
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<div class="pagenav">
+  <a href="lab-split-brain-tester.html"><span class="dir">&larr; Previous lab</span><span class="t">Split-Brain Tester</span></a>
+  <a href="vision.html"><span class="dir">Study page</span><span class="t">1.6B Vision</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 1: Biological Bases of Behavior. Interactive lab for Topic 1.6.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = { quiz: [
+ [
+  "Why does the dot disappear?",
+  [
+   "Its image lands where the optic nerve leaves the eye, and there are no receptors there.",
+   "Its image lands on the fovea.",
+   "The rods need time to adapt to the dark.",
+   "The lens cannot focus on two things."
+  ],
+  0,
+  "With no rods or cones, that spot cannot detect light."
+ ],
+ [
+  "With both eyes open, the dot never vanished. The best explanation is that:",
+  [
+   "the blind spot closes when both eyes are open",
+   "each eye sees what falls on the other eye's blind spot",
+   "the corpus callosum moves the image",
+   "cones are active only when both eyes are open"
+  ],
+  1,
+  "The two blind spots are on opposite sides, so they do not overlap in space."
+ ],
+ [
+  "When the dot vanished on a striped background, most people saw continuous stripes. This shows that the brain:",
+  [
+   "has stopped processing vision",
+   "fills in missing information from what surrounds it",
+   "sends light back to the retina",
+   "stores the dot in memory"
+  ],
+  1,
+  "The brain builds a complete picture out of incomplete input."
+ ],
+ [
+  "Which cells have fibers that bundle together to form the optic nerve?",
+  [
+   "Rods",
+   "Cones",
+   "Ganglion cells",
+   "Hair cells"
+  ],
+  2,
+  "Rods and cones pass signals to bipolar cells and then to ganglion cells, whose fibers form the optic nerve."
+ ]
+] };
+var $ = function (id) { return document.getElementById(id); };
+var Missions = (function () {
+  var done = {};
+  return {
+    hit: function (m) {
+      if (done[m]) return; done[m] = true;
+      document.querySelector('#missions li[data-m="' + m + '"]').classList.add('ok');
+      if (Object.keys(done).length === document.querySelectorAll('#missions li').length) { $('allDone').className = 'done open'; $('allDone').textContent = 'All missions complete. Now try the Lab Check below.'; }
+    },
+    has: function (m) { return !!done[m]; },
+    reset: function () { done = {}; document.querySelectorAll('#missions li').forEach(function (li) { li.classList.remove('ok'); }); $('allDone').className = 'done'; }
+  };
+})();
+/* A row of buttons where exactly one is pressed. */
+function segs(id, cb) {
+  var bs = $(id).querySelectorAll('button');
+  bs.forEach(function (b) { b.addEventListener('click', function () { bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); cb(b.dataset.v); }); });
+}
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', START = 4, END = 21, SPEED = 1.3;
+  var pxmm, distMM, W = 800, H = 220, eye = 'R', bg = 'plain', run = null, res = {}, lastBg = null;
+  function rad(d) { return Math.tan(d * Math.PI / 180); }
+  function measure() {
+    pxmm = +$('size').value / 26; $('card').style.width = $('size').value + 'px';
+    W = Math.max(260, $('field').clientWidth || 800); H = W < 500 ? 190 : 240;
+    $('field').setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    /* the farthest distance at which the whole path of the dot still fits on this screen */
+    distMM = Math.min(500, Math.floor((W - 44) / pxmm / rad(END) / 10) * 10);
+    var cm = Math.round(distMM / 10);
+    $('distMsg').innerHTML = 'On this screen, keep your eyes <strong>' + cm + ' cm</strong> away. ' + (cm < 20 ? '<strong>That is too close to be comfortable, so turn your phone sideways</strong> or use a laptop. The distance here will update by itself.' : 'The long side of an A4 sheet is 30 cm, so use it as a ruler.');
+    draw();
+  }
+  function crossX() { return eye === 'L' ? W - 28 : 28; }
+  function xAt(deg) { return crossX() + (eye === 'L' ? -1 : 1) * rad(deg) * distMM * pxmm; }
+  function el(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); $('field').appendChild(e); return e; }
+  var dot;
+  function draw() {
+    var f = $('field'); f.textContent = ''; var cy = H / 2, r = Math.max(5, rad(0.9) * distMM * pxmm), y = cy + rad(1.2) * distMM * pxmm;
+    if (bg === 'stripes') for (var x = -H; x < W + H; x += 26) el('line', { x1: x, y1: H, x2: x + H, y2: 0, stroke: '#8fb8b9', 'stroke-width': 9 });
+    if (bg === 'line') el('line', { x1: eye === 'L' ? 0 : 60, x2: eye === 'L' ? W - 60 : W, y1: y, y2: y, stroke: '#2f5d80', 'stroke-width': Math.max(4, r * 0.7) });
+    el('circle', { cx: crossX(), cy: cy, r: 17, fill: '#fff' });
+    el('path', { d: 'M' + (crossX() - 11) + ',' + cy + ' h22 M' + crossX() + ',' + (cy - 11) + ' v22', stroke: '#14293a', 'stroke-width': 4 });
+    dot = el('circle', { cx: xAt(run ? run.deg : START), cy: y, r: r, fill: '#c0392b' });
+  }
+  function how() {
+    $('how').innerHTML = eye === 'B' ? 'Keep <strong>both eyes open</strong> and stare at the cross. The dot will move to the right.' :
+      '<strong>Cover your ' + (eye === 'R' ? 'left' : 'right') + ' eye.</strong> Stare at the cross with your ' + (eye === 'R' ? 'right' : 'left') + ' eye. Notice the dot, but do not look at it.';
+  }
+  function go() {
+    run = { deg: START, a: null, b: null }; lastBg = bg; $('fillq').style.display = 'none';
+    $('bGo').textContent = 'Restart the dot'; $('bMark').disabled = false; $('bMark').textContent = 'It vanished!'; how();
+  }
+  function mark() {
+    if (!run) return;
+    if (run.a === null) { run.a = run.deg; $('bMark').textContent = 'It came back!'; }
+    else { run.b = run.deg; stop(); }
+  }
+  function stop() {
+    var r = run; run = null; $('bMark').disabled = true; $('bMark').textContent = 'It vanished!';
+    if (eye === 'B') {
+      if (r.a === null) { $('how').innerHTML = 'The dot crossed the whole screen and <strong>never vanished</strong>. With both eyes open, there is no gap to notice.'; Missions.hit('both'); }
+      else $('how').innerHTML = 'It should stay visible with both eyes open. Check that nothing is covering either eye, and try again.';
+      return;
+    }
+    if (r.a === null) { $('how').innerHTML = 'You did not mark anything. Check your distance, cover the correct eye, and keep looking <strong>only at the cross</strong>. Then try again.'; return; }
+    if (r.b === null) { $('how').innerHTML = 'You marked it vanishing but not coming back. You may be sitting too close or too far away. Check the distance in Step 2 and try again.'; return; }
+    var mid = (r.a + r.b) / 2, wide = r.b - r.a;
+    if (wide < 0.8 || mid < 9 || mid > 21) { $('how').innerHTML = 'That does not look like a blind spot, which is usually centered about 15 degrees from where you look. Check your distance and try again.'; return; }
+    res[eye] = { a: r.a, b: r.b }; map(); Missions.hit(eye === 'R' ? 'right' : 'left');
+    $('how').innerHTML = 'Found it! The dot vanished at about <strong>' + r.a.toFixed(0) + ' degrees</strong> and returned at about <strong>' + r.b.toFixed(0) + ' degrees</strong>.';
+    if (lastBg !== 'plain') { $('fillq').style.display = 'block'; $('fillFb').className = 'fb'; $('fillOpts').querySelectorAll('button').forEach(function (b) { b.disabled = false; b.className = ''; }); }
+  }
+  function map() {
+    var X = function (d) { return 300 + d * 12.4; }, h = '<line x1="20" x2="580" y1="120" y2="120" stroke="#243c50" stroke-width="2"/>';
+    [-20, -10, 0, 10, 20].forEach(function (d) { h += '<line x1="' + X(d) + '" x2="' + X(d) + '" y1="115" y2="125" stroke="#243c50" stroke-width="2"/><text x="' + X(d) + '" y="143" text-anchor="middle" font-size="14" fill="#5d6b78">' + Math.abs(d) + '\u00b0</text>'; });
+    h += '<path d="M290,75 h20 M300,65 v20" stroke="#14293a" stroke-width="4"/><text x="300" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#14293a">You look here</text><text x="300" y="164" text-anchor="middle" font-size="14" font-weight="700" fill="#243c50">Degrees from the center of your gaze</text>';
+    [['L', -1, 'Left eye', '#2f5d80'], ['R', 1, 'Right eye', '#a35617']].forEach(function (e) {
+      var r = res[e[0]]; if (!r) { h += '<text x="' + X(e[1] * 15) + '" y="80" text-anchor="middle" font-size="14" fill="#5d6b78">' + e[2] + ': not measured</text>'; return; }
+      var c = X(e[1] * (r.a + r.b) / 2), w = (r.b - r.a) / 2 * 12.4;
+      h += '<ellipse cx="' + c + '" cy="80" rx="' + w + '" ry="' + Math.min(28, w * 1.2) + '" fill="' + e[3] + '"/><text x="' + c + '" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="' + e[3] + '">' + e[2] + '</text>';
+    });
+    $('map').innerHTML = h;
+    var m = ['R', 'L'].filter(function (k) { return res[k]; }).map(function (k) { var r = res[k], cm = (rad(r.b) - rad(r.a)) * 200; return (k === 'R' ? 'Right' : 'Left') + ' eye: <strong>' + (r.b - r.a).toFixed(1) + ' degrees wide</strong>. Two meters away, that gap could hide something about ' + Math.round(cm) + ' cm wide.'; });
+    $('mapMsg').innerHTML = m.length ? m.join('<br>') : 'Nothing measured yet.';
+  }
+  function step(dt) {
+    if (!run) return; run.deg += SPEED * dt;
+    if (run.deg >= END) { run.deg = END; dot.setAttribute('cx', xAt(END)); stop(); } else dot.setAttribute('cx', xAt(run.deg));
+  }
+  function cancel() { run = null; $('bMark').disabled = true; $('bMark').textContent = 'It vanished!'; $('bGo').textContent = 'Start the dot'; draw(); }
+  segs('sEye', function (v) { eye = v; cancel(); how(); }); segs('sBg', function (v) { bg = v; cancel(); how(); });
+  $('size').addEventListener('input', function () { cancel(); measure(); });
+  $('bGo').addEventListener('click', function () { go(); this.blur(); }); $('bMark').addEventListener('click', function () { mark(); this.blur(); });
+  document.addEventListener('keydown', function (e) { if (e.code === 'Space' && run && !e.repeat) { e.preventDefault(); mark(); } });
+  $('fillOpts').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var good = b.dataset.k === 'fill';
+    $('fillOpts').querySelectorAll('button').forEach(function (x) { x.disabled = true; x.classList.add(x === b ? 'right' : 'dim'); });
+    $('fillFb').className = 'fb open'; $('fillFb').textContent = good ? 'That is what most people report. Your brain filled the gap using the pattern around it.' : 'Most people see the pattern continue with no gap, although reports vary. Try once more and keep your eyes on the cross. Your brain usually fills the space with whatever surrounds it.';
+    Missions.hit('fill');
+  });
+  $('bReset').addEventListener('click', function () { res = {}; Missions.reset(); $('fillq').style.display = 'none'; cancel(); how(); map(); });
+  window.addEventListener('resize', function () { if (Math.abs(($('field').clientWidth || W) - W) > 4) { cancel(); measure(); } });
+  if (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 600) $('size').value = 160;
+  measure(); how(); map();
+  window.LAB = { step: step, get: function () { return { run: run, dist: distMM, W: W, res: res, xEnd: xAt(END) }; } };
+  var last = performance.now();
+  requestAnimationFrame(function f(now) { var dt = Math.min(0.1, (now - last) / 1000); last = now; if (!window.LAB.paused) step(dt); requestAnimationFrame(f); });
+})();
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+</body>
+</html>

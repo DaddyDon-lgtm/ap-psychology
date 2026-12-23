@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Lab: Split-Brain Tester | AP Psychology</title>
+<style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+/* ------------------------------------------------ interactive labs */
+.lab .stage{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){ .lab .stage{grid-template-columns:1fr} }
+.lab .scene{background:#f6f3ea;border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden}
+.lab .panel2{display:flex;flex-direction:column;gap:14px}
+.lab .bigbtns{display:flex;flex-wrap:wrap;gap:10px}
+.lab .bigbtns button{font-size:16px;padding:12px 18px;flex:1 1 140px}
+.lab .status{font-size:16px;margin:0;min-height:2.6em;color:var(--ink-soft)}
+.lab .status strong{color:var(--ink)}
+.lab .tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.lab .tagrow span{font-size:13px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:3px;background:var(--soft);color:var(--accent-d)}
+.lab .tagrow span.on{background:var(--accent2);color:#fff}
+.meter{height:18px;background:#e9edf0;border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s}
+.meterlab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.missions{list-style:none;padding:0;margin:8px 0 0;counter-reset:m}
+.missions li{position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);font-size:16px;margin:0}
+.missions li:last-child{border-bottom:1px solid var(--line)}
+.missions li::before{counter-increment:m;content:counter(m);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;
+  border:2px solid var(--line-d);color:var(--muted);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.missions li.ok::before{content:'\2713';background:var(--green);border-color:var(--green);color:#fff}
+.missions li.ok{color:var(--muted)}
+.missions li .why{display:none;font-size:15px;color:var(--green);margin-top:4px}
+.missions li.ok .why{display:block}
+.lab .minichart{background:var(--surface);border:1px solid var(--line);border-radius:4px;margin-top:16px}
+.lab .seg{display:inline-flex;border:1px solid var(--accent);border-radius:3px;overflow:hidden}
+.lab .seg button{border:0;border-radius:0;padding:8px 12px;font-size:14px}
+.lab .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.lab .small{font-size:14px;color:var(--muted)}
+.pullbtn{font-size:22px!important;padding:22px 10px!important;width:100%;letter-spacing:.06em}
+.coinpop{position:absolute;font-weight:800;color:#b8860b;font-size:22px;pointer-events:none;animation:pop 0.9s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-50px)}}
+.lab table.res{width:100%;margin:12px 0 0;font-size:15.5px}
+.lab .guess{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lab .guess button{flex:1 1 120px}
+@media (prefers-reduced-motion:reduce){ .coinpop{animation:none;opacity:0} .meter i{transition:none} }
+
+
+.figscroll{overflow-x:auto}
+#scene text{font-family:APSans,'Segoe UI',Arial,sans-serif}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.picks button{padding:7px 2px;font-size:14px}
+.picks button[aria-pressed=true]{background:var(--accent);color:#fff}
+.lab .seg{flex-wrap:wrap}
+.verdict{font-family:APSerif,Georgia,serif;font-size:21px;font-weight:700;margin:12px 0 0;min-height:1.6em}
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 1</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">Lab: Split-Brain Tester</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Split-Brain Tester</h1>
+    <p class="tag">The left hand knows something the mouth does not.</p>
+    <p class="meta">AP Psychology &bull; Interactive lab for Topic 1.4: The Brain</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<p class="lede">In the 1960s, Roger Sperry and Michael Gazzaniga tested people whose corpus callosum had been cut to control severe epilepsy. In daily life these patients seemed completely normal. In the lab, something strange happened. Now it is your turn to run the experiment.</p>
+
+<div class="box note">
+  <span class="label">How it works</span>
+  <p>Your volunteer stares at the dot. Choose a picture for the left side, the right side, or both, and choose how the volunteer should answer. Then click <strong>Flash</strong>. The picture appears too briefly for the eyes to move, so each side of the screen reaches only the <strong>opposite</strong> hemisphere. Watch where the information goes. Nothing you do is saved or sent anywhere.</p>
+</div>
+
+<div class="widget lab" id="splitLab">
+  <h3>The testing room <span class="tryit">Play</span></h3>
+  <div class="stage">
+    <div>
+      <div class="scene" style="background:#fff">
+        <svg id="scene" viewBox="0 0 600 470" role="img" aria-label="A screen with a center dot above a brain seen from above. The left visual field connects to the right hemisphere and the right visual field connects to the left hemisphere.">
+          <rect x="40" y="10" width="520" height="130" rx="6" fill="#14293a"/>
+          <circle cx="300" cy="75" r="6" fill="#fff"/>
+          <g fill="#aebccb" font-size="14" font-weight="600"><text x="56" y="32">Left visual field</text><text x="544" y="32" text-anchor="end">Right visual field</text></g>
+          <g id="picL" transform="translate(165 78)"></g><g id="picR" transform="translate(435 78)"></g>
+          <path d="M165,146 C190,190 380,190 398,236" fill="none" stroke="#c4ced6" stroke-width="3"/>
+          <path d="M435,146 C410,190 220,190 202,236" fill="none" stroke="#c4ced6" stroke-width="3"/>
+          <path id="hemL" d="M288,222 C200,214 140,250 140,310 C140,372 210,396 288,386 Z" fill="#faeeee" stroke="#9c2a2a" stroke-width="3"/>
+          <path id="hemR" d="M312,222 C400,214 460,250 460,310 C460,372 390,396 312,386 Z" fill="#e8f0f6" stroke="#2f5d80" stroke-width="3"/>
+          <g id="cc" stroke="#6b7885" stroke-width="6"><path d="M288,286 H312 M288,300 H312 M288,314 H312"/></g>
+          <path id="cut" d="M300,212 V396" stroke="#9c2a2a" stroke-width="4" stroke-dasharray="9 7" opacity="0"/>
+          <g font-size="16" font-weight="700" text-anchor="middle"><text x="222" y="258" fill="#9c2a2a">Left<tspan x="216" dy="19">hemisphere</tspan></text><text x="378" y="258" fill="#2f5d80">Right<tspan x="384" dy="19">hemisphere</tspan></text></g>
+          <text x="214" y="295" font-size="14" text-anchor="middle" fill="#243c50">speech</text>
+          <g id="memL" transform="translate(214 336) scale(.75)"></g><g id="memR" transform="translate(386 336) scale(.75)"></g>
+          <g font-size="15" font-weight="700" fill="#243c50"><text x="18" y="446">Left hand</text><text x="582" y="446" text-anchor="end">Right hand</text><text x="300" y="446" text-anchor="middle">Speech</text></g>
+          <path d="M392,390 C360,424 140,404 60,428" fill="none" stroke="#c4ced6" stroke-width="3" id="wL"/><path d="M206,390 C240,424 460,404 540,428" fill="none" stroke="#c4ced6" stroke-width="3" id="wR"/><path d="M228,388 C240,408 270,418 294,428" fill="none" stroke="#c4ced6" stroke-width="3" id="wS"/>
+          <circle id="d1" r="9" fill="#2f5d80" opacity="0"/><circle id="d2" r="9" fill="#9c2a2a" opacity="0"/>
+        </svg>
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite">Set up your first trial.</p>
+      <p class="status" id="why" style="margin-top:4px"></p>
+    </div>
+    <div class="panel2">
+      <div><p class="meterlab"><span>Volunteer</span></p><div class="seg" id="sBrain"><button type="button" data-v="split" aria-pressed="true">Split brain</button><button type="button" data-v="intact" aria-pressed="false">Intact brain</button></div></div>
+      <div><p class="meterlab"><span>Picture on the left</span></p><div class="picks" id="pL"><button type="button" data-v="" aria-pressed="true">Nothing</button><button type="button" data-v="key" aria-pressed="false">Key</button><button type="button" data-v="cup" aria-pressed="false">Cup</button><button type="button" data-v="fish" aria-pressed="false">Fish</button><button type="button" data-v="star" aria-pressed="false">Star</button><button type="button" data-v="tree" aria-pressed="false">Tree</button><button type="button" data-v="book" aria-pressed="false">Book</button><button type="button" data-v="hat" aria-pressed="false">Hat</button></div></div>
+      <div><p class="meterlab"><span>Picture on the right</span></p><div class="picks" id="pR"><button type="button" data-v="" aria-pressed="false">Nothing</button><button type="button" data-v="key" aria-pressed="true">Key</button><button type="button" data-v="cup" aria-pressed="false">Cup</button><button type="button" data-v="fish" aria-pressed="false">Fish</button><button type="button" data-v="star" aria-pressed="false">Star</button><button type="button" data-v="tree" aria-pressed="false">Tree</button><button type="button" data-v="book" aria-pressed="false">Book</button><button type="button" data-v="hat" aria-pressed="false">Hat</button></div></div>
+      <div><p class="meterlab"><span>How should they answer?</span></p><div class="seg" id="sAns"><button type="button" data-v="say" aria-pressed="true">Say it</button><button type="button" data-v="left" aria-pressed="false">Left hand picks</button><button type="button" data-v="right" aria-pressed="false">Right hand picks</button></div></div>
+      <button type="button" class="primary pullbtn" id="bFlash" style="padding:16px 10px!important">Flash</button>
+    </div>
+  </div>
+
+  <details><summary>Your lab notebook</summary><div class="tscroll" style="margin:0"><table class="res"><thead><tr><th>Volunteer</th><th>Left</th><th>Right</th><th>Answer</th><th>Result</th></tr></thead><tbody id="log"><tr><td colspan="5">No trials yet.</td></tr></tbody></table></div></details>
+
+  <p class="gsub">Your missions</p>
+  <ol class="missions" id="missions">
+    <li data-m="right">Show the split-brain volunteer a picture on the <strong>right only</strong> and have them say it. <span class="why">The right visual field goes to the left hemisphere, which can speak.</span></li>
+    <li data-m="left">Now show a picture on the <strong>left only</strong> and have them say it. <span class="why">The right hemisphere saw it but cannot speak. The left hemisphere saw nothing, so that is what the patient reports.</span></li>
+    <li data-m="hand">Find a way for the patient to <strong>prove</strong> that they saw the picture on the left. <span class="why">The right hemisphere controls the left hand, so it can answer without words.</span></li>
+    <li data-m="both">Flash <strong>two different pictures</strong> to a split-brain patient, and get two different answers by asking in two ways. <span class="why">Each hemisphere acts on what it saw. One person, two answers.</span></li>
+    <li data-m="intact">Give an <strong>intact brain</strong> a picture on the left and have them say it. <span class="why">The corpus callosum carried the information across to the language areas.</span></li>
+    <li data-m="streak">Get <strong>five predictions in a row</strong> correct in the challenge below. <span class="why">You can now trace any split-brain question: side of space, hemisphere, then hand or speech.</span></li>
+  </ol>
+  <p class="done" id="allDone"></p>
+</div>
+
+<div class="widget lab" id="predict">
+  <h3>Predict the patient <span class="tryit">Challenge</span></h3>
+  <p style="margin-top:0">Every patient here has a split brain. Predict the answer before the experiment tells you.</p>
+  <p class="score" aria-live="polite">Correct: <b id="cScore">0</b> / <span id="cDone">0</span> &nbsp; In a row: <b id="cRow">0</b></p>
+  <p class="ctext" id="cText" style="font-weight:600"></p>
+  <div class="opts" id="cOpts"></div>
+  <div class="fb" id="cFb"></div>
+  <div class="btnrow"><button type="button" id="cNext" disabled>Next patient</button></div>
+</div>
+
+<h2 id="debrief"><span class="num">1</span>What Just Happened?</h2>
+<ul>
+  <li><strong>Crossed wiring:</strong> the left visual field goes to the right hemisphere, and the right visual field goes to the left hemisphere. This is about sides of <em>space</em>, not the left and right eye.</li>
+  <li><strong>Language on the left:</strong> in most people, only the left hemisphere controls speech. A picture on the right side could always be named.</li>
+  <li><strong>"I saw nothing":</strong> when the picture was on the left, the patient's right hemisphere saw it. With no corpus callosum, the news never reached the speaking side.</li>
+  <li><strong>The left hand answered anyway:</strong> the right hemisphere controls the left hand, so it could pick out the correct picture.</li>
+  <li><strong>The corpus callosum:</strong> with an intact brain, the hemispheres shared everything, and the side of the screen did not matter.</li>
+</ul>
+
+<div class="box warn">
+  <span class="label">Honest limits of this simulation</span>
+  <p>Real patients are less tidy. Each hand gets some control from its own side of the brain, a few people have speech on the right, and patients learn tricks, such as turning their head so that both hemispheres can see. Newer studies also suggest that some information may still pass between the hemispheres. For the exam, the pattern you saw here is the one to know.</p>
+</div>
+
+
+<h2 id="quiz"><span class="num">2</span>Lab Check</h2>
+<p>Four questions about what you just did.</p>
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<div class="pagenav">
+  <a href="lab-fire-the-neuron.html"><span class="dir">&larr; Previous lab</span><span class="t">Fire the Neuron</span></a>
+  <a href="lab-find-your-blind-spot.html"><span class="dir">Next lab &rarr;</span><span class="t">Find Your Blind Spot</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 1: Biological Bases of Behavior. Interactive lab for Topic 1.4.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = { quiz: [
+ [
+  "The word SUN is flashed in a split-brain patient's left visual field. Which hemisphere receives it first?",
+  [
+   "The left hemisphere",
+   "The right hemisphere",
+   "Both at the same time",
+   "Neither, because the corpus callosum is cut"
+  ],
+  1,
+  "Each visual field goes to the opposite hemisphere."
+ ],
+ [
+  "Why does the patient say \"I saw nothing\"?",
+  [
+   "The picture reached a hemisphere that usually cannot produce speech.",
+   "The patient's left eye does not work.",
+   "The patient has lost their memory.",
+   "The picture never reached the brain."
+  ],
+  0,
+  "The right hemisphere saw it, but the speaking left hemisphere did not."
+ ],
+ [
+  "CAT is flashed on the left and DOG on the right. A split-brain patient is asked to draw what they saw with the left hand, without looking. The drawing will most likely show a:",
+  [
+   "dog",
+   "cat",
+   "cat and a dog",
+   "blank page"
+  ],
+  1,
+  "The left hand is controlled by the right hemisphere, which saw the left side."
+ ],
+ [
+  "What does the corpus callosum normally do?",
+  [
+   "Controls balance",
+   "Stores long-term memories",
+   "Lets the two hemispheres share information",
+   "Produces speech"
+  ],
+  2,
+  "With an intact corpus callosum, either side of the screen could be named."
+ ]
+] };
+var $ = function (id) { return document.getElementById(id); };
+var Missions = (function () {
+  var done = {};
+  return {
+    hit: function (m) {
+      if (done[m]) return; done[m] = true;
+      document.querySelector('#missions li[data-m="' + m + '"]').classList.add('ok');
+      if (Object.keys(done).length === document.querySelectorAll('#missions li').length) { $('allDone').className = 'done open'; $('allDone').textContent = 'All missions complete. Now try the Lab Check below.'; }
+    },
+    has: function (m) { return !!done[m]; },
+    reset: function () { done = {}; document.querySelectorAll('#missions li').forEach(function (li) { li.classList.remove('ok'); }); $('allDone').className = 'done'; }
+  };
+})();
+/* A row of buttons where exactly one is pressed. */
+function segs(id, cb) {
+  var bs = $(id).querySelectorAll('button');
+  bs.forEach(function (b) { b.addEventListener('click', function () { bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); cb(b.dataset.v); }); });
+}
+(function () {
+  var ART = {
+    key: '<g fill="none" stroke="#f2c14e" stroke-width="7" stroke-linecap="round"><circle cx="-18" cy="0" r="12"/><path d="M-5,0 H30 M18,0 V12 M28,0 V12"/></g>',
+    cup: '<path d="M-20,-18 H16 L12,22 H-16 Z" fill="#e8a06a"/><path d="M15,-10 C34,-12 32,14 13,12" fill="none" stroke="#e8a06a" stroke-width="6"/>',
+    fish: '<path d="M-30,0 C-12,-22 10,-18 18,0 C10,18 -12,22 -30,0 Z M14,0 L34,-15 V15 Z" fill="#6fb3d9"/><circle cx="-16" cy="-4" r="3" fill="#14293a"/>',
+    star: '<path d="M0,-28 L8,-9 28,-8 12,5 18,25 0,13 -18,25 -12,5 -28,-8 -8,-9 Z" fill="#f2c14e"/>',
+    tree: '<rect x="-5" y="8" width="10" height="20" fill="#8a5a34"/><path d="M0,-30 L22,10 H-22 Z" fill="#4fa877"/>',
+    book: '<path d="M0,-14 C-10,-22 -24,-22 -32,-18 V18 C-24,14 -10,14 0,22 C10,14 24,14 32,18 V-18 C24,-22 10,-22 0,-14 Z" fill="#d9767f"/><path d="M0,-14 V22" stroke="#7d2f37" stroke-width="3"/>',
+    hat: '<path d="M-34,14 H34 M-18,12 V-20 H18 V12 Z" fill="#a99ad6" stroke="#a99ad6" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>'
+  };
+  var ITEMS = Object.keys(ART), S = { brain: 'split', L: '', R: 'key', ans: 'say' }, busy = false, log = [], bothSeen = {};
+  var the = function (k) { return 'the ' + k; };
+
+  /* What each hemisphere knows, then what the chosen output can report. */
+  function outcome(brain, L, R, ans) {
+    var left = brain === 'intact' ? [L, R] : [R], right = brain === 'intact' ? [L, R] : [L];
+    return (ans === 'left' ? right : left).filter(Boolean);
+  }
+  function phrase(ans, got) {
+    if (ans === 'say') return got.length ? 'Says: "I saw ' + got.map(the).join(' and ') + '."' : 'Says: "I saw nothing."';
+    return (ans === 'left' ? 'Left hand' : 'Right hand') + (got.length ? ' picks ' + got.map(the).join(' and ') + '.' : ' does not know what to pick.');
+  }
+  function explain(o) {
+    if (o.brain === 'intact') return 'The corpus callosum shared the information, so both hemispheres knew everything.';
+    var side = o.ans === 'left' ? 'R' : 'L', saw = side === 'L' ? o.R : o.L;
+    var h = side === 'L' ? 'left' : 'right', f = side === 'L' ? 'right' : 'left', out = o.ans === 'say' ? 'speech' : 'the ' + o.ans + ' hand';
+    var other = side === 'L' ? o.L : o.R;
+    return 'The ' + h + ' hemisphere controls ' + out + '. It sees only the ' + f + ' visual field, which showed ' + (saw ? the(saw) : 'nothing') + '.' +
+      (other ? ' The other hemisphere saw ' + the(other) + ' but could not pass it on.' : '');
+  }
+  function put(id, k) { $(id).innerHTML = k ? ART[k] : ''; }
+  function setBrain() {
+    var sp = S.brain === 'split'; $('cc').setAttribute('opacity', sp ? 0 : 1); $('cut').setAttribute('opacity', sp ? 1 : 0);
+  }
+  function clear() { ['picL', 'picR', 'memL', 'memR'].forEach(function (i) { put(i, ''); }); ['wL', 'wR', 'wS'].forEach(function (i) { $(i).setAttribute('stroke', '#c4ced6'); $(i).setAttribute('stroke-width', 3); }); }
+  function lerpPath(x0, x1, p) { /* same curves as the wires from screen to hemisphere */
+    var c1 = x0 < x1 ? 190 : 410, c2 = x0 < x1 ? 380 : 220, q = 1 - p;
+    return [q * q * q * x0 + 3 * q * q * p * c1 + 3 * q * p * p * c2 + p * p * p * x1, q * q * q * 146 + 3 * q * q * p * 190 + 3 * q * p * p * 190 + p * p * p * 236];
+  }
+  function flash() {
+    if (busy) return;
+    if (!S.L && !S.R) { $('verdict').textContent = 'Choose at least one picture first.'; $('why').textContent = ''; return; }
+    busy = true; $('bFlash').disabled = true; clear();
+    var o = { brain: S.brain, L: S.L, R: S.R, ans: S.ans };
+    put('picL', o.L); put('picR', o.R); $('verdict').textContent = 'Flash!'; $('why').textContent = '';
+    var quick = window.LABFAST ? 0.02 : 1;
+    setTimeout(function () {
+      put('picL', ''); put('picR', ''); var t0 = performance.now(), D = 900 * quick;
+      (function mv(now) {
+        var p = Math.min(1, Math.max(0, (now - t0) / D));
+        [['d1', o.L, 165, 398], ['d2', o.R, 435, 202]].forEach(function (a) {
+          var e = $(a[0]), xy = lerpPath(a[2], a[3], p); e.setAttribute('cx', xy[0]); e.setAttribute('cy', xy[1]); e.setAttribute('opacity', a[1] && p < 1 ? 1 : 0);
+        });
+        if (p < 1) return requestAnimationFrame(mv);
+        put('memR', o.L); put('memL', o.R);
+        setTimeout(function () { finish(o); }, 500 * quick);
+      })(t0);
+    }, 450 * quick);
+  }
+  function finish(o) {
+    var got = outcome(o.brain, o.L, o.R, o.ans);
+    if (o.brain === 'intact' && o.L && o.R) {
+      ['memL', 'memR'].forEach(function (m) { $(m).innerHTML = '<g transform="translate(-36 0)">' + ART[o.L] + '</g><g transform="translate(36 0)">' + ART[o.R] + '</g>'; });
+    } else if (o.brain === 'intact') { put('memL', o.L || o.R); put('memR', o.L || o.R); }
+    var w = $({ say: 'wS', left: 'wL', right: 'wR' }[o.ans]); w.setAttribute('stroke', got.length ? '#1b6b48' : '#9c2a2a'); w.setAttribute('stroke-width', 6);
+    $('verdict').textContent = phrase(o.ans, got); $('why').textContent = explain(o);
+    log.unshift([o.brain === 'split' ? 'Split' : 'Intact', o.L || 'nothing', o.R || 'nothing', { say: 'Speech', left: 'Left hand', right: 'Right hand' }[o.ans], got.join(' and ') || 'nothing']);
+    $('log').innerHTML = log.slice(0, 12).map(function (r) { return '<tr><td>' + r.join('</td><td>') + '</td></tr>'; }).join('');
+    if (o.brain === 'split') {
+      if (o.R && !o.L && o.ans === 'say') Missions.hit('right');
+      if (o.L && !o.R && o.ans === 'say') Missions.hit('left');
+      if (o.L && o.ans === 'left') Missions.hit('hand');
+      if (o.L && o.R && o.L !== o.R) { var k = o.L + o.R; bothSeen[k] = bothSeen[k] || {}; bothSeen[k][got[0]] = 1; if (Object.keys(bothSeen[k]).length === 2) Missions.hit('both'); }
+    } else if (o.L && !o.R && o.ans === 'say') Missions.hit('intact');
+    busy = false; $('bFlash').disabled = false;
+  }
+  segs('sBrain', function (v) { S.brain = v; setBrain(); if (!busy) clear(); });
+  segs('pL', function (v) { S.L = v; }); segs('pR', function (v) { S.R = v; }); segs('sAns', function (v) { S.ans = v; });
+  $('bFlash').addEventListener('click', flash); setBrain();
+
+  /* prediction challenge */
+  var C = { ok: 0, n: 0, row: 0 }, cur;
+  function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function next() {
+    var a = rnd(ITEMS), b; do { b = rnd(ITEMS); } while (b === a);
+    var kind = rnd(['L', 'R', 'B', 'B']), ans = rnd(['say', 'left', 'right']);
+    cur = { L: kind === 'R' ? '' : a, R: kind === 'L' ? '' : b, ans: ans, brain: 'split' };
+    var where = [cur.L && 'a ' + cur.L + ' on the left', cur.R && 'a ' + cur.R + ' on the right'].filter(Boolean).join(' and ');
+    $('cText').textContent = 'You flash ' + where + '. You ask the patient to ' + { say: 'say what they saw.', left: 'pick the picture with the left hand.', right: 'pick the picture with the right hand.' }[ans];
+    var x; do { x = rnd(ITEMS); } while (x === a || x === b);
+    var none = ans === 'say' ? '"I saw nothing"' : 'No idea what to pick';
+    var opts = [cur.L || x, cur.R || (cur.L ? x : a), 'both', ''].map(function (k) { return k; });
+    if (!cur.L || !cur.R) opts = [cur.L || cur.R, x, ''];
+    $('cOpts').innerHTML = ''; $('cFb').className = 'fb'; $('cNext').disabled = true;
+    var right = outcome('split', cur.L, cur.R, ans)[0] || '';
+    opts.forEach(function (k) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = k === '' ? none : k === 'both' ? 'Both pictures' : 'The ' + k; bt.dataset.k = k;
+      bt.addEventListener('click', function () {
+        var good = k === right; C.n++; if (good) { C.ok++; C.row++; } else C.row = 0;
+        $('cOpts').querySelectorAll('button').forEach(function (z) { z.disabled = true; z.classList.add(z.dataset.k === right ? 'right' : z === bt ? 'wrong' : 'dim'); });
+        $('cFb').className = 'fb open' + (good ? '' : ' miss'); $('cFb').innerHTML = '<strong>' + (good ? 'Correct.' : 'Not this time.') + '</strong>'; $('cFb').appendChild(document.createTextNode(explain(cur)));
+        $('cScore').textContent = C.ok; $('cDone').textContent = C.n; $('cRow').textContent = C.row; $('cNext').disabled = false;
+        if (C.row >= 5) Missions.hit('streak');
+      });
+      $('cOpts').appendChild(bt);
+    });
+  }
+  $('cNext').addEventListener('click', next); next();
+  window.LAB = { outcome: outcome, cur: function () { return cur; } };
+})();
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+</body>
+</html>
