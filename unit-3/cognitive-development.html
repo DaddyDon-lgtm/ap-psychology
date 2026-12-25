@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>3.4 Cognitive Development Across the Lifespan | AP Psychology</title>
+<style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+
+.svgf svg{display:block;width:100%;height:auto}
+.wexp .stage{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:34px;font-weight:700;background:var(--soft);border-radius:3px;padding:16px;margin:18px 0}
+.wexp .stage.small{font-size:19px;font-weight:500}
+.wexp textarea{width:100%;min-height:90px;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line-d);border-radius:3px;box-sizing:border-box}
+.wexp .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.wexp .chips span{padding:5px 11px;border-radius:3px;background:#e9edf0;font-size:16px}
+.wexp .chips .hit{background:var(--green-s);font-weight:700} .wexp .chips .bad{background:var(--red-s);font-weight:700}
+.wexp button[aria-pressed=true]{background:var(--accent);color:#fff}
+.wexp [hidden]{display:none!important}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){.figscroll img{min-width:620px;max-width:none} .svgf svg{min-width:620px} .tscroll.many > table{min-width:520px!important}}
+
+
+/* phones: two-column tables wrap instead of scrolling; charts scroll so their labels stay readable */
+.cscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){ .tscroll > table{min-width:0} .cscroll svg.chart{min-width:600px} }
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.figscroll img{display:block;width:auto;max-width:100%;max-height:480px;height:auto;margin:0 auto}
+@media (max-width:600px){ .figscroll img{width:620px;max-width:none;max-height:none} .figscroll img.mid{width:500px;min-width:0} .figscroll img.fit{width:100%;min-width:0} }
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 3</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">3.4 Cognitive Development</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Cognitive Development Across the Lifespan</h1>
+    <p class="tag">How a baby who eats blocks becomes a teenager who argues about justice</p>
+    <p class="meta">AP Psychology &bull; Unit 3: Development and Learning &bull; CED Topic 3.4</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <ul>
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#terms">Key Terms</a></li>
+    <li><a href="#schemas">Piaget and Schemas</a></li>
+    <li><a href="#stages">Four Stages</a></li>
+    <li><a href="#vygotsky">Vygotsky</a></li>
+    <li><a href="#adults">Thinking in Adulthood</a></li>
+    <li><a href="#graph">Graph Lab</a></li>
+    <li><a href="#mixups">Don't Mix These Up</a></li>
+    <li><a href="#detective">Thinking Stage Sorter</a></li>
+    <li><a href="#quiz">Self-Check Quiz</a></li>
+    <li><a href="#traps">AP Exam Traps</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<h2 id="start"><span class="num">1</span>Start Here</h2>
+
+<p class="lede">"The moon is following our car." "Don't sit there, you will hurt the chair." "Cut my sandwich in four, I'm very hungry." Young children say things like this every day, and they are not being silly. Their answers follow a pattern. Jean Piaget spent his life asking what that pattern tells us about how thinking grows.</p>
+
+<ul class="eq">
+  <li>Do children know less than adults, or do they think in a different way?</li>
+  <li>Do we learn by exploring alone or by working with others?</li>
+  <li>Which mental abilities fade with age, and which hold up?</li>
+</ul>
+
+<div class="box note">
+  <span class="label">How to use this page</span>
+  <p>Read the key terms and sections, try the activity along the way, work through the <a href="#graph">Graph Lab</a>, try the <a href="#detective">Thinking Stage Sorter</a>, and finish with the <a href="#quiz">Self-Check Quiz</a>. Nothing you click or type is recorded, saved, or sent anywhere.</p>
+</div>
+
+<h2 id="terms"><span class="num">2</span>Key Terms at a Glance</h2>
+
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:32%">Term</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Schema</td><td>A mental framework for organizing information.</td></tr>
+    <tr><td class="term">Assimilation</td><td>Fitting new information into an existing schema.</td></tr>
+    <tr><td class="term">Accommodation</td><td>Changing a schema, or making a new one, to fit new information.</td></tr>
+    <tr><td class="term">Sensorimotor stage</td><td>Birth to about 2. Babies learn through the senses and movement.</td></tr>
+    <tr><td class="term">Object permanence</td><td>Knowing that things still exist when you cannot see them.</td></tr>
+    <tr><td class="term">Preoperational stage</td><td>About 2 to 7. Children use symbols and pretend play but do not yet reason logically.</td></tr>
+    <tr><td class="term">Mental symbols</td><td>Using one thing, such as a word or a banana, to stand for another.</td></tr>
+    <tr><td class="term">Conservation</td><td>Knowing that an amount stays the same when only its appearance changes.</td></tr>
+    <tr><td class="term">Reversibility</td><td>Knowing that an action can be undone in the mind.</td></tr>
+    <tr><td class="term">Animism</td><td>Believing that objects have feelings and intentions.</td></tr>
+    <tr><td class="term">Egocentrism</td><td>Being unable to see things from another person's point of view.</td></tr>
+    <tr><td class="term">Theory of mind</td><td>Understanding that other people have their own thoughts, beliefs, and feelings.</td></tr>
+    <tr><td class="term">Concrete operational stage</td><td>About 7 to 11. Children think logically about real things.</td></tr>
+    <tr><td class="term">Formal operational stage</td><td>About 12 and up. People can think abstractly and hypothetically.</td></tr>
+    <tr><td class="term">Scaffolding</td><td>Support that fits the learner and is slowly taken away.</td></tr>
+    <tr><td class="term">Zone of proximal development</td><td>The gap between what you can do alone and what you can do with help.</td></tr>
+    <tr><td class="term">Crystallized intelligence</td><td>Stored knowledge, words, and skills.</td></tr>
+    <tr><td class="term">Fluid intelligence</td><td>The ability to think quickly and solve new problems.</td></tr>
+    <tr><td class="term">Dementia</td><td>A disorder in which thinking and memory get steadily worse and disturb daily life.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="schemas"><span class="num">3</span>Piaget: Building a Mind</h2>
+
+<p>Jean Piaget was a Swiss psychologist who worked on early intelligence tests. He noticed that children of the same age gave the same <em>wrong</em> answers. He decided that children are not small adults with less information. They think in a different way.</p>
+
+<p>The building blocks are <span class="term">schemas</span>, the mental folders you met in Topic 2.2. When something new arrives, a child has two choices.</p>
+
+<figure>
+  <div class="figscroll"><img src="../assets/img/u3-assimilation-accommodation.png" alt="Three panels. The schema for dog: four legs, fur, a tail. Assimilation: the child sees a cat, says doggy, and the schema stays the same. Accommodation: the child hears that it is a cat and makes a new schema." loading="lazy"></div>
+  <figcaption>Assimilation keeps the schema. Accommodation changes it.</figcaption>
+</figure>
+
+<p>The CED says that schemas develop through <strong>continuous and discontinuous</strong> processes. Adding one more dog to the dog folder is gradual. Splitting the folder in two is a jump.</p>
+
+<h2 id="stages"><span class="num">4</span>Four Stages of Thinking</h2>
+
+<p>Piaget said that everyone moves through the stages in the same order. The ages are approximate.</p>
+
+<div class="mcard">
+  <div class="head"><span class="name">Sensorimotor</span><span class="tag">birth to about 2</span></div>
+  <div class="body"><dl><dt>How they think</dt><dd>By looking, touching, tasting, and moving.</dd><dt>Big milestone</dt><dd>Object permanence. It begins at about 8 months. Before that, a hidden toy is simply gone.</dd><dt>You will hear</dt><dd>Nothing yet. The baby drops the spoon 20 times to see what happens.</dd></dl></div>
+</div>
+<div class="mcard">
+  <div class="head"><span class="name">Preoperational</span><span class="tag">about 2 to 7</span></div>
+  <div class="body"><dl><dt>How they think</dt><dd>With mental symbols and pretend play. A banana becomes a phone.</dd><dt>Cannot do yet</dt><dd>Conservation and reversibility.</dd><dt>Errors they show</dt><dd>Animism ("My teddy is sad") and egocentrism (nodding on the phone).</dd><dt>Beginning to grow</dt><dd>Theory of mind.</dd></dl></div>
+</div>
+<div class="mcard">
+  <div class="head"><span class="name">Concrete operational</span><span class="tag">about 7 to 11</span></div>
+  <div class="body"><dl><dt>How they think</dt><dd>Logically and realistically, about real things.</dd><dt>Now they can</dt><dd>Conserve, reverse, and take another person's view.</dd><dt>Still hard</dt><dd>Thinking systematically about ideas and "what if" questions.</dd></dl></div>
+</div>
+<div class="mcard">
+  <div class="head"><span class="name">Formal operational</span><span class="tag">about 12 and up</span></div>
+  <div class="body"><dl><dt>How they think</dt><dd>Abstractly and hypothetically.</dd><dt>Now they can</dt><dd>Debate justice, use algebra, and test one variable at a time.</dd><dt>Remember</dt><dd>Piaget said that not everyone reaches this stage.</dd></dl></div>
+</div>
+
+<h3>Conservation: is it still the same amount?</h3>
+
+<p>You are the researcher. Change how something looks, then ask two children the same question.</p>
+
+<div class="widget wexp" id="con">
+  <h3>Run Piaget's test <span class="tryit">Try it</span></h3>
+  <div class="btnrow" id="coK"><button type="button" aria-pressed="true">Water</button><button type="button" aria-pressed="false">Coins</button><button type="button" aria-pressed="false">Clay</button></div>
+  <div class="figscroll svgf"><svg id="coV" viewBox="0 0 700 250" role="img" aria-label="Two equal amounts" font-family="APSans,Segoe UI,Arial,sans-serif" style="margin-top:14px"></svg></div>
+  <div class="btnrow"><button type="button" class="primary" id="coG">Pour it</button><button type="button" id="co4">Ask Mia, age 4</button><button type="button" id="co8">Ask Jack, age 8</button></div>
+  <p class="commentary" id="coW" aria-live="polite">First, both amounts are the same, and both children agree. Now change one.</p>
+</div>
+
+<h3>Egocentrism is not selfishness</h3>
+
+<p>A selfish person knows what you want and does not care. An <span class="term">egocentric</span> child does not realize that you see something different. In Piaget's <strong>three mountains task</strong>, a child looks at a model of mountains while a doll sits on the other side. Asked what the doll sees, a preoperational child describes the child's <em>own</em> view.</p>
+
+<figure class="half center">
+  <img src="../assets/img/u3-three-mountains.jpg" alt="A child sits at a round table with a model of mountains on it. A doll sits on the opposite side." loading="lazy">
+  <figcaption>What does the doll see? A 4-year-old often describes what the 4-year-old sees.</figcaption>
+</figure>
+
+<h3>Theory of mind</h3>
+
+<p><span class="term">Theory of mind</span> begins to develop in the preoperational stage. You need it to keep a secret, understand a joke, or tell a lie. The Sally-Anne task tests it. Decide on your answer before you read on.</p>
+
+<figure>
+  <div class="figscroll"><img src="../assets/img/u3-sally-anne.png" alt="Four panels. 1: Sally puts a marble in her basket. 2: Sally leaves the room. 3: Anne moves the marble to her box. 4: Sally comes back. Where will she look first?" loading="lazy"></div>
+  <figcaption>Where will Sally look first?</figcaption>
+</figure>
+
+<p>Most 3-year-olds say "in the box," because that is where the marble <em>is</em>. Most children over 4 say "in the basket." They understand that Sally believes something false.</p>
+
+<div class="box note">
+  <span class="label">Was Piaget right?</span>
+  <p>Much of his work holds up, and the order of skills is similar around the world. But he underestimated young children. With easier tasks, they show skills earlier. Development is also smoother than four neat steps, and he said little about culture and teachers. That last gap is where Vygotsky comes in.</p>
+</div>
+
+<h2 id="vygotsky"><span class="num">5</span>Vygotsky: Learning With Help</h2>
+
+<p>Lev Vygotsky, a Russian psychologist born in the same year as Piaget, saw children as <strong>social learners</strong>. They learn by interacting with other people within a <strong>sociocultural context</strong>. Think about chopsticks. You did not discover them alone. Somebody showed you, held your fingers in place, and then let go.</p>
+
+<p>That gradual help is <span class="term">scaffolding</span>. It works best in the <span class="term">zone of proximal development</span>, where a task is too hard alone but possible with help.</p>
+
+<figure>
+  <div class="figscroll svgf"><svg viewBox="0 0 800 340" role="img" aria-label="Three nested circles: what you can do alone, the zone of proximal development where you can succeed with help, and what you cannot do yet. Beside them, scaffolding in four steps with less help each time: I do and you watch, we do it together, you do and I help, you do it alone." font-family="APSans,Segoe UI,Arial,sans-serif"><circle cx="180" cy="170" r="160" fill="#fff" stroke="#6b7885" stroke-width="2.5"/><circle cx="180" cy="196" r="126" fill="#fdf1e6" stroke="#a35617" stroke-width="3.5"/><circle cx="180" cy="244" r="70" fill="#dcebe9" stroke="#0f5c5e" stroke-width="3"/><text x="180" y="44" font-size="17" font-weight="600" fill="#5d6b78" text-anchor="middle">Cannot do yet</text><text x="180" y="112" font-size="18" font-weight="700" fill="#8a4a13" text-anchor="middle">Zone of proximal</text><text x="180" y="134" font-size="18" font-weight="700" fill="#8a4a13" text-anchor="middle">development</text><text x="180" y="157" font-size="16" font-weight="400" fill="#8a4a13" text-anchor="middle">can do with help</text><text x="180" y="242" font-size="18" font-weight="700" fill="#0c4749" text-anchor="middle">Can do</text><text x="180" y="264" font-size="17" font-weight="400" fill="#0c4749" text-anchor="middle">alone</text><text x="420" y="34" font-size="19" font-weight="700" fill="#14293a" text-anchor="start">Scaffolding: help that fades</text><text x="420" y="78" font-size="18" font-weight="700" fill="#243c50" text-anchor="start">I do, you watch</text><text x="420" y="100" font-size="16" font-weight="400" fill="#5d6b78" text-anchor="start">every step is shown</text><rect x="630" y="66" width="150" height="26" rx="4" fill="#a35617"/><text x="420" y="144" font-size="18" font-weight="700" fill="#243c50" text-anchor="start">We do it together</text><text x="420" y="166" font-size="16" font-weight="400" fill="#5d6b78" text-anchor="start">hints and questions</text><rect x="680" y="132" width="100" height="26" rx="4" fill="#a35617"/><text x="420" y="210" font-size="18" font-weight="700" fill="#243c50" text-anchor="start">You do, I help</text><text x="420" y="232" font-size="16" font-weight="400" fill="#5d6b78" text-anchor="start">one small reminder</text><rect x="735" y="198" width="45" height="26" rx="4" fill="#a35617"/><text x="420" y="276" font-size="18" font-weight="700" fill="#243c50" text-anchor="start">You do it alone</text><text x="420" y="298" font-size="16" font-weight="400" fill="#5d6b78" text-anchor="start">the scaffold is gone</text><path d="M720 277l14 13 30 -30" fill="none" stroke="#0f5c5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <figcaption>Learning happens in the middle zone. The help gets smaller as the learner gets stronger.</figcaption>
+</figure>
+
+<div class="tscroll many">
+<table>
+  <thead><tr><th></th><th>Piaget</th><th>Vygotsky</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Who drives learning?</strong></td><td>The child, by exploring</td><td>The child together with other people</td></tr>
+    <tr><td><strong>Stages?</strong></td><td>Four, in a fixed order</td><td>No fixed stages</td></tr>
+    <tr><td><strong>Role of culture</strong></td><td>Small</td><td>Very large</td></tr>
+    <tr><td><strong>A good teacher</strong></td><td>Provides things to explore</td><td>Gives the right help, then steps back</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="adults"><span class="num">6</span>Does It All Go Downhill?</h2>
+
+<p>No. Picture your mind as a library. <span class="term">Crystallized intelligence</span> is the number of books, and it stays relatively stable through adulthood. <span class="term">Fluid intelligence</span> is how quickly you can solve a problem that is not in any book, and it tends to wane with age. That is why your grandmother may win at word games and lose at a new video game.</p>
+
+<p><span class="term">Dementia</span> is different. It is a <strong>disorder</strong>, not normal aging. Forgetting where you put your keys is normal. Forgetting what keys are for is not. The most common cause is Alzheimer's disease (Topic 2.5).</p>
+
+<h2 id="graph"><span class="num">7</span>Graph Lab</h2>
+
+<p>Two modeled data sets and one real one. This topic is paired with Skill 4.B: using evidence to support, refute, or change a claim.</p>
+
+<div class="widget glab" id="gCon"></div>
+<div class="widget glab" id="gFlu"></div>
+<div class="widget glab" id="gDem"></div>
+
+<h2 id="mixups"><span class="num">8</span>Don't Mix These Up</h2>
+
+<div class="pair">
+  <div class="head">Assimilation vs. accommodation</div>
+  <div class="cols">
+    <div class="col"><h4>Assimilation</h4><p>The <strong>same</strong> schema. New information is squeezed in.</p><p class="ex">A child calls a zebra a "stripy horse"</p></div>
+    <div class="col"><h4>Accommodation</h4><p>The schema <strong>changes</strong>.</p><p class="ex">She learns that zebras are a different animal</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> did the schema change? Assimilate: same. Accommodate: change.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Object permanence vs. conservation</div>
+  <div class="cols">
+    <div class="col"><h4>Object permanence</h4><p>It still <strong>exists</strong>.</p><p class="ex">The baby looks for the toy under the cloth</p></div>
+    <div class="col"><h4>Conservation</h4><p>It is still the same <strong>amount</strong>.</p><p class="ex">The flat clay is as much as the ball</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> hidden, or reshaped?</div>
+</div>
+
+<div class="pair">
+  <div class="head">Animism vs. egocentrism</div>
+  <div class="cols">
+    <div class="col"><h4>Animism</h4><p><strong>Objects</strong> have feelings.</p><p class="ex">"The table is mean. It hit me."</p></div>
+    <div class="col"><h4>Egocentrism</h4><p>Others see what <strong>I</strong> see.</p><p class="ex">"I can't see you, so you can't see me."</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> is the mistake about a thing or about another person's view?</div>
+</div>
+
+<div class="pair">
+  <div class="head">Scaffolding vs. zone of proximal development</div>
+  <div class="cols">
+    <div class="col"><h4>Scaffolding</h4><p>The <strong>help</strong>.</p><p class="ex">Training wheels, then a hand on the seat</p></div>
+    <div class="col"><h4>Zone of proximal development</h4><p>The <strong>place</strong> where the help works.</p><p class="ex">You can ride if someone holds the seat</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> is it something the teacher does, or the range of tasks the learner can do with help?</div>
+</div>
+
+<div class="pair">
+  <div class="head">Fluid vs. crystallized intelligence</div>
+  <div class="cols">
+    <div class="col"><h4>Fluid</h4><p><strong>New</strong> problems, fast. Tends to wane.</p><p class="ex">Solving a puzzle you have never seen</p></div>
+    <div class="col"><h4>Crystallized</h4><p><strong>Stored</strong> knowledge. Mostly stable.</p><p class="ex">Knowing the capital of Peru</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> could you look it up in your memory? Then it is crystallized.</div>
+</div>
+
+<h2 id="detective"><span class="num">9</span>Thinking Stage Sorter</h2>
+
+<p>Four rounds: schemas, stages, errors, and learning with others.</p>
+
+<div class="widget" id="det">
+  <h3>Sort it out <span class="tryit">Try it</span></h3>
+  <div class="tabs" role="tablist"></div>
+  <p class="score" aria-live="polite">Score: <b id="detScore">0</b> / <span id="detTotal">0</span> answered</p>
+  <div id="detCases"></div>
+  <p class="done" id="detDone"></p>
+  <div class="btnrow"><button type="button" id="detReset">Start this round over</button></div>
+</div>
+
+<h2 id="quiz"><span class="num">10</span>Self-Check Quiz</h2>
+
+<p>Ten AP-style questions. Click an answer to see whether you were right and why. Your score stays on this screen only.</p>
+
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<h2 id="traps"><span class="num">11</span>AP Exam Traps</h2>
+
+<div class="box warn">
+  <span class="label">Watch for these</span>
+  <ul>
+  <li><strong>Egocentrism is a limit, not a personality flaw.</strong> Never write "selfish."</li>
+  <li><strong>The preoperational stage is known for what children <em>cannot</em> do.</strong> If a child fails a logic task, think preoperational first.</li>
+  <li><strong>Let the behavior decide, not the age.</strong> The ages are approximate, and the exam may give you an unusual child.</li>
+  <li><strong>Assimilation is not wrong, and accommodation is not better.</strong> We use both all our lives.</li>
+  <li><strong>Vygotsky has no stages.</strong> If an answer choice gives him some, cross it out.</li>
+  <li><strong>Dementia is a disorder.</strong> Normal aging affects speed more than knowledge.</li>
+</ul>
+</div>
+
+<div class="box note">
+  <span class="label">Connections across the course</span>
+  <p><strong>Topic 2.2:</strong> schemas, assimilation, and accommodation. <strong>Topic 2.5:</strong> Alzheimer's disease and memory. <strong>Topic 2.8:</strong> fluid and crystallized intelligence. <strong>Topic 3.1:</strong> Piaget's stages are discontinuous. <strong>Topic 3.5:</strong> language is one of the mental symbols that appear in early childhood. <strong>Topic 3.6:</strong> separation anxiety starts at about the same age as object permanence, and teenagers show a new kind of egocentrism.</p>
+</div>
+
+<div class="pagenav">
+  <a href="gender-and-sexual-orientation.html"><span class="dir">&larr; Previous</span><span class="t">3.3 Gender and Sexual Orientation</span></a>
+  <a href="index.html"><span class="dir">Back to</span><span class="t">Unit 3 Resources</span></a>
+  <a href="communication-and-language.html"><span class="dir">Next &rarr;</span><span class="t">3.5 Communication and Language</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 3: Development and Learning. Topic 3.4, aligned to the current Course and Exam Description.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = {
+ "reviewHint": "Review the sections above, then start the round over.",
+ "rounds": [
+  {
+   "tab": "Round 1: Did the schema change?",
+   "options": [
+    "Assimilation",
+    "Accommodation"
+   ],
+   "cases": [
+    [
+     "A toddler who knows \"ball\" points at the moon and says, \"Ball!\"",
+     0,
+     "The moon is fitted into the old schema."
+    ],
+    [
+     "After visiting an aquarium, Leo decides that whales are not fish.",
+     1,
+     "His schema for fish has changed."
+    ],
+    [
+     "A tourist tastes stinky tofu and says, \"It's a kind of cheese.\"",
+     0,
+     "The new food goes into an old category."
+    ],
+    [
+     "A baby who swipes a tablet tries to swipe a page in a paper book.",
+     0,
+     "The old action schema is used on a new object."
+    ],
+    [
+     "You thought that every test was multiple choice. After your first free-response question, you change how you study.",
+     1,
+     "Your schema for tests has changed."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 2: Which stage?",
+   "options": [
+    "Sensorimotor",
+    "Preoperational",
+    "Concrete operational",
+    "Formal operational"
+   ],
+   "cases": [
+    [
+     "Hana gallops around the room on a broom and calls it her horse.",
+     1,
+     "She uses one object as a symbol for another."
+    ],
+    [
+     "Jack debates whether a robot could have rights.",
+     3,
+     "This is abstract and hypothetical."
+    ],
+    [
+     "A baby shakes a set of keys, chews them, and drops them on the floor.",
+     0,
+     "The baby explores with the senses and movement."
+    ],
+    [
+     "Bob knows that a broken cookie is the same amount as a whole one, but he is lost when asked, \"What if people had no thumbs?\"",
+     2,
+     "He conserves, but struggles with hypothetical questions."
+    ],
+    [
+     "To find out why the lamp does not work, Priya changes one thing at a time and keeps notes.",
+     3,
+     "Testing possibilities systematically is formal operational."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 3: Name the idea",
+   "options": [
+    "Animism",
+    "Egocentrism",
+    "Lack of conservation",
+    "Theory of mind"
+   ],
+   "cases": [
+    [
+     "\"My shoes don't want to go to school today.\"",
+     0,
+     "The child thinks that shoes have wishes."
+    ],
+    [
+     "A boy stands in front of the TV. He can see it, so he thinks that you can too.",
+     1,
+     "He does not see that your view is different."
+    ],
+    [
+     "\"I want the pizza cut into eight pieces, because four is not enough for me.\"",
+     2,
+     "The amount is the same however it is cut."
+    ],
+    [
+     "Mia keeps the surprise party a secret because she knows that Dad does not know.",
+     3,
+     "She understands that Dad has different knowledge."
+    ],
+    [
+     "On the phone, a girl holds up her drawing and asks, \"Do you like it, Grandpa?\"",
+     1,
+     "She thinks that Grandpa can see what she sees."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 4: Vygotsky and adults",
+   "options": [
+    "Scaffolding",
+    "Zone of proximal development",
+    "Fluid intelligence",
+    "Crystallized intelligence"
+   ],
+   "cases": [
+    [
+     "A teacher gives a full model essay, then sentence starters, then only a topic.",
+     0,
+     "The support is reduced step by step."
+    ],
+    [
+     "Tom cannot solve the problem alone, but he can with a hint from his sister.",
+     1,
+     "The task is in the range he can reach with help."
+    ],
+    [
+     "At 72, Mrs. Wang still finishes the hardest crossword in the newspaper.",
+     3,
+     "Word knowledge stays relatively stable."
+    ],
+    [
+     "At 72, she needs more time than her grandson to learn a new card game.",
+     2,
+     "New problems depend on fluid intelligence, which tends to decline."
+    ]
+   ]
+  }
+ ],
+ "quiz": [
+  [
+   "A girl who has only seen small dogs meets a very large dog and says, \"Big doggy!\" This is an example of:",
+   [
+    "accommodation",
+    "assimilation",
+    "conservation",
+    "object permanence"
+   ],
+   1,
+   "The new dog fits the schema she already has."
+  ],
+  [
+   "A parent hides a toy under a blanket, and the baby lifts the blanket to find it. The baby has developed:",
+   [
+    "object permanence",
+    "theory of mind",
+    "reversibility",
+    "animism"
+   ],
+   0,
+   "The baby knows that the toy exists although it is out of sight."
+  ],
+  [
+   "Which ability is a child in the preoperational stage most likely to show?",
+   [
+    "Pretending that a box is a rocket",
+    "Explaining and testing a scientific hypothesis",
+    "Conserving liquid",
+    "Mentally reversing an action"
+   ],
+   0,
+   "Pretend play and mental symbols are strengths of this stage."
+  ],
+  [
+   "Two equal balls of clay sit on a table. One is rolled into a long snake. A child says that the snake has more clay. The child has not yet developed:",
+   [
+    "object permanence",
+    "conservation",
+    "assimilation",
+    "language"
+   ],
+   1,
+   "The amount did not change, only the shape."
+  ],
+  [
+   "A four-year-old buys his mother a toy truck for her birthday because he would love one. This best illustrates:",
+   [
+    "animism",
+    "selfishness",
+    "egocentrism",
+    "scaffolding"
+   ],
+   2,
+   "He assumes that his mother wants what he wants."
+  ],
+  [
+   "Which question would best test whether a student has reached formal operational thinking?",
+   [
+    "Which of these two rows of coins has more, or are they the same?",
+    "Where did the toy go?",
+    "What would happen to society if nobody needed sleep?",
+    "What sound does a cow make?"
+   ],
+   2,
+   "It requires abstract, hypothetical thinking."
+  ],
+  [
+   "A swimming coach holds a child up in the water, then supports only one hand, then lets go. According to Vygotsky, the coach is using:",
+   [
+    "accommodation",
+    "scaffolding",
+    "egocentrism",
+    "fluid intelligence"
+   ],
+   1,
+   "The help is slowly removed as the child improves."
+  ],
+  [
+   "Piaget and Vygotsky would most likely disagree about:",
+   [
+    "whether children learn at all",
+    "how much other people matter to learning",
+    "whether adults think differently from infants",
+    "whether schemas can change"
+   ],
+   1,
+   "Vygotsky saw learning as social. Piaget focused on the child's own exploration."
+  ],
+  [
+   "Compared with his 20-year-old self, a healthy 70-year-old is most likely to:",
+   [
+    "know more words but solve new puzzles more slowly",
+    "know fewer words but solve new puzzles much faster",
+    "have dementia",
+    "return to the preoperational stage"
+   ],
+   0,
+   "Crystallized intelligence is relatively stable, while fluid intelligence tends to wane."
+  ],
+  [
+   "A classmate claims, \"Children under 7 can never understand another person's view.\" Which finding best refutes this?",
+   [
+    "Many 4-year-olds pass the Sally-Anne task.",
+    "Babies look for hidden toys.",
+    "Teenagers can use algebra.",
+    "Eight-year-olds conserve liquid."
+   ],
+   0,
+   "Passing the task means understanding that someone else holds a different, false belief."
+  ]
+ ]
+};
+
+window.GRAPHS = [
+ {
+  "id": "gCon",
+  "title": "Graph 1: When do children conserve?",
+  "tag": "Read the data",
+  "intro": "A researcher shows water poured from a short glass into a tall one and asks which glass has more. She tests 40 children at each age in one week.",
+  "alt": "Bar graph of children who say the amount is the same. Age 4: 10 percent. Age 5: 20 percent. Age 6: 45 percent. Age 7: 70 percent. Age 8: 90 percent.",
+  "type": "bar",
+  "cats": [
+   "Age 4",
+   "Age 5",
+   "Age 6",
+   "Age 7",
+   "Age 8"
+  ],
+  "y": {
+   "min": 0,
+   "max": 100,
+   "ticks": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "label": "Said \"the same\"",
+   "suffix": "%"
+  },
+  "series": [
+   {
+    "color": "a",
+    "vals": [
+     10,
+     20,
+     45,
+     70,
+     90
+    ]
+   }
+  ],
+  "note": "Modeled data.",
+  "questions": [
+   [
+    "How do these data support Piaget?",
+    [
+     "Most children conserve at about age 7 or later.",
+     "Every child changes on the seventh birthday.",
+     "Children of 4 always conserve.",
+     "Conservation never develops."
+    ],
+    0,
+    "Piaget placed conservation in the concrete operational stage, which starts at about 7."
+   ],
+   [
+    "How do these data challenge a strict stage theory?",
+    [
+     "The change is gradual across ages.",
+     "The 8-year-olds did better than the 4-year-olds.",
+     "The children were tested in one week.",
+     "Water was used."
+    ],
+    0,
+    "If everyone jumped to a new stage at the same time, the bars would look like one big step."
+   ]
+  ],
+  "calcs": [
+   {
+    "q": "How many of the 40 six-year-olds said \"the same\"?",
+    "ans": 18,
+    "tol": 0.1,
+    "label": "Children",
+    "work": "45% of 40 = 0.45 x 40 = 18"
+   }
+  ]
+ },
+ {
+  "id": "gFlu",
+  "title": "Graph 2: The library and the Wi-Fi",
+  "tag": "Read the data",
+  "intro": "The lines show the typical pattern of two kinds of intelligence across adulthood.",
+  "alt": "Line graph from age 20 to 80. Line A falls steadily from high to low. Line B rises until about age 50 and then stays nearly level.",
+  "type": "line",
+  "x": {
+   "min": 20,
+   "max": 80,
+   "ticks": [
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "label": "Age (years)"
+  },
+  "y": {
+   "min": 0,
+   "max": 100,
+   "ticks": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "label": "Performance"
+  },
+  "series": [
+   {
+    "name": "Line A",
+    "color": "b",
+    "dots": true,
+    "pts": [
+     [
+      20,
+      82
+     ],
+     [
+      30,
+      79
+     ],
+     [
+      40,
+      73
+     ],
+     [
+      50,
+      65
+     ],
+     [
+      60,
+      56
+     ],
+     [
+      70,
+      46
+     ],
+     [
+      80,
+      35
+     ]
+    ]
+   },
+   {
+    "name": "Line B",
+    "color": "a",
+    "dots": true,
+    "pts": [
+     [
+      20,
+      50
+     ],
+     [
+      30,
+      61
+     ],
+     [
+      40,
+      68
+     ],
+     [
+      50,
+      72
+     ],
+     [
+      60,
+      74
+     ],
+     [
+      70,
+      74
+     ],
+     [
+      80,
+      72
+     ]
+    ]
+   }
+  ],
+  "note": "Modeled data. A simplified pattern. People differ a great deal.",
+  "questions": [
+   [
+    "Which line shows fluid intelligence?",
+    [
+     "Line A, because it declines with age",
+     "Line B, because it rises and stays level",
+     "Both lines",
+     "Neither line"
+    ],
+    0,
+    "Fluid intelligence tends to wane as people age."
+   ],
+   [
+    "Which task would a 70-year-old probably do as well as, or better than, a 25-year-old?",
+    [
+     "Learning a brand-new puzzle game quickly",
+     "Explaining the meanings of unusual words",
+     "Pressing a button as soon as a light appears",
+     "Finding a pattern in shapes under time pressure"
+    ],
+    1,
+    "Vocabulary depends on crystallized intelligence."
+   ]
+  ]
+ },
+ {
+  "id": "gDem",
+  "title": "Graph 3: Common, but not normal",
+  "tag": "Read the data",
+  "intro": "The bars show the percentage of Americans in each age group who have dementia caused by Alzheimer's disease.",
+  "alt": "Bar graph. Ages 65 to 74: 5.2 percent. Ages 75 to 84: 13.8 percent. Ages 85 and older: 35.8 percent.",
+  "type": "bar",
+  "cats": [
+   "65 to 74",
+   "75 to 84",
+   "85 and older"
+  ],
+  "y": {
+   "min": 0,
+   "max": 100,
+   "ticks": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "label": "Have Alzheimer's dementia",
+   "suffix": "%"
+  },
+  "series": [
+   {
+    "color": "d",
+    "vals": [
+     5.2,
+     13.8,
+     35.8
+    ]
+   }
+  ],
+  "note": "Data: Alzheimer's Association, 2026 Facts and Figures.",
+  "questions": [
+   [
+    "A friend says, \"Everyone gets dementia if they live long enough.\" Which evidence best refutes this?",
+    [
+     "The rate rises with age.",
+     "Even at 85 and older, almost two out of three people do not have it.",
+     "Alzheimer's disease is the most common cause.",
+     "Only Americans were counted."
+    ],
+    1,
+    "About 64% of the oldest group do not have Alzheimer's dementia. It is a disorder, not a stage of life."
+   ],
+   [
+    "Which conclusion does the graph support?",
+    [
+     "Age is linked with a higher risk.",
+     "Turning 85 causes Alzheimer's disease.",
+     "People under 65 never get it.",
+     "Fluid intelligence is a disorder."
+    ],
+    0,
+    "The percentage is higher in older groups. The graph says nothing about people under 65."
+   ]
+  ],
+  "calcs": [
+   {
+    "q": "What percent of people aged 85 and older do <strong>not</strong> have Alzheimer's dementia?",
+    "ans": 64.2,
+    "tol": 0.3,
+    "label": "Percent",
+    "work": "100 - 35.8 = 64.2%"
+   }
+  ]
+ }
+];
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+<script>
+/* Graph Lab: data-driven charts with data questions and calculation checks.
+   Each page defines window.GRAPHS; nothing is saved or sent anywhere. */
+(function () {
+  var G = window.GRAPHS || [];
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { a: '#0f5c5e', b: '#a35617', c: '#2f5d80', d: '#9c2a2a', e: '#1b6b48', g: '#6b7885' };
+  var LET = ['A', 'B', 'C', 'D'];
+  function S(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function H(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    opts.querySelectorAll('button').forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  G.forEach(function (g) {
+    var box = document.getElementById(g.id);
+    if (!box) return;
+    var h = H('h3'); h.appendChild(document.createTextNode(g.title + ' '));
+    h.appendChild(H('span', 'tryit', g.tag || 'Read the data')); box.appendChild(h);
+    if (g.intro) { var ip = H('p', 'gintro'); ip.innerHTML = g.intro; box.appendChild(ip); }
+
+    var W = 760, HT = g.height || 420, L = 74, R = 26, T = 26, B = 66;
+    var PW = W - L - R, PH = HT - T - B;
+    var tg = H('div', 'gtoggles'); box.appendChild(tg);
+    var svg = S('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + HT, role: 'img' });
+    svg.setAttribute('aria-label', g.alt || g.title);
+    var sc = H('div', 'cscroll'); sc.appendChild(svg); box.appendChild(sc);
+
+    var y = g.y, ymin = y.min || 0;
+    function py(v) { return T + PH - (v - ymin) / (y.max - ymin) * PH; }
+    /* gridlines and y ticks */
+    y.ticks.forEach(function (t) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(t), y2: py(t), stroke: '#dfe4e8', 'stroke-width': 1 }));
+      svg.appendChild(S('text', { x: L - 10, y: py(t) + 4.5, 'text-anchor': 'end', 'class': 'tick' }, (y.fmt ? y.fmt(t) : t) + (y.suffix || '')));
+    });
+    var yl = S('text', { x: 20, y: T + PH / 2, 'text-anchor': 'middle', 'class': 'axlab', transform: 'rotate(-90 20 ' + (T + PH / 2) + ')' }, y.label);
+    svg.appendChild(yl);
+
+    var layers = {};
+    function layer(name) { var gg = S('g', {}); svg.appendChild(gg); layers[name] = gg; return gg; }
+
+    if (g.type === 'bar') {
+      var cats = g.cats, ns = g.series.length, band = PW / cats.length;
+      var bw = Math.min(70, band * 0.72 / ns);
+      cats.forEach(function (c, i) {
+        var cx = L + band * (i + 0.5);
+        var lines = String(c).split('\n');
+        lines.forEach(function (ln, k) {
+          svg.appendChild(S('text', { x: cx, y: T + PH + 22 + k * 16, 'text-anchor': 'middle', 'class': 'tick', style: 'fill:#243c50;font-weight:600' }, ln));
+        });
+      });
+      var vals = layer('vals'); vals.style.display = g.showValues ? '' : 'none';
+      g.series.forEach(function (s, si) {
+        var col = COL[s.color] || s.color;
+        s.vals.forEach(function (v, i) {
+          var x0 = L + band * (i + 0.5) - bw * ns / 2 + bw * si;
+          var r = S('rect', { x: x0 + 2, y: py(v), width: bw - 4, height: py(ymin) - py(v), fill: col, rx: 2 });
+          if (s.hatch) r.setAttribute('fill-opacity', '.55');
+          r.appendChild(S('title', {}, (s.name ? s.name + ', ' : '') + cats[i].replace('\n', ' ') + ': ' + v + (y.suffix || '')));
+          svg.insertBefore(r, vals);
+          vals.appendChild(S('text', { x: x0 + bw / 2, y: py(v) - 7, 'text-anchor': 'middle', 'class': 'vlab', style: 'fill:' + col }, v + (y.suffix || '')));
+        });
+      });
+      if (g.series.length > 1 || g.series[0].name) {
+        g.series.forEach(function (s) {
+          var lab = H('label'); var sw = H('span', 'sw blk'); sw.style.background = COL[s.color] || s.color;
+          if (s.hatch) sw.style.opacity = '.55';
+          lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); lab.style.cursor = 'default';
+          tg.appendChild(lab);
+        });
+      }
+      var vlab = H('label'); var vcb = H('input'); vcb.type = 'checkbox'; vcb.checked = !!g.showValues;
+      vcb.addEventListener('change', function () { vals.style.display = vcb.checked ? '' : 'none'; });
+      vlab.appendChild(vcb); vlab.appendChild(document.createTextNode('Show exact values')); tg.appendChild(vlab);
+    } else {
+      var x = g.x;
+      var px = function (v) { return L + (v - x.min) / (x.max - x.min) * PW; };
+      /* shaded bands (phases) */
+      if (g.bands) {
+        var bl = layer('bands');
+        g.bands.forEach(function (b, i) {
+          bl.appendChild(S('rect', { x: px(b.from), y: T, width: px(b.to) - px(b.from), height: PH, fill: i % 2 ? '#fdf1e6' : '#eef4f4', opacity: .9 }));
+          var lines = b.text.split('\n');
+          lines.forEach(function (ln, k) {
+            bl.appendChild(S('text', { x: (px(b.from) + px(b.to)) / 2, y: T + 16 + k * 14, 'text-anchor': 'middle', 'class': 'band', style: 'fill:' + (i % 2 ? '#8a4a13' : '#0c4749') }, ln));
+          });
+        });
+        bl.style.display = g.bandsHidden ? 'none' : '';
+        svg.insertBefore(bl, svg.firstChild);
+        if (g.bandsHidden) {
+          var blab = H('label'); var bcb = H('input'); bcb.type = 'checkbox';
+          bcb.addEventListener('change', function () { bl.style.display = bcb.checked ? '' : 'none'; });
+          blab.appendChild(bcb); blab.appendChild(document.createTextNode(g.bandsToggle || 'Show labels')); tg.appendChild(blab);
+        }
+      }
+      x.ticks.forEach(function (t) {
+        svg.appendChild(S('line', { x1: px(t), x2: px(t), y1: T + PH, y2: T + PH + 6, stroke: '#5d6b78' }));
+        svg.appendChild(S('text', { x: px(t), y: T + PH + 22, 'text-anchor': 'middle', 'class': 'tick' }, t));
+      });
+      (g.vlines || []).forEach(function (vl) {
+        svg.appendChild(S('line', { x1: px(vl.x), x2: px(vl.x), y1: T, y2: T + PH, stroke: '#a35617', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+        svg.appendChild(S('text', { x: px(vl.x) + 6, y: T + 14, 'text-anchor': 'start', 'class': 'note', style: 'fill:#a35617' }, vl.text));
+      });
+      g.series.forEach(function (s) {
+        var col = COL[s.color] || s.color;
+        var sg = S('g', {});
+        var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' ');
+        var path = S('path', { d: d, fill: 'none', stroke: col, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        if (s.dash) path.setAttribute('stroke-dasharray', '9 6');
+        path.appendChild(S('title', {}, s.name));
+        sg.appendChild(path);
+        if (s.dots) s.pts.forEach(function (p) {
+          var c = S('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.5, fill: col });
+          c.appendChild(S('title', {}, s.name + ': ' + (x.pre || '') + p[0] + ', ' + p[1] + (y.suffix || '')));
+          sg.appendChild(c);
+        });
+        (s.ticks || []).forEach(function (p) { /* reinforcement hash marks */
+          sg.appendChild(S('line', { x1: px(p[0]) - 6, y1: py(p[1]) + 6, x2: px(p[0]) + 6, y2: py(p[1]) - 6, stroke: col, 'stroke-width': 2.2 }));
+        });
+        if (s.label) {
+          sg.appendChild(S('text', { x: px(s.label[0]), y: py(s.label[1]), 'text-anchor': s.label[2] || 'start', 'class': 'vlab', style: 'fill:' + col + ';font-size:14px' }, s.label[3] || s.name));
+        }
+        svg.appendChild(sg);
+        if (s.toggle !== false) {
+          var lab = H('label'); var cb = H('input'); cb.type = 'checkbox'; cb.checked = !s.hidden;
+          sg.style.display = s.hidden ? 'none' : '';
+          cb.addEventListener('change', function () { sg.style.display = cb.checked ? '' : 'none'; });
+          var sw = H('span', 'sw' + (s.dash ? ' dash' : '')); sw.style.color = col;
+          lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); tg.appendChild(lab);
+        }
+      });
+      (g.notes || []).forEach(function (n) {
+        svg.appendChild(S('text', { x: px(n[0]), y: py(n[1]), 'text-anchor': n[3] || 'middle', 'class': 'note', style: 'fill:#243c50' }, n[2]));
+      });
+    }
+    (g.hlines || []).forEach(function (hl) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(hl.y), y2: py(hl.y), stroke: '#9c2a2a', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+      svg.appendChild(S('text', { x: L + PW - 4, y: py(hl.y) - 7, 'text-anchor': 'end', 'class': 'note', style: 'fill:#9c2a2a;paint-order:stroke;stroke:#fff;stroke-width:5px' }, hl.text));
+    });
+    /* axes */
+    svg.appendChild(S('line', { x1: L, x2: L + PW, y1: T + PH, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    svg.appendChild(S('line', { x1: L, x2: L, y1: T, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    if (g.x && g.x.label) svg.appendChild(S('text', { x: L + PW / 2, y: HT - 12, 'text-anchor': 'middle', 'class': 'axlab' }, g.x.label));
+    if (!tg.childNodes.length) tg.style.display = 'none';
+
+    if (g.note) box.appendChild(H('p', 'gnote', g.note));
+
+    /* optional data table */
+    if (g.table) {
+      var det = H('details', 'gtable'); var sm = H('summary', '', 'Show the data as a table'); det.appendChild(sm);
+      var tb = H('table'); var th = H('thead'); var tr = H('tr');
+      g.table[0].forEach(function (c) { tr.appendChild(H('th', '', c)); }); th.appendChild(tr); tb.appendChild(th);
+      var bd = H('tbody');
+      g.table.slice(1).forEach(function (row) { var r = H('tr'); row.forEach(function (c) { r.appendChild(H('td', '', String(c))); }); bd.appendChild(r); });
+      tb.appendChild(bd); det.appendChild(tb); box.appendChild(det);
+    }
+
+    /* data questions */
+    if (g.questions && g.questions.length) {
+      box.appendChild(H('p', 'gsub', 'What does the graph show?'));
+      g.questions.forEach(function (q, i) {
+        var d = H('div', 'case');
+        d.appendChild(H('span', 'cnum', 'Data question ' + (i + 1)));
+        var p = H('p', 'ctext'); p.textContent = q[0]; d.appendChild(p);
+        var opts = H('div', 'opts stack'); var fb = H('div', 'fb'); fb.setAttribute('aria-live', 'polite');
+        q[1].forEach(function (txt, j) {
+          var b = H('button'); b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            markChoice(opts, fb, j, q[2], j === q[2] ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+          });
+          opts.appendChild(b);
+        });
+        d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
+      });
+    }
+
+    /* calculations */
+    if (g.calcs && g.calcs.length) {
+      box.appendChild(H('p', 'gsub', 'Run the numbers'));
+      var cw = H('div', 'gcalc'); box.appendChild(cw);
+      g.calcs.forEach(function (c, i) {
+        var d = H('div', 'calc');
+        var p = H('p', 'cprompt'); p.innerHTML = c.q; d.appendChild(p);
+        var row = H('div', 'crow');
+        var f = H('div', 'field'); var lb = H('label', '', c.label || 'Your answer');
+        var inp = H('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        lb.htmlFor = inp.id = g.id + 'c' + i; f.appendChild(lb); f.appendChild(inp); row.appendChild(f);
+        var chk = H('button', 'primary', 'Check'); chk.type = 'button';
+        var sw = H('button', '', 'Show the work'); sw.type = 'button';
+        row.appendChild(chk); row.appendChild(sw); d.appendChild(row);
+        var msg = H('p', 'cmsg'); msg.setAttribute('aria-live', 'polite'); d.appendChild(msg);
+        var wk = H('div', 'worked'); wk.textContent = c.work; d.appendChild(wk);
+        function check() {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v)) { msg.className = 'cmsg bad'; msg.textContent = 'Enter a number first.'; return; }
+          var ok = Math.abs(v - c.ans) <= (c.tol === undefined ? 0.05 : c.tol);
+          inp.className = ok ? 'ok' : 'bad';
+          msg.className = 'cmsg ' + (ok ? 'ok' : 'bad');
+          msg.textContent = ok ? 'Correct. ' + (c.after || '') : 'Not yet. Check your setup and try again, or open the work.';
+        }
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        sw.addEventListener('click', function () {
+          var o = wk.classList.toggle('open'); sw.textContent = o ? 'Hide the work' : 'Show the work';
+        });
+        cw.appendChild(d);
+      });
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i);},svg=$('coV'),k=0,t=0,tm=null,ks=$('coK').querySelectorAll('button');
+var V=['Pour it','Spread them out','Flatten it'];
+var R=[['"The tall one has more!" Mia looks only at the height of the water. She does not notice that the glass is also narrower, and she cannot pour it back in her mind.','"They are the same. You just poured it. If you pour it back, it will look like before." Jack uses reversibility.'],
+['"This row has more!" Mia looks at the length of the row, not at the number of coins. She may even count five in each and still say it.','"There are five and five. You only moved them." Jack can ignore how it looks.'],
+['"The flat one has more, because it is so big!" Mia focuses on the width and forgets that it is also thinner.','"It is the same clay. You could roll it into a ball again." Jack uses reversibility.']];
+function E(n,a,x){var e=document.createElementNS(NS,n);for(var q in a)e.setAttribute(q,a[q]);if(x!==undefined)e.textContent=x;svg.appendChild(e);}
+function glass(x,w,h,l){E('rect',{x:x-w/2,y:205-l,width:w,height:l,fill:'#8fb9d3'});E('path',{d:'M'+(x-w/2)+' '+(205-h)+'V205H'+(x+w/2)+'V'+(205-h),fill:'none',stroke:'#14293a','stroke-width':3});}
+function draw(){svg.innerHTML='';var i;
+ if(k===0){glass(200,110,120,72);if(t<1)glass(410,110,120,72*(1-t));if(t>0)glass(560,50,180,158.4*t);}
+ else if(k===1){for(i=0;i<5;i++){E('circle',{cx:350+(i-2)*52,cy:80,r:20,fill:'#c9a227',stroke:'#14293a','stroke-width':2});E('circle',{cx:350+(i-2)*(52+58*t),cy:165,r:20,fill:'#c9a227',stroke:'#14293a','stroke-width':2});}}
+ else{E('circle',{cx:200,cy:145,r:58,fill:'#a35617'});var rx=58+72*t,ry=58-34*t;E('ellipse',{cx:480,cy:203-ry,rx:rx,ry:ry,fill:'#a35617'});}
+ if(k!==1)E('path',{d:'M60 206H640',stroke:'#6b7885','stroke-width':2});
+ var L=k===0?[[200,'First glass'],[t<1?410:560,'Second glass']]:k===2?[[200,'First ball'],[480,t<1?'Second ball':'Now flat']]:[];L.forEach(function(q){E('text',{x:q[0],y:232,'text-anchor':'middle','font-size':16,'font-weight':600,fill:'#243c50'},q[1]);});
+ svg.setAttribute('aria-label',t<1?'Two equal amounts':'One of two equal amounts now looks different');}
+function go(){clearInterval(tm);if(t>=1){t=0;draw();$('coG').textContent=V[k];$('coW').textContent='Back to the start. The amounts are equal, and both children agree.';return;}
+ tm=setInterval(function(){t=Math.min(1,t+.05);draw();if(t>=1){clearInterval(tm);$('coG').textContent='Undo it';$('coW').textContent='Nothing was added or taken away. Ask each child: "Is it still the same?"';}},30);}
+function ask(j){$('coW').textContent=t<1?(j?'Jack':'Mia')+' says, "They are the same." Everyone agrees before the change. Now change one.':(j?'Jack, age 8, says: ':'Mia, age 4, says: ')+R[k][j]+(j?' This is concrete operational thinking.':' This is preoperational thinking.');}
+ks.forEach(function(b,i){b.addEventListener('click',function(){clearInterval(tm);k=i;t=0;ks.forEach(function(x){x.setAttribute('aria-pressed',x===b);});$('coG').textContent=V[k];$('coW').textContent='First, both amounts are the same, and both children agree. Now change one.';draw();});});
+$('coG').addEventListener('click',go);$('co4').addEventListener('click',function(){ask(0);});$('co8').addEventListener('click',function(){ask(1);});draw();})();
+</script>
+
+</body>
+</html>

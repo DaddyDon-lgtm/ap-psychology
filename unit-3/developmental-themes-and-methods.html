@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>3.1 Themes and Methods in Developmental Psychology | AP Psychology</title>
+<style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+
+.svgf svg{display:block;width:100%;height:auto}
+.wexp .stage{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:34px;font-weight:700;background:var(--soft);border-radius:3px;padding:16px;margin:18px 0}
+.wexp .stage.small{font-size:19px;font-weight:500}
+.wexp textarea{width:100%;min-height:90px;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line-d);border-radius:3px;box-sizing:border-box}
+.wexp .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.wexp .chips span{padding:5px 11px;border-radius:3px;background:#e9edf0;font-size:16px}
+.wexp .chips .hit{background:var(--green-s);font-weight:700} .wexp .chips .bad{background:var(--red-s);font-weight:700}
+.wexp button[aria-pressed=true]{background:var(--accent);color:#fff}
+.wexp [hidden]{display:none!important}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){.figscroll img{min-width:620px;max-width:none} .svgf svg{min-width:620px} .tscroll.many > table{min-width:520px!important}}
+
+
+/* phones: two-column tables wrap instead of scrolling; charts scroll so their labels stay readable */
+.cscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){ .tscroll > table{min-width:0} .cscroll svg.chart{min-width:600px} }
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.figscroll img{display:block;width:auto;max-width:100%;max-height:480px;height:auto;margin:0 auto}
+@media (max-width:600px){ .figscroll img{width:620px;max-width:none;max-height:none} .figscroll img.mid{width:500px;min-width:0} .figscroll img.fit{width:100%;min-width:0} }
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 3</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">3.1 Themes and Methods</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Themes and Methods in Developmental Psychology</h1>
+    <p class="tag">You at 5, you at 15, you at 75. How much of you is still you?</p>
+    <p class="meta">AP Psychology &bull; Unit 3: Development and Learning &bull; CED Topic 3.1</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <ul>
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#terms">Key Terms</a></li>
+    <li><a href="#themes">Three Themes</a></li>
+    <li><a href="#shape">Ramp or Staircase</a></li>
+    <li><a href="#methods">Two Designs</a></li>
+    <li><a href="#graph">Graph Lab</a></li>
+    <li><a href="#mixups">Don't Mix These Up</a></li>
+    <li><a href="#detective">Lifespan Sorter</a></li>
+    <li><a href="#quiz">Self-Check Quiz</a></li>
+    <li><a href="#traps">AP Exam Traps</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<h2 id="start"><span class="num">1</span>Start Here</h2>
+
+<p class="lede">Find a photo of yourself from kindergarten. That small person had your name, your parents, and probably your laugh. But not your height, your opinions, or your phone. Developmental psychologists study what changes, what stays, and why. Then they face a practical problem: people take about 80 years to finish.</p>
+
+<ul class="eq">
+  <li>Which parts of you change over a lifetime, and which parts stay?</li>
+  <li>How do genes and experience work together?</li>
+  <li>How can you study a whole life without waiting for one?</li>
+</ul>
+
+<div class="box note">
+  <span class="label">How to use this page</span>
+  <p>Read the key terms and sections, try the activity along the way, work through the <a href="#graph">Graph Lab</a>, try the <a href="#detective">Lifespan Sorter</a>, and finish with the <a href="#quiz">Self-Check Quiz</a>. Nothing you click or type is recorded, saved, or sent anywhere.</p>
+</div>
+
+<h2 id="terms"><span class="num">2</span>Key Terms at a Glance</h2>
+
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:32%">Term</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Developmental psychology</td><td>The study of how people change, and stay the same, across the whole lifespan.</td></tr>
+    <tr><td class="term">Chronological order</td><td>Looking at development by age: what happens when.</td></tr>
+    <tr><td class="term">Stability</td><td>Traits that stay about the same over time.</td></tr>
+    <tr><td class="term">Change</td><td>Traits that shift with age or experience.</td></tr>
+    <tr><td class="term">Nature</td><td>Genetic and biological influences.</td></tr>
+    <tr><td class="term">Nurture</td><td>Influences from the environment and experience.</td></tr>
+    <tr><td class="term">Continuous development</td><td>Gradual change, a little at a time.</td></tr>
+    <tr><td class="term">Discontinuous development</td><td>Change in distinct stages.</td></tr>
+    <tr><td class="term">Cross-sectional design</td><td>Comparing people of different ages at one point in time.</td></tr>
+    <tr><td class="term">Longitudinal design</td><td>Studying the same people over a long period of time.</td></tr>
+    <tr><td class="term">Cohort</td><td>People who share a time period or experience, such as a generation.</td></tr>
+    <tr><td class="term">Cohort effect</td><td>A difference caused by when people grew up, not by how old they are.</td></tr>
+    <tr><td class="term">Attrition</td><td>Participants dropping out of a study.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="themes"><span class="num">3</span>Three Themes That Never Go Away</h2>
+
+<p><span class="term">Developmental psychology</span> runs from before birth to the last day of life. It asks two kinds of questions. <strong>When</strong> does something happen? That is chronological order. <strong>How and why</strong> does it happen? Those are the themes. The CED lists three.</p>
+
+<div class="tscroll many">
+<table>
+  <thead><tr><th>Theme</th><th>The question</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Stability and change</strong></td><td>Which traits stay, and which shift?</td><td>A shy toddler becomes a shy adult (stability). A shy toddler becomes an actor (change).</td></tr>
+    <tr><td><strong>Nature and nurture</strong></td><td>How do genes and experience work together?</td><td>A child may be born with an ear for music, but someone has to buy the violin.</td></tr>
+    <tr><td><strong>Continuous and discontinuous</strong></td><td>Is change gradual, or does it come in stages?</td><td>Vocabulary grows a few words at a time. A tadpole turns into a frog.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Stability is about your place in line</h3>
+
+<p>Most people get calmer as they grow up. Even so, the calmest student in the class often stays among the calmest. That is stability, although everyone has changed. In a study in Dunedin, New Zealand, examiners described the behavior of about 1,000 three-year-olds. Researchers found 96% of them again at age 26. Confident children tended to become outgoing adults. The links were small to moderate, however, and many children changed a lot.</p>
+
+<h3>Nature and nurture are a team</h3>
+
+<p>The question is not which one wins. A child may be born with a genetic risk for anxiety, and family support may keep it from becoming a disorder. The influence also runs both ways: a cheerful baby gets more smiles, and more smiles make a cheerful baby.</p>
+
+<h2 id="shape"><span class="num">4</span>A Ramp or a Staircase?</h2>
+
+<p>In <span class="term">continuous</span> development, you get more of the same thing, like walking up a ramp. In <span class="term">discontinuous</span> development, each stage is a new kind of thing, like climbing stairs.</p>
+
+<figure class="half center">
+  <img src="../assets/img/u3-ramp-and-staircase.jpg" alt="Two children head for the same red door at the top of a hill. One walks up a smooth winding ramp. The other climbs a staircase of large blocks." loading="lazy">
+  <figcaption>Same door, two paths. Which child shows continuous development?</figcaption>
+</figure>
+
+<p>Stage theories are discontinuous. You will meet two of them in this unit: Piaget's stages of thinking (Topic 3.4) and Erikson's stages of social development (Topic 3.6). Vygotsky, Piaget's rival, did not use fixed stages.</p>
+
+<div class="box note">
+  <span class="label">It depends how closely you look</span>
+  <p>Learning to walk looks like steps: crawl, stand, walk. But babies wobble back and forth between them for weeks. How often you measure can decide whether growth looks sudden or smooth. Most psychologists today see both patterns.</p>
+</div>
+
+<h2 id="methods"><span class="num">5</span>How Do You Study a Lifetime?</h2>
+
+<p>You want to know how memory changes from age 20 to age 80. You have two main choices.</p>
+
+<figure>
+  <div class="figscroll svgf"><svg viewBox="0 0 800 470" role="img" aria-label="Two study designs. Cross-sectional: in 2027, a researcher tests three different people aged 10, 30, and 60. Longitudinal: a researcher tests the same person at age 10 in 2027, at age 30 in 2047, and at age 60 in 2077." font-family="APSans,Segoe UI,Arial,sans-serif"><text x="20" y="34" font-size="20" font-weight="700" fill="#0f5c5e" text-anchor="start">Cross-sectional: different people, one time</text><path d="M20 178H780" stroke="#0f5c5e" stroke-width="2"/><g fill="#0f5c5e"><circle cx="150" cy="125.5" r="10.5"/><path d="M139.5 177.0V151.0Q139.5 139.2 150 139.2Q160.5 139.2 160.5 151.0V177.0Z"/></g><g fill="#a35617"><circle cx="400" cy="90.7" r="17.7"/><path d="M382.3 177.0V133.3Q382.3 113.6 400 113.6Q417.7 113.6 417.7 133.3V177.0Z"/></g><g fill="#2f5d80"><circle cx="650" cy="94.0" r="17.0"/><path d="M633.0 177.0V135.0Q633.0 116.0 650 116.0Q667.0 116.0 667.0 135.0V177.0Z"/></g><text x="150" y="204" font-size="17" font-weight="700" fill="#243c50" text-anchor="middle">Age 10</text><text x="150" y="226" font-size="16" font-weight="400" fill="#5d6b78" text-anchor="middle">2027</text><text x="400" y="204" font-size="17" font-weight="700" fill="#243c50" text-anchor="middle">Age 30</text><text x="400" y="226" font-size="16" font-weight="400" fill="#5d6b78" text-anchor="middle">2027</text><text x="650" y="204" font-size="17" font-weight="700" fill="#243c50" text-anchor="middle">Age 60</text><text x="650" y="226" font-size="16" font-weight="400" fill="#5d6b78" text-anchor="middle">2027</text><text x="20" y="282" font-size="20" font-weight="700" fill="#a35617" text-anchor="start">Longitudinal: the same person, many times</text><path d="M20 416H780" stroke="#a35617" stroke-width="2"/><g fill="#a35617"><circle cx="150" cy="363.5" r="10.5"/><path d="M139.5 415.0V389.0Q139.5 377.2 150 377.2Q160.5 377.2 160.5 389.0V415.0Z"/></g><g fill="#a35617"><circle cx="400" cy="328.7" r="17.7"/><path d="M382.3 415.0V371.3Q382.3 351.6 400 351.6Q417.7 351.6 417.7 371.3V415.0Z"/></g><g fill="#a35617"><circle cx="650" cy="332.0" r="17.0"/><path d="M633.0 415.0V373.0Q633.0 354.0 650 354.0Q667.0 354.0 667.0 373.0V415.0Z"/></g><path d="M215 370H325m-10 -7l10 7l-10 7" fill="none" stroke="#6b7885" stroke-width="2.5"/><path d="M465 370H575m-10 -7l10 7l-10 7" fill="none" stroke="#6b7885" stroke-width="2.5"/><text x="150" y="442" font-size="17" font-weight="700" fill="#243c50" text-anchor="middle">Age 10</text><text x="150" y="464" font-size="16" font-weight="400" fill="#5d6b78" text-anchor="middle">2027</text><text x="400" y="442" font-size="17" font-weight="700" fill="#243c50" text-anchor="middle">Age 30</text><text x="400" y="464" font-size="16" font-weight="400" fill="#5d6b78" text-anchor="middle">2047</text><text x="650" y="442" font-size="17" font-weight="700" fill="#243c50" text-anchor="middle">Age 60</text><text x="650" y="464" font-size="16" font-weight="400" fill="#5d6b78" text-anchor="middle">2077</text></svg></div>
+  <figcaption>Color shows the person. Top row: three people. Bottom row: one person, three times.</figcaption>
+</figure>
+
+<div class="mcard">
+  <div class="head"><span class="name">Cross-sectional design</span><span class="tag">different people</span></div>
+  <div class="body"><dl><dt>How</dt><dd>Compare people of different ages at one point in time.</dd><dt>Strengths</dt><dd>Fast and cheap, and almost nobody drops out.</dd><dt>Weakness</dt><dd>The cohort effect. The groups differ in age, but they also grew up in different worlds.</dd><dt>Clue words</dt><dd>"this week," "three age groups," "at the same time"</dd></dl></div>
+</div>
+<div class="mcard">
+  <div class="head"><span class="name">Longitudinal design</span><span class="tag">same people</span></div>
+  <div class="body"><dl><dt>How</dt><dd>Test the same people again and again over a long period.</dd><dt>Strengths</dt><dd>Shows real change inside each person.</dd><dt>Weakness</dt><dd>Slow and expensive. Attrition: people move away, lose interest, or die. The results may also fit only that one generation.</dd><dt>Clue words</dt><dd>"the same group," "every two years," "followed for"</dd></dl></div>
+</div>
+
+<p>A <span class="term">cohort effect</span> is easy to miss. Suppose 75-year-olds score lower than 25-year-olds on a test today. Is that age? Or did many of them leave school earlier? A cross-sectional study often cannot tell you.</p>
+
+<div class="widget wexp" id="coh">
+  <h3>Two studies, one question <span class="tryit">Move the sliders</span></h3>
+  <p>Here you control the truth, and the researchers only see their data. Both teams ask: does this test score fall with age?</p>
+  <div class="ctrls">
+   <div class="ctrl"><label for="coA">True effect of aging: <span class="val" id="coAv"></span></label><input type="range" id="coA" min="0" max="6" step="1" value="0"></div>
+   <div class="ctrl"><label for="coC">Advantage of growing up later: <span class="val" id="coCv"></span></label><input type="range" id="coC" min="0" max="6" step="1" value="4"></div>
+  </div>
+  <div class="btnrow"><button type="button" id="coT" aria-pressed="false">Low scorers drop out: off</button></div>
+  <div class="figscroll svgf"><svg id="coS" viewBox="0 0 700 340" role="img" aria-label="Line graph with two lines: the cross-sectional result and the longitudinal result for ages 20 to 80" font-family="APSans,Segoe UI,Arial,sans-serif"></svg></div>
+  <p class="commentary" id="coM" aria-live="polite"></p>
+</div>
+
+<h2 id="graph"><span class="num">6</span>Graph Lab</h2>
+
+<p>Three graphs about studying change over time. For each one, ask first: same people, or different people?</p>
+
+<div class="widget glab" id="gVoc"></div>
+<div class="widget glab" id="gDes"></div>
+<div class="widget glab" id="gAtt"></div>
+
+<h2 id="mixups"><span class="num">7</span>Don't Mix These Up</h2>
+
+<div class="pair">
+  <div class="head">Cross-sectional vs. longitudinal</div>
+  <div class="cols">
+    <div class="col"><h4>Cross-sectional</h4><p><strong>Different</strong> people, one time.</p><p class="ex">Testing 8-, 12-, and 16-year-olds this week</p></div>
+    <div class="col"><h4>Longitudinal</h4><p>The <strong>same</strong> people, many times.</p><p class="ex">Testing one class every year until graduation</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> same people or different people? Ask this before anything else.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Cohort effect vs. attrition</div>
+  <div class="cols">
+    <div class="col"><h4>Cohort effect</h4><p>Groups differ because of their <strong>generation</strong>. The main risk in cross-sectional studies.</p><p class="ex">Grandparents are slower with a new app</p></div>
+    <div class="col"><h4>Attrition</h4><p>People <strong>leave</strong>. The main risk in longitudinal studies.</p><p class="ex">A third of the families moved away</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> did they grow up in different times, or did they disappear?</div>
+</div>
+
+<div class="pair">
+  <div class="head">Stability vs. continuous development</div>
+  <div class="cols">
+    <div class="col"><h4>Stability</h4><p>A trait <strong>stays about the same</strong>.</p><p class="ex">Still the funniest person in the room at 70</p></div>
+    <div class="col"><h4>Continuous development</h4><p>A trait <strong>does change</strong>, but gradually.</p><p class="ex">Getting a little taller every month</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> is there change at all? Continuous is a kind of change.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Discontinuous vs. change</div>
+  <div class="cols">
+    <div class="col"><h4>Discontinuous</h4><p>Describes the <strong>shape</strong> of the change: stages.</p><p class="ex">Moving from one of Piaget's stages to the next</p></div>
+    <div class="col"><h4>Change</h4><p>Says only that something is <strong>different</strong> now.</p><p class="ex">Your taste in music at 10 and at 16</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> does the question mention stages or a new kind of thinking?</div>
+</div>
+
+<h2 id="detective"><span class="num">8</span>Lifespan Sorter</h2>
+
+<p>Three rounds: the themes, the designs, and what went wrong.</p>
+
+<div class="widget" id="det">
+  <h3>Sort it out <span class="tryit">Try it</span></h3>
+  <div class="tabs" role="tablist"></div>
+  <p class="score" aria-live="polite">Score: <b id="detScore">0</b> / <span id="detTotal">0</span> answered</p>
+  <div id="detCases"></div>
+  <p class="done" id="detDone"></p>
+  <div class="btnrow"><button type="button" id="detReset">Start this round over</button></div>
+</div>
+
+<h2 id="quiz"><span class="num">9</span>Self-Check Quiz</h2>
+
+<p>Ten AP-style questions. Click an answer to see whether you were right and why. Your score stays on this screen only.</p>
+
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<h2 id="traps"><span class="num">10</span>AP Exam Traps</h2>
+
+<div class="box warn">
+  <span class="label">Watch for these</span>
+  <ul>
+  <li><strong>Quote the clue.</strong> When a question asks for the design, name it and copy the words that prove it: "the same group," "every two years," "this week."</li>
+  <li><strong>Do not swap the weaknesses.</strong> Cohort effect goes with cross-sectional. Attrition goes with longitudinal.</li>
+  <li><strong>Explain how the weakness misleads.</strong> Writing "cohort effect" alone may not earn the point. Say what else could cause the difference.</li>
+  <li><strong>Neither design is an experiment.</strong> Nobody can be randomly assigned to an age, so be careful with the word "causes."</li>
+  <li><strong>Nature <em>and</em> nurture.</strong> An answer that says it is only one of them is almost always wrong.</li>
+</ul>
+</div>
+
+<div class="box note">
+  <span class="label">Connections across the course</span>
+  <p><strong>Topic 1.1:</strong> heredity and environment is where nature and nurture began. <strong>Topic 2.8:</strong> the Flynn effect is a difference between generations. <strong>Topic 3.4:</strong> Piaget's stages are discontinuous. <strong>Topic 3.6:</strong> Erikson covers the whole lifespan, and attachment research asks about stability from infancy to adulthood.</p>
+</div>
+
+<div class="pagenav">
+  <a href="index.html"><span class="dir">Back to</span><span class="t">Unit 3 Resources</span></a>
+  <a href="physical-development.html"><span class="dir">Next &rarr;</span><span class="t">3.2 Physical Development</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 3: Development and Learning. Topic 3.1, aligned to the current Course and Exam Description.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = {
+ "reviewHint": "Review the sections above, then start the round over.",
+ "rounds": [
+  {
+   "tab": "Round 1: Which theme?",
+   "options": [
+    "Stability and change",
+    "Nature and nurture",
+    "Continuous and discontinuous"
+   ],
+   "cases": [
+    [
+     "Was the class clown in Grade 2 still the class clown in Grade 12?",
+     0,
+     "The question is whether a trait stayed the same."
+    ],
+    [
+     "Do children learn to share a little at a time, or does it arrive as a new stage?",
+     2,
+     "The question is about the shape of the change."
+    ],
+    [
+     "Is Mei good at chess because of her genes or because her grandfather taught her?",
+     1,
+     "Genes are nature. Teaching is nurture."
+    ],
+    [
+     "One researcher compares growing up to a ramp. Another compares it to a staircase.",
+     2,
+     "Ramp means continuous. Staircase means discontinuous."
+    ],
+    [
+     "Twins raised in different homes both become nurses.",
+     1,
+     "Twins raised apart are used to compare the influence of genes and environment."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 2: Which design?",
+   "options": [
+    "Cross-sectional",
+    "Longitudinal"
+   ],
+   "cases": [
+    [
+     "In March, Dr. Lin gives the same memory test to people aged 20, 40, and 60.",
+     0,
+     "Different people, tested at one time."
+    ],
+    [
+     "Since 1938, a Harvard study has followed the lives of the same men, and later their families.",
+     1,
+     "The same people, for decades."
+    ],
+    [
+     "Bob measures the vocabulary of 30 toddlers every month for a year.",
+     1,
+     "One year is short, but the same children are tested again and again."
+    ],
+    [
+     "A survey asks students in Grades 9, 10, 11, and 12 about sleep, all in one week.",
+     0,
+     "Four different groups at one time."
+    ],
+    [
+     "Researchers test children's reading at age 6 and test the same children again at age 16.",
+     1,
+     "Same children, two times."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 3: What went wrong?",
+   "options": [
+    "Cohort effect",
+    "Attrition"
+   ],
+   "cases": [
+    [
+     "By the final test, almost half of the families had moved away.",
+     1,
+     "Participants left the study."
+    ],
+    [
+     "The 70-year-olds type more slowly than the 20-year-olds, but few of them had computers at school.",
+     0,
+     "The gap may come from generation, not age."
+    ],
+    [
+     "In a study of health, the sickest people stopped coming to appointments. Average health went up.",
+     1,
+     "The people who left were different from those who stayed."
+    ],
+    [
+     "A survey finds that people over 65 prefer cash. A newspaper says that everyone will prefer cash when they get old.",
+     0,
+     "Older people grew up using cash. Today's teenagers did not."
+    ]
+   ]
+  }
+ ],
+ "quiz": [
+  [
+   "Which question would a developmental psychologist be most likely to ask?",
+   [
+    "How does the ability to plan change from childhood to old age?",
+    "Which brain chemical is released when a person is under sudden stress?",
+    "How do groups make decisions?",
+    "Which therapy works best for phobias?"
+   ],
+   0,
+   "Developmental psychology studies change and stability across the lifespan."
+  ],
+  [
+   "Jack was an anxious baby, an anxious child, and is now an anxious adult. This best illustrates:",
+   [
+    "discontinuous development",
+    "stability",
+    "attrition",
+    "a cohort effect"
+   ],
+   1,
+   "The trait has stayed about the same over time."
+  ],
+  [
+   "Dr. Ito believes that children suddenly begin to think in a new way at about age 7. This view of development is:",
+   [
+    "continuous",
+    "longitudinal",
+    "discontinuous",
+    "cross-sectional"
+   ],
+   2,
+   "A sudden, new kind of thinking suggests distinct stages."
+  ],
+  [
+   "A researcher tests 200 people aged 20, 200 aged 45, and 200 aged 70 during one week. Which design is this?",
+   [
+    "Cross-sectional",
+    "Longitudinal",
+    "Case study",
+    "Experiment"
+   ],
+   0,
+   "Different age groups are compared at one point in time."
+  ],
+  [
+   "Which is the biggest advantage of a longitudinal design?",
+   [
+    "It is quicker and cheaper than other designs.",
+    "It shows how the same individuals change.",
+    "It prevents participants from leaving the study.",
+    "It allows random assignment to age."
+   ],
+   1,
+   "The same people are measured again, so change within a person can be seen."
+  ],
+  [
+   "Adults who are 80 today score lower on a computer skills test than adults who are 30. Which explanation describes a cohort effect?",
+   [
+    "Reaction time and vision become weaker with age.",
+    "The 80-year-olds grew up before home computers.",
+    "Some 80-year-olds dropped out of the study.",
+    "The test was not reliable."
+   ],
+   1,
+   "The difference comes from when they grew up."
+  ],
+  [
+   "In a 20-year study, participants with lower incomes were more likely to stop answering. Which conclusion is most reasonable?",
+   [
+    "The final results may not represent the original group.",
+    "The study was cross-sectional, so nobody could leave it.",
+    "Low income was randomly assigned.",
+    "The results show a cohort effect."
+   ],
+   0,
+   "Attrition is a problem when those who leave differ from those who stay."
+  ],
+  [
+   "A child is born with a calm temperament, and her patient parents help her stay that way. This best illustrates:",
+   [
+    "nature only",
+    "nurture only",
+    "nature and nurture working together",
+    "discontinuous development"
+   ],
+   2,
+   "Temperament is biological, and parenting is part of the environment."
+  ],
+  [
+   "Which researcher should use a cross-sectional design?",
+   [
+    "One who has a month to compare the sleep of children, teens, and adults",
+    "One who wants to know whether shy children become shy adults",
+    "One who wants to see how one group of patients recovers over the next ten years",
+    "One who wants to track a single child's first 500 words"
+   ],
+   0,
+   "With little time and a question about age groups, a cross-sectional design fits."
+  ],
+  [
+   "A graph of height taken once a year shows smooth growth. A graph of the same child taken every day shows small jumps. This suggests that:",
+   [
+    "growth is discontinuous, and yearly measurements are always wrong",
+    "height is not affected by genes",
+    "how often we measure can change how development looks",
+    "cross-sectional studies are better"
+   ],
+   2,
+   "The same growth can look like a curve or like steps."
+  ]
+ ]
+};
+
+window.GRAPHS = [
+ {
+  "id": "gVoc",
+  "title": "Graph 1: Still learning words at 60",
+  "tag": "Read the data",
+  "intro": "Researchers tested the vocabulary of a very large number of American English speakers and estimated how many base words a typical person knows at two ages.",
+  "alt": "Line graph. A typical 20-year-old knows about 42,000 words. A typical 60-year-old knows about 48,200 words.",
+  "type": "line",
+  "x": {
+   "min": 10,
+   "max": 70,
+   "ticks": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70
+   ],
+   "label": "Age (years)"
+  },
+  "y": {
+   "min": 0,
+   "max": 60,
+   "ticks": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "label": "Words known (thousands)"
+  },
+  "series": [
+   {
+    "name": "Words known (thousands)",
+    "color": "c",
+    "dots": true,
+    "toggle": false,
+    "pts": [
+     [
+      20,
+      42
+     ],
+     [
+      60,
+      48.2
+     ]
+    ]
+   }
+  ],
+  "note": "Data: Brysbaert and colleagues (2016). The line only joins two estimates.",
+  "questions": [
+   [
+    "Different people were tested at each age. What kind of design is this?",
+    [
+     "Longitudinal",
+     "Cross-sectional",
+     "Experimental",
+     "Case study"
+    ],
+    1,
+    "The 60-year-olds are not the same people as the 20-year-olds."
+   ],
+   [
+    "Which statement goes beyond the data?",
+    [
+     "The typical 60-year-old knew more words than the typical 20-year-old.",
+     "Two age groups are plotted.",
+     "Vocabulary grows by exactly the same amount every year.",
+     "The estimate for age 60 is above 45,000 words."
+    ],
+    2,
+    "There are only two points. The straight line between them is a guess."
+   ]
+  ],
+  "calcs": [
+   {
+    "q": "How many more words does the typical 60-year-old know? Answer in words, not thousands.",
+    "ans": 6200,
+    "tol": 1,
+    "label": "Words",
+    "work": "48,200 - 42,000 = 6,200 words. Over 40 years, that is about one new word every two days."
+   }
+  ]
+ },
+ {
+  "id": "gDes",
+  "title": "Graph 2: One question, two answers",
+  "tag": "Read the data",
+  "intro": "Two teams study reasoning scores. Team 1 tests people of seven ages in one month. Team 2 follows one group from age 20 to age 80.",
+  "alt": "Line graph. Cross-sectional scores fall steadily from 100 at age 20 to 64 at age 80. Longitudinal scores stay near 100 until age 60 and then fall to 86 at age 80.",
+  "type": "line",
+  "x": {
+   "min": 20,
+   "max": 80,
+   "ticks": [
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "label": "Age (years)"
+  },
+  "y": {
+   "min": 50,
+   "max": 110,
+   "ticks": [
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110
+   ],
+   "label": "Reasoning score"
+  },
+  "series": [
+   {
+    "name": "Team 1: cross-sectional",
+    "color": "b",
+    "dots": true,
+    "pts": [
+     [
+      20,
+      100
+     ],
+     [
+      30,
+      97
+     ],
+     [
+      40,
+      91
+     ],
+     [
+      50,
+      85
+     ],
+     [
+      60,
+      78
+     ],
+     [
+      70,
+      71
+     ],
+     [
+      80,
+      64
+     ]
+    ]
+   },
+   {
+    "name": "Team 2: longitudinal",
+    "color": "a",
+    "dots": true,
+    "pts": [
+     [
+      20,
+      100
+     ],
+     [
+      30,
+      102
+     ],
+     [
+      40,
+      103
+     ],
+     [
+      50,
+      102
+     ],
+     [
+      60,
+      99
+     ],
+     [
+      70,
+      94
+     ],
+     [
+      80,
+      86
+     ]
+    ]
+   }
+  ],
+  "note": "Modeled data. The pattern is similar to findings in real studies of aging.",
+  "questions": [
+   [
+    "Which factor best explains why Team 1 found a much steeper decline?",
+    [
+     "Random assignment",
+     "A cohort effect: the older groups grew up with less schooling",
+     "The placebo effect",
+     "Team 1 tested the same people too many times"
+    ],
+    1,
+    "Team 1 compared generations, so it mixed up age with upbringing."
+   ],
+   [
+    "Team 2's result may look too good at age 80. Why?",
+    [
+     "The healthiest participants may be the ones who stayed.",
+     "The sample was too young.",
+     "Everyone was tested on the same day.",
+     "There was no age 20 group."
+    ],
+    0,
+    "This is attrition. If people in poor health leave first, the average of those who remain goes up."
+   ]
+  ]
+ },
+ {
+  "id": "gAtt",
+  "title": "Graph 3: The shrinking study",
+  "tag": "Read the data",
+  "intro": "A longitudinal study begins with 400 five-year-olds and tests them every three years.",
+  "alt": "Bar graph of participants remaining. Age 5: 400. Age 8: 372. Age 11: 340. Age 14: 296. Age 17: 240.",
+  "type": "bar",
+  "cats": [
+   "Age 5",
+   "Age 8",
+   "Age 11",
+   "Age 14",
+   "Age 17"
+  ],
+  "y": {
+   "min": 0,
+   "max": 400,
+   "ticks": [
+    0,
+    100,
+    200,
+    300,
+    400
+   ],
+   "label": "Participants remaining"
+  },
+  "series": [
+   {
+    "color": "d",
+    "vals": [
+     400,
+     372,
+     340,
+     296,
+     240
+    ]
+   }
+  ],
+  "note": "Modeled data.",
+  "questions": [
+   [
+    "What does the graph show?",
+    [
+     "A cohort effect",
+     "Attrition",
+     "Stability",
+     "Random sampling"
+    ],
+    1,
+    "Participants are leaving the study over time."
+   ],
+   [
+    "Why is this a problem even though 240 people remain?",
+    [
+     "240 is too few to calculate a mean.",
+     "Those who left may differ from those who stayed.",
+     "The study has become cross-sectional.",
+     "The children are now older."
+    ],
+    1,
+    "The remaining group may no longer represent the group that started."
+   ]
+  ],
+  "calcs": [
+   {
+    "q": "What percent of the original participants dropped out by age 17?",
+    "ans": 40,
+    "tol": 0.5,
+    "label": "Percent",
+    "work": "400 - 240 = 160 left. 160 / 400 = 0.40 = 40%"
+   }
+  ]
+ }
+];
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+<script>
+/* Graph Lab: data-driven charts with data questions and calculation checks.
+   Each page defines window.GRAPHS; nothing is saved or sent anywhere. */
+(function () {
+  var G = window.GRAPHS || [];
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { a: '#0f5c5e', b: '#a35617', c: '#2f5d80', d: '#9c2a2a', e: '#1b6b48', g: '#6b7885' };
+  var LET = ['A', 'B', 'C', 'D'];
+  function S(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function H(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    opts.querySelectorAll('button').forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  G.forEach(function (g) {
+    var box = document.getElementById(g.id);
+    if (!box) return;
+    var h = H('h3'); h.appendChild(document.createTextNode(g.title + ' '));
+    h.appendChild(H('span', 'tryit', g.tag || 'Read the data')); box.appendChild(h);
+    if (g.intro) { var ip = H('p', 'gintro'); ip.innerHTML = g.intro; box.appendChild(ip); }
+
+    var W = 760, HT = g.height || 420, L = 74, R = 26, T = 26, B = 66;
+    var PW = W - L - R, PH = HT - T - B;
+    var tg = H('div', 'gtoggles'); box.appendChild(tg);
+    var svg = S('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + HT, role: 'img' });
+    svg.setAttribute('aria-label', g.alt || g.title);
+    var sc = H('div', 'cscroll'); sc.appendChild(svg); box.appendChild(sc);
+
+    var y = g.y, ymin = y.min || 0;
+    function py(v) { return T + PH - (v - ymin) / (y.max - ymin) * PH; }
+    /* gridlines and y ticks */
+    y.ticks.forEach(function (t) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(t), y2: py(t), stroke: '#dfe4e8', 'stroke-width': 1 }));
+      svg.appendChild(S('text', { x: L - 10, y: py(t) + 4.5, 'text-anchor': 'end', 'class': 'tick' }, (y.fmt ? y.fmt(t) : t) + (y.suffix || '')));
+    });
+    var yl = S('text', { x: 20, y: T + PH / 2, 'text-anchor': 'middle', 'class': 'axlab', transform: 'rotate(-90 20 ' + (T + PH / 2) + ')' }, y.label);
+    svg.appendChild(yl);
+
+    var layers = {};
+    function layer(name) { var gg = S('g', {}); svg.appendChild(gg); layers[name] = gg; return gg; }
+
+    if (g.type === 'bar') {
+      var cats = g.cats, ns = g.series.length, band = PW / cats.length;
+      var bw = Math.min(70, band * 0.72 / ns);
+      cats.forEach(function (c, i) {
+        var cx = L + band * (i + 0.5);
+        var lines = String(c).split('\n');
+        lines.forEach(function (ln, k) {
+          svg.appendChild(S('text', { x: cx, y: T + PH + 22 + k * 16, 'text-anchor': 'middle', 'class': 'tick', style: 'fill:#243c50;font-weight:600' }, ln));
+        });
+      });
+      var vals = layer('vals'); vals.style.display = g.showValues ? '' : 'none';
+      g.series.forEach(function (s, si) {
+        var col = COL[s.color] || s.color;
+        s.vals.forEach(function (v, i) {
+          var x0 = L + band * (i + 0.5) - bw * ns / 2 + bw * si;
+          var r = S('rect', { x: x0 + 2, y: py(v), width: bw - 4, height: py(ymin) - py(v), fill: col, rx: 2 });
+          if (s.hatch) r.setAttribute('fill-opacity', '.55');
+          r.appendChild(S('title', {}, (s.name ? s.name + ', ' : '') + cats[i].replace('\n', ' ') + ': ' + v + (y.suffix || '')));
+          svg.insertBefore(r, vals);
+          vals.appendChild(S('text', { x: x0 + bw / 2, y: py(v) - 7, 'text-anchor': 'middle', 'class': 'vlab', style: 'fill:' + col }, v + (y.suffix || '')));
+        });
+      });
+      if (g.series.length > 1 || g.series[0].name) {
+        g.series.forEach(function (s) {
+          var lab = H('label'); var sw = H('span', 'sw blk'); sw.style.background = COL[s.color] || s.color;
+          if (s.hatch) sw.style.opacity = '.55';
+          lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); lab.style.cursor = 'default';
+          tg.appendChild(lab);
+        });
+      }
+      var vlab = H('label'); var vcb = H('input'); vcb.type = 'checkbox'; vcb.checked = !!g.showValues;
+      vcb.addEventListener('change', function () { vals.style.display = vcb.checked ? '' : 'none'; });
+      vlab.appendChild(vcb); vlab.appendChild(document.createTextNode('Show exact values')); tg.appendChild(vlab);
+    } else {
+      var x = g.x;
+      var px = function (v) { return L + (v - x.min) / (x.max - x.min) * PW; };
+      /* shaded bands (phases) */
+      if (g.bands) {
+        var bl = layer('bands');
+        g.bands.forEach(function (b, i) {
+          bl.appendChild(S('rect', { x: px(b.from), y: T, width: px(b.to) - px(b.from), height: PH, fill: i % 2 ? '#fdf1e6' : '#eef4f4', opacity: .9 }));
+          var lines = b.text.split('\n');
+          lines.forEach(function (ln, k) {
+            bl.appendChild(S('text', { x: (px(b.from) + px(b.to)) / 2, y: T + 16 + k * 14, 'text-anchor': 'middle', 'class': 'band', style: 'fill:' + (i % 2 ? '#8a4a13' : '#0c4749') }, ln));
+          });
+        });
+        bl.style.display = g.bandsHidden ? 'none' : '';
+        svg.insertBefore(bl, svg.firstChild);
+        if (g.bandsHidden) {
+          var blab = H('label'); var bcb = H('input'); bcb.type = 'checkbox';
+          bcb.addEventListener('change', function () { bl.style.display = bcb.checked ? '' : 'none'; });
+          blab.appendChild(bcb); blab.appendChild(document.createTextNode(g.bandsToggle || 'Show labels')); tg.appendChild(blab);
+        }
+      }
+      x.ticks.forEach(function (t) {
+        svg.appendChild(S('line', { x1: px(t), x2: px(t), y1: T + PH, y2: T + PH + 6, stroke: '#5d6b78' }));
+        svg.appendChild(S('text', { x: px(t), y: T + PH + 22, 'text-anchor': 'middle', 'class': 'tick' }, t));
+      });
+      (g.vlines || []).forEach(function (vl) {
+        svg.appendChild(S('line', { x1: px(vl.x), x2: px(vl.x), y1: T, y2: T + PH, stroke: '#a35617', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+        svg.appendChild(S('text', { x: px(vl.x) + 6, y: T + 14, 'text-anchor': 'start', 'class': 'note', style: 'fill:#a35617' }, vl.text));
+      });
+      g.series.forEach(function (s) {
+        var col = COL[s.color] || s.color;
+        var sg = S('g', {});
+        var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' ');
+        var path = S('path', { d: d, fill: 'none', stroke: col, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        if (s.dash) path.setAttribute('stroke-dasharray', '9 6');
+        path.appendChild(S('title', {}, s.name));
+        sg.appendChild(path);
+        if (s.dots) s.pts.forEach(function (p) {
+          var c = S('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.5, fill: col });
+          c.appendChild(S('title', {}, s.name + ': ' + (x.pre || '') + p[0] + ', ' + p[1] + (y.suffix || '')));
+          sg.appendChild(c);
+        });
+        (s.ticks || []).forEach(function (p) { /* reinforcement hash marks */
+          sg.appendChild(S('line', { x1: px(p[0]) - 6, y1: py(p[1]) + 6, x2: px(p[0]) + 6, y2: py(p[1]) - 6, stroke: col, 'stroke-width': 2.2 }));
+        });
+        if (s.label) {
+          sg.appendChild(S('text', { x: px(s.label[0]), y: py(s.label[1]), 'text-anchor': s.label[2] || 'start', 'class': 'vlab', style: 'fill:' + col + ';font-size:14px' }, s.label[3] || s.name));
+        }
+        svg.appendChild(sg);
+        if (s.toggle !== false) {
+          var lab = H('label'); var cb = H('input'); cb.type = 'checkbox'; cb.checked = !s.hidden;
+          sg.style.display = s.hidden ? 'none' : '';
+          cb.addEventListener('change', function () { sg.style.display = cb.checked ? '' : 'none'; });
+          var sw = H('span', 'sw' + (s.dash ? ' dash' : '')); sw.style.color = col;
+          lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); tg.appendChild(lab);
+        }
+      });
+      (g.notes || []).forEach(function (n) {
+        svg.appendChild(S('text', { x: px(n[0]), y: py(n[1]), 'text-anchor': n[3] || 'middle', 'class': 'note', style: 'fill:#243c50' }, n[2]));
+      });
+    }
+    (g.hlines || []).forEach(function (hl) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(hl.y), y2: py(hl.y), stroke: '#9c2a2a', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+      svg.appendChild(S('text', { x: L + PW - 4, y: py(hl.y) - 7, 'text-anchor': 'end', 'class': 'note', style: 'fill:#9c2a2a;paint-order:stroke;stroke:#fff;stroke-width:5px' }, hl.text));
+    });
+    /* axes */
+    svg.appendChild(S('line', { x1: L, x2: L + PW, y1: T + PH, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    svg.appendChild(S('line', { x1: L, x2: L, y1: T, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    if (g.x && g.x.label) svg.appendChild(S('text', { x: L + PW / 2, y: HT - 12, 'text-anchor': 'middle', 'class': 'axlab' }, g.x.label));
+    if (!tg.childNodes.length) tg.style.display = 'none';
+
+    if (g.note) box.appendChild(H('p', 'gnote', g.note));
+
+    /* optional data table */
+    if (g.table) {
+      var det = H('details', 'gtable'); var sm = H('summary', '', 'Show the data as a table'); det.appendChild(sm);
+      var tb = H('table'); var th = H('thead'); var tr = H('tr');
+      g.table[0].forEach(function (c) { tr.appendChild(H('th', '', c)); }); th.appendChild(tr); tb.appendChild(th);
+      var bd = H('tbody');
+      g.table.slice(1).forEach(function (row) { var r = H('tr'); row.forEach(function (c) { r.appendChild(H('td', '', String(c))); }); bd.appendChild(r); });
+      tb.appendChild(bd); det.appendChild(tb); box.appendChild(det);
+    }
+
+    /* data questions */
+    if (g.questions && g.questions.length) {
+      box.appendChild(H('p', 'gsub', 'What does the graph show?'));
+      g.questions.forEach(function (q, i) {
+        var d = H('div', 'case');
+        d.appendChild(H('span', 'cnum', 'Data question ' + (i + 1)));
+        var p = H('p', 'ctext'); p.textContent = q[0]; d.appendChild(p);
+        var opts = H('div', 'opts stack'); var fb = H('div', 'fb'); fb.setAttribute('aria-live', 'polite');
+        q[1].forEach(function (txt, j) {
+          var b = H('button'); b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            markChoice(opts, fb, j, q[2], j === q[2] ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+          });
+          opts.appendChild(b);
+        });
+        d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
+      });
+    }
+
+    /* calculations */
+    if (g.calcs && g.calcs.length) {
+      box.appendChild(H('p', 'gsub', 'Run the numbers'));
+      var cw = H('div', 'gcalc'); box.appendChild(cw);
+      g.calcs.forEach(function (c, i) {
+        var d = H('div', 'calc');
+        var p = H('p', 'cprompt'); p.innerHTML = c.q; d.appendChild(p);
+        var row = H('div', 'crow');
+        var f = H('div', 'field'); var lb = H('label', '', c.label || 'Your answer');
+        var inp = H('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        lb.htmlFor = inp.id = g.id + 'c' + i; f.appendChild(lb); f.appendChild(inp); row.appendChild(f);
+        var chk = H('button', 'primary', 'Check'); chk.type = 'button';
+        var sw = H('button', '', 'Show the work'); sw.type = 'button';
+        row.appendChild(chk); row.appendChild(sw); d.appendChild(row);
+        var msg = H('p', 'cmsg'); msg.setAttribute('aria-live', 'polite'); d.appendChild(msg);
+        var wk = H('div', 'worked'); wk.textContent = c.work; d.appendChild(wk);
+        function check() {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v)) { msg.className = 'cmsg bad'; msg.textContent = 'Enter a number first.'; return; }
+          var ok = Math.abs(v - c.ans) <= (c.tol === undefined ? 0.05 : c.tol);
+          inp.className = ok ? 'ok' : 'bad';
+          msg.className = 'cmsg ' + (ok ? 'ok' : 'bad');
+          msg.textContent = ok ? 'Correct. ' + (c.after || '') : 'Not yet. Check your setup and try again, or open the work.';
+        }
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        sw.addEventListener('click', function () {
+          var o = wk.classList.toggle('open'); sw.textContent = o ? 'Hide the work' : 'Show the work';
+        });
+        cw.appendChild(d);
+      });
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i);},svg=$('coS'),drop=false;
+function E(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;svg.appendChild(e);}
+function X(a){return 66+(a-20)/60*600;} function Y(v){return 24+(110-v)/90*250;}
+function line(f,c,dash){var d='';for(var a=20;a<=80;a+=10)d+=(a===20?'M':'L')+X(a)+' '+Y(f(a));var o={d:d,fill:'none',stroke:c,'stroke-width':4,'stroke-linecap':'round'};if(dash)o['stroke-dasharray']='2 9';E('path',o);if(!dash)for(a=20;a<=80;a+=10)E('circle',{cx:X(a),cy:Y(f(a)),r:5,fill:c});}
+function draw(){var A=+$('coA').value,C=+$('coC').value;svg.innerHTML='';
+ $('coAv').textContent=A?A+' points lost per decade':'none';$('coCv').textContent=C?C+' points per decade':'none';
+ [20,40,60,80,100].forEach(function(v){E('path',{d:'M66 '+Y(v)+'H666',stroke:'#dfe4e8'});E('text',{x:56,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:'#5d6b78'},v);});
+ for(var a=20;a<=80;a+=10)E('text',{x:X(a),y:298,'text-anchor':'middle','font-size':14,fill:'#5d6b78'},a);
+ E('text',{x:366,y:326,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#243c50'},'Age (years)');
+ E('text',{x:18,y:150,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#243c50',transform:'rotate(-90 18 150)'},'Average score');
+ var k=drop?1.5:0;
+ var cs=function(a){return 100-(A+C)*(a-20)/10;},lo=function(a){return 100-A*(a-20)/10+k*(a-20)/10;};
+ line(lo,'#0f5c5e');line(cs,'#a35617');
+ var y1=Y(lo(80)),y2=Y(cs(80));var near=y2-y1<26;
+ E('text',{x:660,y:Math.min(y1,Y(lo(69)))-12,'text-anchor':'end','font-size':16,'font-weight':700,fill:'#0c4749'},'Longitudinal');
+ E('text',{x:660,y:near?y2+26:y2+24,'text-anchor':'end','font-size':16,'font-weight':700,fill:'#8a4a13'},'Cross-sectional');
+ var m;
+ if(!A&&!C)m='Age does nothing here, and generations do not differ. Both studies are correct about aging'+(drop?', except that the longitudinal line now rises. That is attrition: the low scorers left.':'.');
+ else if(!C)m='There is no cohort effect, so the cross-sectional study shows the true decline.'+(drop?' The longitudinal study makes aging look better than it is, because low scorers dropped out.':' The longitudinal study agrees.');
+ else if(!A)m='Aging causes no decline at all, but the cross-sectional study "finds" one. It is comparing generations. That is a cohort effect.'+(drop?' Meanwhile, attrition makes the longitudinal line rise.':'');
+ else m='Aging really costs '+A+' points per decade. The cross-sectional study shows '+(A+C)+', because it adds the cohort effect to the effect of age.'+(drop?' Attrition hides part of the decline in the longitudinal study.':' The longitudinal study gets it right.');
+ $('coM').textContent=m;}
+$('coA').addEventListener('input',draw);$('coC').addEventListener('input',draw);
+$('coT').addEventListener('click',function(){drop=!drop;this.setAttribute('aria-pressed',drop);this.textContent='Low scorers drop out: '+(drop?'on':'off');draw();});
+draw();})();
+</script>
+
+</body>
+</html>
