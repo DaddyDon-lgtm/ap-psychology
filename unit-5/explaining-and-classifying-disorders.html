@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>5.3 Explaining and Classifying Psychological Disorders | AP Psychology</title>
+<style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+
+.wexp select{max-width:100%;font:inherit;font-size:17px;padding:6px}
+.svgf svg{display:block;width:100%;height:auto}
+.wexp .stage{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:34px;font-weight:700;background:var(--soft);border-radius:3px;padding:16px;margin:18px 0}
+.wexp .stage.small{font-size:19px;font-weight:500}
+.wexp textarea{width:100%;min-height:90px;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line-d);border-radius:3px;box-sizing:border-box}
+.wexp .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.wexp .chips span{padding:5px 11px;border-radius:3px;background:#e9edf0;font-size:16px}
+.wexp .chips .hit{background:var(--green-s);font-weight:700} .wexp .chips .bad{background:var(--red-s);font-weight:700}
+.wexp button[aria-pressed=true]{background:var(--accent);color:#fff}
+.wexp [hidden]{display:none!important}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){.figscroll img{min-width:620px;max-width:none} .svgf svg{min-width:620px} .wexp .figscroll svg{min-width:560px} .tscroll.many > table{min-width:520px!important}}
+#peB button{padding:7px 12px}
+
+/* phones: two-column tables wrap instead of scrolling; charts scroll so their labels stay readable */
+.cscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){ .tscroll > table{min-width:0} .cscroll svg.chart{min-width:600px} }
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.figscroll img{display:block;width:auto;max-width:100%;max-height:480px;height:auto;margin:0 auto}
+@media (max-width:600px){ .figscroll img{width:620px;max-width:none;max-height:none} .figscroll img.mid{width:500px;min-width:0} .figscroll img.fit{width:100%;min-width:0} }
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 5</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">5.3 Explaining and Classifying Disorders</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Explaining and Classifying Psychological Disorders</h1>
+    <p class="tag">Where is the line, who draws it, and what happens after?</p>
+    <p class="meta">AP Psychology &bull; Unit 5: Mental and Physical Health &bull; CED Topic 5.3</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <ul>
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#terms">Key Terms</a></li>
+    <li><a href="#line">Drawing the Line</a></li>
+    <li><a href="#labels">The Power of a Label</a></li>
+    <li><a href="#manuals">DSM and ICD</a></li>
+    <li><a href="#perspectives">Seven Perspectives</a></li>
+    <li><a href="#models">Two Models</a></li>
+    <li><a href="#graph">Graph Lab</a></li>
+    <li><a href="#mixups">Don't Mix These Up</a></li>
+    <li><a href="#detective">Perspective Sorter</a></li>
+    <li><a href="#quiz">Self-Check Quiz</a></li>
+    <li><a href="#traps">AP Exam Traps</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<h2 id="start"><span class="num">1</span>Start Here</h2>
+
+<p class="lede">Your uncle talks to his plants. Is that a disorder? Probably not. What if he talks to them for nine hours a day and has lost his job? This topic gives you the tools that professionals use to decide, seven perspectives on why disorders happen, and two models that put the pieces together. You will need all of it for Topics 5.4 and 5.5.</p>
+
+<ul class="eq">
+  <li>When does unusual behavior become a disorder?</li>
+  <li>What does a diagnosis give a person, and what can it cost?</li>
+  <li>Why do two people with the same stress end up in different places?</li>
+</ul>
+
+<div class="box note">
+  <span class="label">How to use this page</span>
+  <p>Read the key terms and sections, try the activity along the way, work through the <a href="#graph">Graph Lab</a>, try the <a href="#detective">Perspective Sorter</a>, and finish with the <a href="#quiz">Self-Check Quiz</a>. Nothing you click or type is recorded, saved, or sent anywhere.</p>
+</div>
+
+<h2 id="terms"><span class="num">2</span>Key Terms at a Glance</h2>
+
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:32%">Term</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Dysfunction</td><td>A level of difficulty that gets in the way of daily life.</td></tr>
+    <tr><td class="term">Distress</td><td>The person's own feeling of suffering.</td></tr>
+    <tr><td class="term">Deviation from the social norm</td><td>Behavior that is far from what a culture expects.</td></tr>
+    <tr><td class="term">Stigma</td><td>Negative beliefs about a group, such as people with a disorder.</td></tr>
+    <tr><td class="term">DSM</td><td>The <em>Diagnostic and Statistical Manual of Mental Disorders</em>, from the American Psychiatric Association.</td></tr>
+    <tr><td class="term">ICD</td><td>The <em>International Classification of Diseases</em>, from the World Health Organization. It includes mental disorders.</td></tr>
+    <tr><td class="term">Eclectic approach</td><td>Using more than one psychological perspective to diagnose and treat a client.</td></tr>
+    <tr><td class="term">Behavioral perspective</td><td>Disorders come from maladaptive learned associations.</td></tr>
+    <tr><td class="term">Psychodynamic perspective</td><td>Disorders come from unconscious thoughts and experiences, often from childhood.</td></tr>
+    <tr><td class="term">Humanistic perspective</td><td>Disorders come from a lack of social support and not being able to fulfill one's potential.</td></tr>
+    <tr><td class="term">Cognitive perspective</td><td>Disorders come from maladaptive thoughts, beliefs, attitudes, or emotions.</td></tr>
+    <tr><td class="term">Evolutionary perspective</td><td>Disorders come from behaviors and mental processes that reduce the likelihood of survival.</td></tr>
+    <tr><td class="term">Sociocultural perspective</td><td>Disorders come from maladaptive social and cultural relationships and dynamics.</td></tr>
+    <tr><td class="term">Biological perspective</td><td>Disorders come from physiological or genetic issues.</td></tr>
+    <tr><td class="term">Biopsychosocial model</td><td>Any psychological problem may involve biological, psychological, and sociocultural factors together.</td></tr>
+    <tr><td class="term">Diathesis-stress model</td><td>Disorders develop when a genetic vulnerability (diathesis) meets stressful life experiences (stress).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="line"><span class="num">3</span>Three Questions Before You Say "Disorder"</h2>
+
+<p>Professionals look at three factors.</p>
+
+<div class="tscroll many">
+<table>
+  <thead><tr><th>Factor</th><th>The question</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Level of dysfunction</strong></td><td>Does it get in the way of daily life?</td><td>She can no longer go to class.</td></tr>
+    <tr><td><strong>Perception of distress</strong></td><td>Does the person suffer?</td><td>He says that every morning feels like a nightmare.</td></tr>
+    <tr><td><strong>Deviation from the social norm</strong></td><td>Is it far from what this culture expects?</td><td>She has not left her room for five months.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>One factor alone is usually not enough. A man who dresses as a pirate every day is unusual. But if he is happy, pays his rent, and is kind to his neighbors, he does not have a disorder. He has a hat.</p>
+
+<p>Norms also differ between cultures, and they change over time. Until 1973, the American Psychiatric Association listed homosexuality as a disorder. Then it was removed. People had not changed. The norm and the evidence had.</p>
+
+<h2 id="labels"><span class="num">4</span>What a Diagnosis Gives and Takes</h2>
+
+<div class="split">
+  <div class="panel is-method"><h4>It can help</h4><p>A name for the problem. Access to treatment. A shared language for doctors. Relief: "I am not lazy. This is real, and other people have it too."</p></div>
+  <div class="panel is-tool"><h4>It can harm</h4><p>Stigma. Discrimination at school or work. People may explain everything you do with the label. You may start to believe that the label is all you are.</p></div>
+</div>
+
+<p>The result depends on the disorder, on the person, and on the society. Racism, sexism, and ageism can change who gets a diagnosis and which one. An older woman says that she forgets things and feels empty. Is she depressed, or does the doctor think, "She is just old"? That is ageism at work.</p>
+
+<figure>
+  <div class="figscroll svgf"><svg viewBox="0 0 800 214" role="img" aria-label="A loop. Label: he is dangerous. Others keep away. He feels alone and acts nervous. People say: see? And the label grows stronger." font-family="APSans,Segoe UI,Arial,sans-serif"><rect x="1" y="8" width="178" height="150" rx="8" fill="#fff" stroke="#9c2a2a" stroke-width="2.5"/><text x="90" y="42" font-size="18" font-weight="700" fill="#9c2a2a" text-anchor="middle">Label</text><text x="90" y="74" font-size="16.5" font-weight="400" fill="#243c50" text-anchor="middle">"He is</text><text x="90" y="97" font-size="16.5" font-weight="400" fill="#243c50" text-anchor="middle">strange."</text><path d="M184 83h13" stroke="#14293a" stroke-width="2.5"/><path d="M204 83l-10 -7v14z" fill="#14293a"/><rect x="208" y="8" width="178" height="150" rx="8" fill="#fff" stroke="#a35617" stroke-width="2.5"/><text x="297" y="42" font-size="18" font-weight="700" fill="#a35617" text-anchor="middle">Other people</text><text x="297" y="74" font-size="16.5" font-weight="400" fill="#243c50" text-anchor="middle">They keep</text><text x="297" y="97" font-size="16.5" font-weight="400" fill="#243c50" text-anchor="middle">away from him.</text><path d="M390 83h13" stroke="#14293a" stroke-width="2.5"/><path d="M411 83l-10 -7v14z" fill="#14293a"/><rect x="414" y="8" width="178" height="150" rx="8" fill="#fff" stroke="#2f5d80" stroke-width="2.5"/><text x="503" y="42" font-size="18" font-weight="700" fill="#2f5d80" text-anchor="middle">The person</text><text x="503" y="74" font-size="16.5" font-weight="400" fill="#243c50" text-anchor="middle">He feels alone</text><text x="503" y="97" font-size="16.5" font-weight="400" fill="#243c50" text-anchor="middle">and acts nervous.</text><path d="M596 83h13" stroke="#14293a" stroke-width="2.5"/><path d="M618 83l-10 -7v14z" fill="#14293a"/><rect x="620" y="8" width="178" height="150" rx="8" fill="#fff" stroke="#0f5c5e" stroke-width="2.5"/><text x="710" y="42" font-size="18" font-weight="700" fill="#0f5c5e" text-anchor="middle">The "proof"</text><text x="710" y="74" font-size="16.5" font-weight="400" fill="#243c50" text-anchor="middle">"You see? He</text><text x="710" y="97" font-size="16.5" font-weight="400" fill="#243c50" text-anchor="middle">IS strange."</text><path d="M710 160V188H90V172" fill="none" stroke="#14293a" stroke-width="2.5"/><path d="M90 162l-7 11h14z" fill="#14293a"/><text x="400" y="209" font-size="17" font-weight="700" fill="#243c50" text-anchor="middle">The label looks true, so it grows stronger</text></svg></div>
+  <figcaption>A label can help to create the behavior that it describes.</figcaption>
+</figure>
+
+<h2 id="manuals"><span class="num">5</span>Two Big Books</h2>
+
+<p>A diagnosis is not a guess, and it is not an online quiz. It requires <strong>specialized training</strong> and <strong>evidence-based diagnostic tools</strong>. Two classification systems are used around the world.</p>
+
+<div class="tscroll many">
+<table>
+  <thead><tr><th></th><th>DSM</th><th>ICD</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Full name</strong></td><td>Diagnostic and Statistical Manual of Mental Disorders</td><td>International Classification of Diseases</td></tr>
+    <tr><td><strong>From</strong></td><td>American Psychiatric Association (APA)</td><td>World Health Organization (WHO)</td></tr>
+    <tr><td><strong>Covers</strong></td><td>Mental disorders</td><td>All diseases, including mental disorders</td></tr>
+    <tr><td><strong>Now</strong></td><td>DSM-5-TR (2022)</td><td>ICD-11 (in use since 2022)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Both are <strong>updated regularly</strong>, because research and practice move on.</p>
+
+<div class="box note">
+  <span class="label">Two groups called APA</span>
+  <p>The American <strong>Psychiatric</strong> Association makes the DSM. The American <strong>Psychological</strong> Association makes the ethics rules for psychologists (Topic 5.5).</p>
+</div>
+
+<div class="box note">
+  <span class="label">If this is about you</span>
+  <p>Reading about a disorder does not mean that you have one. Only a trained professional can make a diagnosis. But if something here feels close to home, you do not have to handle it alone. Talk to an adult you trust, such as a school counselor, a relative, or me. In Taiwan you can also call <strong>1925</strong>, a free mental health line that is open 24 hours a day. In an emergency, call <strong>119</strong>.</p>
+</div>
+
+<h2 id="perspectives"><span class="num">6</span>One Problem, Seven Explanations</h2>
+
+<p>Meet Maya. She avoids parties, group work, and phone calls. Why? The answer depends on who you ask. Press a perspective.</p>
+
+<div class="widget wexp" id="per">
+  <h3>Why does Maya avoid people? <span class="tryit">Seven answers</span></h3>
+  <div class="btnrow" id="peB" style="flex-wrap:wrap"></div>
+  <div class="stage small" style="flex-direction:column;gap:8px" aria-live="polite"><div id="peN" style="font-size:25px;font-weight:700"></div><div id="peQ"></div></div>
+  <p class="commentary" id="peM"></p>
+</div>
+
+<div class="tscroll many">
+<table>
+  <thead><tr><th>Perspective</th><th>The cause is ...</th><th>What you might hear</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Behavioral</strong></td><td>maladaptive learned associations</td><td>"Every time I ride an elevator, I panic, so I take the stairs. Then I feel better."</td></tr>
+    <tr><td><strong>Psychodynamic</strong></td><td>the unconscious and childhood</td><td>"A fear from early childhood is still active, and she does not know it."</td></tr>
+    <tr><td><strong>Humanistic</strong></td><td>no support, potential blocked</td><td>"Nobody accepts him as he is, so he cannot become who he could be."</td></tr>
+    <tr><td><strong>Cognitive</strong></td><td>maladaptive thoughts and beliefs</td><td>"She thinks that one mistake proves she is worthless."</td></tr>
+    <tr><td><strong>Evolutionary</strong></td><td>behavior that lowers survival</td><td>"His fear keeps him from finding food, friends, or safety."</td></tr>
+    <tr><td><strong>Sociocultural</strong></td><td>harmful relationships and dynamics</td><td>"He faces discrimination at work and conflict at home."</td></tr>
+    <tr><td><strong>Biological</strong></td><td>body and genes</td><td>"Her mother and aunt had the same disorder."</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Most psychologists do not choose only one. They use an <span class="term">eclectic approach</span>, which means that they combine perspectives to fit the client. Think of a cook who uses more than one spice.</p>
+
+<h2 id="models"><span class="num">7</span>Putting the Causes Together</h2>
+
+<p>The <span class="term">biopsychosocial model</span> says that any psychological problem may involve a mix of biological, psychological, and sociocultural factors. Poor sleep, a harsh inner voice, and a lonely new school can work together.</p>
+
+<p>The <span class="term">diathesis-stress model</span> is more specific. It says that a disorder develops when a <strong>genetic vulnerability</strong> (the diathesis) meets <strong>stressful life experiences</strong> (the stress). You usually need both.</p>
+
+<figure class="half center">
+  <img src="../assets/img/u5-two-buckets.jpg" alt="Two people stand under the same rain cloud, and each holds a bucket. One bucket is overflowing. The other has room left." loading="lazy">
+  <figcaption>The same rain falls on both people. One bucket was already almost full.</figcaption>
+</figure>
+
+<div class="widget wexp" id="bk">
+  <h3>The bucket model <span class="tryit">Move the sliders</span></h3>
+  <div class="ctrls">
+    <div class="ctrl"><label for="bkD">Vulnerability (already in the bucket): <span class="val" id="bkDv"></span></label><input type="range" id="bkD" min="0" max="80" step="5" value="50"></div>
+    <div class="ctrl"><label for="bkS">Stress (rain): <span class="val" id="bkSv"></span></label><input type="range" id="bkS" min="0" max="80" step="5" value="30"></div>
+    <div class="ctrl"><label for="bkP">Support (a tap that lets water out): <span class="val" id="bkPv"></span></label><input type="range" id="bkP" min="0" max="40" step="5" value="0"></div>
+  </div>
+  <div style="max-width:300px;margin:14px auto"><svg viewBox="0 0 300 230" role="img" aria-label="A bucket that fills with water"><rect id="bkW1" x="52" width="196" fill="#8a5fa8"/><rect id="bkW2" x="52" width="196" fill="#5b9bc4"/><path id="bkO" d="M44 38q-14 60 -10 150M256 38q14 60 10 150" stroke="#5b9bc4" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M50 30V210H250V30" fill="none" stroke="#14293a" stroke-width="6" stroke-linejoin="round"/></svg></div>
+  <p class="commentary" id="bkM" aria-live="polite"></p>
+</div>
+
+<h2 id="graph"><span class="num">8</span>Graph Lab</h2>
+
+<p>This topic is paired with Skills 1.B, 2.D, and 4.B. Use the evidence to support, refute, or change a claim.</p>
+
+<div class="widget glab" id="gAge"></div>
+<div class="widget glab" id="gAmi"></div>
+<div class="widget glab" id="gDia"></div>
+
+<h2 id="mixups"><span class="num">9</span>Don't Mix These Up</h2>
+
+<div class="pair">
+  <div class="head">Dysfunction vs. distress</div>
+  <div class="cols">
+    <div class="col"><h4>Dysfunction</h4><p><strong>Life</strong> does not work.</p><p class="ex">Cannot keep a job</p></div>
+    <div class="col"><h4>Distress</h4><p>The <strong>person suffers</strong>.</p><p class="ex">"I feel awful every day"</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> one can be seen from outside, and the other is felt inside. A person can have one without the other.</div>
+</div>
+
+<div class="pair">
+  <div class="head">DSM vs. ICD</div>
+  <div class="cols">
+    <div class="col"><h4>DSM</h4><p>American Psychiatric Association. <strong>Mental disorders only</strong>.</p><p class="ex">DSM-5-TR</p></div>
+    <div class="col"><h4>ICD</h4><p>World Health Organization. <strong>All diseases</strong>.</p><p class="ex">ICD-11</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> I is for International.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Biopsychosocial vs. diathesis-stress</div>
+  <div class="cols">
+    <div class="col"><h4>Biopsychosocial</h4><p>A <strong>mix</strong> of biological, psychological, and sociocultural factors.</p><p class="ex">Genes, thoughts, and family</p></div>
+    <div class="col"><h4>Diathesis-stress</h4><p><strong>Vulnerability plus stress</strong>.</p><p class="ex">Family risk, then a job loss</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> is there a hidden risk that a stressful event "switches on"? Then it is diathesis-stress.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Behavioral vs. cognitive</div>
+  <div class="cols">
+    <div class="col"><h4>Behavioral</h4><p><strong>Learned</strong> associations.</p><p class="ex">A dog bit him, and now he runs</p></div>
+    <div class="col"><h4>Cognitive</h4><p><strong>Thoughts</strong> and beliefs.</p><p class="ex">"All dogs want to hurt me"</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> conditioning or thinking?</div>
+</div>
+
+<div class="pair">
+  <div class="head">Psychodynamic vs. humanistic</div>
+  <div class="cols">
+    <div class="col"><h4>Psychodynamic</h4><p><strong>Unconscious</strong>, childhood.</p><p class="ex">A forgotten early loss</p></div>
+    <div class="col"><h4>Humanistic</h4><p><strong>Support</strong> and potential.</p><p class="ex">Never accepted as she is</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> hidden past, or blocked growth?</div>
+</div>
+
+<div class="pair">
+  <div class="head">Eclectic approach vs. biopsychosocial model</div>
+  <div class="cols">
+    <div class="col"><h4>Eclectic approach</h4><p>What the <strong>psychologist does</strong>: uses several perspectives.</p><p class="ex">Uses cognitive and behavioral tools</p></div>
+    <div class="col"><h4>Biopsychosocial model</h4><p>Where the <strong>problem comes from</strong>: several kinds of factors.</p><p class="ex">Genes, thoughts, and poverty</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> is it about the method or about the causes?</div>
+</div>
+
+<h2 id="detective"><span class="num">10</span>Perspective Sorter</h2>
+
+<p>Four rounds: is it a disorder, which perspective, which model, and DSM or ICD.</p>
+
+<div class="widget" id="det">
+  <h3>Sort it out <span class="tryit">Try it</span></h3>
+  <div class="tabs" role="tablist"></div>
+  <p class="score" aria-live="polite">Score: <b id="detScore">0</b> / <span id="detTotal">0</span> answered</p>
+  <div id="detCases"></div>
+  <p class="done" id="detDone"></p>
+  <div class="btnrow"><button type="button" id="detReset">Start this round over</button></div>
+</div>
+
+<h2 id="quiz"><span class="num">11</span>Self-Check Quiz</h2>
+
+<p>Ten AP-style questions. Click an answer to see whether you were right and why. Your score stays on this screen only.</p>
+
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<h2 id="traps"><span class="num">12</span>AP Exam Traps</h2>
+
+<div class="box warn">
+  <span class="label">Watch for these</span>
+  <ul>
+  <li><strong>"Unusual" is not "disordered."</strong> Look for dysfunction and distress too.</li>
+  <li><strong>Two APAs.</strong> The Psychiatric one makes the DSM.</li>
+  <li><strong>In this course, the diathesis is genetic.</strong> Name the vulnerability <em>and</em> the stress in your answer. One without the other earns nothing.</li>
+  <li><strong>Humanistic does not mean "kind."</strong> Write "lack of social support" or "unable to fulfill potential."</li>
+  <li><strong>Do not diagnose.</strong> In an FRQ, apply the concept that you are asked about. Do not add a disorder that is not in the text.</li>
+  <li><strong>A diagnosis has benefits too.</strong> If a question asks for consequences, be ready to give one of each.</li>
+</ul>
+</div>
+
+<div class="box note">
+  <span class="label">Connections across the course</span>
+  <p><strong>Topic 1.1:</strong> twin studies and heredity. <strong>Topics 3.7 and 3.8:</strong> conditioning explains the behavioral perspective. <strong>Topic 4.4:</strong> psychodynamic and humanistic theories of personality. <strong>Topic 5.1:</strong> stress. <strong>Topic 5.4:</strong> each disorder has possible causes that match these perspectives. <strong>Topic 5.5:</strong> each perspective has its own treatment.</p>
+</div>
+
+<div class="pagenav">
+  <a href="positive-psychology.html"><span class="dir">&larr; Previous</span><span class="t">5.2 Positive Psychology</span></a>
+  <a href="index.html"><span class="dir">Back to</span><span class="t">Unit 5 Resources</span></a>
+  <a href="neurodevelopmental-disorders.html"><span class="dir">Next &rarr;</span><span class="t">5.4A Neurodevelopmental Disorders</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 5: Mental and Physical Health. Topic 5.3, aligned to the current Course and Exam Description.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = {
+ "reviewHint": "Review the sections above, then start the round over.",
+ "rounds": [
+  {
+   "tab": "Round 1: Three factors",
+   "options": [
+    "Dysfunction",
+    "Distress",
+    "Deviation from the norm"
+   ],
+   "cases": [
+    [
+     "Tom has missed so much work that he lost his job.",
+     0,
+     "Daily life is no longer working."
+    ],
+    [
+     "Ana tells her doctor, \"Nobody can see it, but I am in pain every day.\"",
+     1,
+     "This is her own perception of suffering."
+    ],
+    [
+     "In a town where everyone greets each other, a man barks at people.",
+     2,
+     "The behavior is far from what the culture expects."
+    ],
+    [
+     "Mei goes to school and gets good grades. At night she cries because the fear never stops.",
+     1,
+     "She functions well, but she suffers."
+    ],
+    [
+     "Bob no longer cooks, washes, or opens his mail.",
+     0,
+     "He cannot do the basic tasks of daily life."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 2: Perspectives",
+   "options": [
+    "Behavioral",
+    "Psychodynamic",
+    "Humanistic",
+    "Cognitive",
+    "Evolutionary",
+    "Sociocultural",
+    "Biological"
+   ],
+   "cases": [
+    [
+     "\"His brother and his grandfather have the same disorder.\"",
+     6,
+     "This points to genes."
+    ],
+    [
+     "\"She learned that avoiding crowds makes the fear go away.\"",
+     0,
+     "This is a learned association."
+    ],
+    [
+     "\"He believes that if he is not perfect, he is nothing.\"",
+     3,
+     "This is a maladaptive belief."
+    ],
+    [
+     "\"She keeps losing people without knowing why. It goes back to something she cannot remember.\"",
+     1,
+     "This is about the unconscious and childhood."
+    ],
+    [
+     "\"He has never had anyone who supports the person he wants to be.\"",
+     2,
+     "This is a lack of support and blocked potential."
+    ],
+    [
+     "\"The family fights every day, and at school he faces racism.\"",
+     5,
+     "These are maladaptive social relationships and dynamics."
+    ],
+    [
+     "\"Fear is useful. But hers is so strong that she does not leave home to buy food.\"",
+     4,
+     "The behavior reduces her chance of survival."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 3: Which idea?",
+   "options": [
+    "Eclectic approach",
+    "Biopsychosocial model",
+    "Diathesis-stress model"
+   ],
+   "cases": [
+    [
+     "A psychologist uses relaxation, new thinking habits, and medicine advice for one client.",
+     0,
+     "The psychologist combines perspectives."
+    ],
+    [
+     "Two sisters have the same family risk. Only the one who lost her home became ill.",
+     2,
+     "The risk was there, and stress was the trigger."
+    ],
+    [
+     "A report lists low serotonin, negative thoughts, and poverty as parts of one problem.",
+     1,
+     "It names biological, psychological, and sociocultural factors."
+    ],
+    [
+     "A soldier with a genetic vulnerability develops a disorder after a year of war.",
+     2,
+     "Vulnerability plus stress."
+    ],
+    [
+     "\"I do not belong to one school. I use what helps this client.\"",
+     0,
+     "This therapist uses more than one perspective."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 4: DSM or ICD?",
+   "options": [
+    "DSM",
+    "ICD",
+    "Both"
+   ],
+   "cases": [
+    [
+     "It is published by the World Health Organization.",
+     1,
+     "The ICD is international."
+    ],
+    [
+     "It is published by the American Psychiatric Association.",
+     0,
+     "The APA publishes the DSM."
+    ],
+    [
+     "It is updated when there is new research.",
+     2,
+     "Both systems are revised regularly."
+    ],
+    [
+     "It also has codes for a broken arm and the flu.",
+     1,
+     "The ICD covers all diseases."
+    ],
+    [
+     "It helps trained professionals to classify mental disorders.",
+     2,
+     "Both do this."
+    ]
+   ]
+  }
+ ],
+ "quiz": [
+  [
+   "Mr. Lee wears a winter coat in summer. He enjoys it, has many friends, and does well at work. Why is this probably not a disorder?",
+   [
+    "It is a deviation from the norm, but there is no distress or dysfunction.",
+    "It is legal.",
+    "He is not aware of it.",
+    "Clothes are never related to disorders."
+   ],
+   0,
+   "Unusual behavior alone is usually not enough."
+  ],
+  [
+   "Which statement shows the level of dysfunction?",
+   [
+    "\"I can no longer take care of my children.\"",
+    "\"I feel sad inside.\"",
+    "\"People say that I am unusual.\"",
+    "\"My cousin has the same thing.\""
+   ],
+   0,
+   "The problem gets in the way of daily life."
+  ],
+  [
+   "After her diagnosis, a student gets extra help at school, but some classmates stop inviting her. This shows that a diagnosis can have:",
+   [
+    "both positive and negative consequences",
+    "only positive consequences",
+    "only negative consequences",
+    "no social consequences"
+   ],
+   0,
+   "She gains support and also meets stigma."
+  ],
+  [
+   "Which organization publishes the DSM?",
+   [
+    "The American Psychiatric Association",
+    "The American Psychological Association",
+    "The World Health Organization",
+    "The United Nations"
+   ],
+   0,
+   "Look for the word Psychiatric."
+  ],
+  [
+   "Why are the DSM and the ICD updated regularly?",
+   [
+    "To respond to new research and changes in practice",
+    "To make every person fit a disorder",
+    "To replace specialized training",
+    "To remove all cultural differences"
+   ],
+   0,
+   "Classification follows the evidence."
+  ],
+  [
+   "A psychologist says, \"Dana's disorder comes from learned associations that hurt her.\" The psychologist uses the:",
+   [
+    "behavioral perspective",
+    "cognitive perspective",
+    "humanistic perspective",
+    "biological perspective"
+   ],
+   0,
+   "Learned associations are the key words of the behavioral perspective."
+  ],
+  [
+   "Which explanation is evolutionary?",
+   [
+    "The behavior makes survival less likely.",
+    "The behavior comes from a childhood conflict.",
+    "The behavior comes from irrational beliefs.",
+    "The behavior comes from a lack of acceptance."
+   ],
+   0,
+   "The evolutionary perspective asks how behavior and mental processes affect survival."
+  ],
+  [
+   "Identical twins both carry a risk for a disorder. Only Kim, who went through a very stressful year, develops it. Which model explains this best?",
+   [
+    "The diathesis-stress model",
+    "The psychodynamic model",
+    "The eclectic approach",
+    "The social norm model"
+   ],
+   0,
+   "The vulnerability was the same. The stress was different."
+  ],
+  [
+   "A therapist uses ideas from the cognitive, behavioral, and biological perspectives with the same client. This is:",
+   [
+    "an eclectic approach",
+    "a meta-analysis",
+    "the diathesis-stress model",
+    "a deviation from the norm"
+   ],
+   0,
+   "Most psychologists use more than one perspective."
+  ],
+  [
+   "Researchers want to study stigma. They plan to tell participants, falsely, that a real classmate has a severe disorder, and never correct it. What is the main ethical problem?",
+   [
+    "The deception could harm a real person, and there is no debriefing.",
+    "The sample is too small.",
+    "There is no operational definition.",
+    "The study is not longitudinal."
+   ],
+   0,
+   "Deception must be justified, and participants must be debriefed. Harm to others must be avoided."
+  ]
+ ]
+};
+
+window.GRAPHS = [
+ {
+  "id": "gAge",
+  "title": "Graph 1: When do disorders begin?",
+  "tag": "Real data",
+  "intro": "Researchers combined 192 studies with more than 700,000 people who had a mental disorder. The bars show how many had their first disorder before each age.",
+  "alt": "Bar graph. Before 14: 34.6 percent. Before 18: 48.4 percent. Before 25: 62.5 percent.",
+  "type": "bar",
+  "cats": [
+   "Before 14",
+   "Before 18",
+   "Before 25"
+  ],
+  "y": {
+   "min": 0,
+   "max": 100,
+   "ticks": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "label": "Disorder had started",
+   "suffix": "%"
+  },
+  "series": [
+   {
+    "color": "c",
+    "vals": [
+     34.6,
+     48.4,
+     62.5
+    ]
+   }
+  ],
+  "note": "Data: Solmi and colleagues (2022).",
+  "questions": [
+   [
+    "Which policy do these data support best?",
+    [
+     "Mental health support in schools",
+     "Mental health support only for retired people",
+     "No support before age 25",
+     "Support only in hospitals"
+    ],
+    0,
+    "Almost half of the people had their first disorder before age 18, so schools are a good place to help early."
+   ],
+   [
+    "A headline says, \"Half of all teenagers have a disorder.\" What is wrong?",
+    [
+     "The data describe people who have had a disorder, not all teenagers.",
+     "The number should be 62.5%.",
+     "The study included too many people.",
+     "Nothing is wrong."
+    ],
+    0,
+    "The 48.4% is a share of people with a disorder. Always ask: percent of whom?"
+   ]
+  ],
+  "calcs": [
+   {
+    "q": "What percent had their first disorder <strong>between 14 and 18</strong>?",
+    "ans": 13.8,
+    "tol": 0.1,
+    "label": "Percent",
+    "work": "48.4 - 34.6 = 13.8%"
+   }
+  ]
+ },
+ {
+  "id": "gAmi",
+  "title": "Graph 2: How common is it?",
+  "tag": "Real data",
+  "intro": "In a 2022 national survey in the United States, 23.1% of adults had some mental illness in the past year. The bars show three age groups.",
+  "alt": "Bar graph. Age 18 to 25: 36.2 percent. 26 to 49: 29.4 percent. 50 and older: 13.9 percent.",
+  "type": "bar",
+  "cats": [
+   "18 to 25",
+   "26 to 49",
+   "50 and older"
+  ],
+  "x": {
+   "label": "Age"
+  },
+  "y": {
+   "min": 0,
+   "max": 50,
+   "ticks": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "label": "Any mental illness",
+   "suffix": "%"
+  },
+  "series": [
+   {
+    "color": "b",
+    "vals": [
+     36.2,
+     29.4,
+     13.9
+    ]
+   }
+  ],
+  "note": "Data: National Survey on Drug Use and Health (2022), reported by the National Institute of Mental Health.",
+  "questions": [
+   [
+    "Which explanation fits the idea of changing norms and stigma?",
+    [
+     "Younger people may feel more free to report symptoms.",
+     "Older people cannot have disorders.",
+     "Age protects everyone.",
+     "Young people always invent symptoms."
+    ],
+    0,
+    "Self-report depends on what people are willing to say. Less stigma can mean more reports. Real differences are possible too."
+   ],
+   [
+    "What is the best reply to \"Mental illness is very rare\"?",
+    [
+     "The data refute it: more than one in five adults had one in a year.",
+     "The data support it.",
+     "The data cannot be used, because it is a survey.",
+     "Only people over 50 are affected."
+    ],
+    0,
+    "23.1% is almost one in four."
+   ]
+  ]
+ },
+ {
+  "id": "gDia",
+  "title": "Graph 3: Vulnerability meets stress",
+  "tag": "Modeled data",
+  "intro": "Researchers follow two groups of adults. One group has a high genetic risk for a disorder. The graph shows how many develop it at each level of stress.",
+  "alt": "Grouped bar graph. Low genetic risk: 2, 4, 7 percent as stress rises. High genetic risk: 4, 14, 33 percent.",
+  "type": "bar",
+  "cats": [
+   "Low stress",
+   "Medium stress",
+   "High stress"
+  ],
+  "y": {
+   "min": 0,
+   "max": 40,
+   "ticks": [
+    0,
+    10,
+    20,
+    30,
+    40
+   ],
+   "label": "Develop the disorder",
+   "suffix": "%"
+  },
+  "series": [
+   {
+    "name": "Low genetic risk",
+    "color": "a",
+    "vals": [
+     2,
+     4,
+     7
+    ]
+   },
+   {
+    "name": "High genetic risk",
+    "color": "d",
+    "vals": [
+     4,
+     14,
+     33
+    ]
+   }
+  ],
+  "note": "Modeled data, made up for practice.",
+  "questions": [
+   [
+    "Which model do these data support?",
+    [
+     "The diathesis-stress model",
+     "The humanistic perspective",
+     "The psychodynamic perspective",
+     "The DSM"
+    ],
+    0,
+    "The disorder is most common when both parts are present: vulnerability and stress."
+   ],
+   [
+    "What does the high-risk group look like when stress is low?",
+    [
+     "Few people develop the disorder.",
+     "Everyone develops the disorder.",
+     "More people develop it than at high stress.",
+     "Nobody develops it."
+    ],
+    0,
+    "Only 4% do. Genes alone are not a sentence."
+   ]
+  ]
+ }
+];
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+<script>
+/* Graph Lab: data-driven charts with data questions and calculation checks.
+   Each page defines window.GRAPHS; nothing is saved or sent anywhere. */
+(function () {
+  var G = window.GRAPHS || [];
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { a: '#0f5c5e', b: '#a35617', c: '#2f5d80', d: '#9c2a2a', e: '#1b6b48', g: '#6b7885' };
+  var LET = ['A', 'B', 'C', 'D'];
+  function S(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function H(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    opts.querySelectorAll('button').forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  G.forEach(function (g) {
+    var box = document.getElementById(g.id);
+    if (!box) return;
+    var h = H('h3'); h.appendChild(document.createTextNode(g.title + ' '));
+    h.appendChild(H('span', 'tryit', g.tag || 'Read the data')); box.appendChild(h);
+    if (g.intro) { var ip = H('p', 'gintro'); ip.innerHTML = g.intro; box.appendChild(ip); }
+
+    var W = 760, HT = g.height || 420, L = 74, R = 26, T = 26, B = 66;
+    var PW = W - L - R, PH = HT - T - B;
+    var tg = H('div', 'gtoggles'); box.appendChild(tg);
+    var svg = S('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + HT, role: 'img' });
+    svg.setAttribute('aria-label', g.alt || g.title);
+    var sc = H('div', 'cscroll'); sc.appendChild(svg); box.appendChild(sc);
+
+    var y = g.y, ymin = y.min || 0;
+    function py(v) { return T + PH - (v - ymin) / (y.max - ymin) * PH; }
+    /* gridlines and y ticks */
+    y.ticks.forEach(function (t) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(t), y2: py(t), stroke: '#dfe4e8', 'stroke-width': 1 }));
+      svg.appendChild(S('text', { x: L - 10, y: py(t) + 4.5, 'text-anchor': 'end', 'class': 'tick' }, (y.fmt ? y.fmt(t) : t) + (y.suffix || '')));
+    });
+    var yl = S('text', { x: 20, y: T + PH / 2, 'text-anchor': 'middle', 'class': 'axlab', transform: 'rotate(-90 20 ' + (T + PH / 2) + ')' }, y.label);
+    svg.appendChild(yl);
+
+    var layers = {};
+    function layer(name) { var gg = S('g', {}); svg.appendChild(gg); layers[name] = gg; return gg; }
+
+    if (g.type === 'bar') {
+      var cats = g.cats, ns = g.series.length, band = PW / cats.length;
+      var bw = Math.min(70, band * 0.72 / ns);
+      cats.forEach(function (c, i) {
+        var cx = L + band * (i + 0.5);
+        var lines = String(c).split('\n');
+        lines.forEach(function (ln, k) {
+          svg.appendChild(S('text', { x: cx, y: T + PH + 22 + k * 16, 'text-anchor': 'middle', 'class': 'tick', style: 'fill:#243c50;font-weight:600' }, ln));
+        });
+      });
+      var vals = layer('vals'); vals.style.display = g.showValues ? '' : 'none';
+      g.series.forEach(function (s, si) {
+        var col = COL[s.color] || s.color;
+        s.vals.forEach(function (v, i) {
+          var x0 = L + band * (i + 0.5) - bw * ns / 2 + bw * si;
+          var r = S('rect', { x: x0 + 2, y: py(v), width: bw - 4, height: py(ymin) - py(v), fill: col, rx: 2 });
+          if (s.hatch) r.setAttribute('fill-opacity', '.55');
+          r.appendChild(S('title', {}, (s.name ? s.name + ', ' : '') + cats[i].replace('\n', ' ') + ': ' + v + (y.suffix || '')));
+          svg.insertBefore(r, vals);
+          vals.appendChild(S('text', { x: x0 + bw / 2, y: py(v) - 7, 'text-anchor': 'middle', 'class': 'vlab', style: 'fill:' + col }, v + (y.suffix || '')));
+        });
+      });
+      if (g.series.length > 1 || g.series[0].name) {
+        g.series.forEach(function (s) {
+          var lab = H('label'); var sw = H('span', 'sw blk'); sw.style.background = COL[s.color] || s.color;
+          if (s.hatch) sw.style.opacity = '.55';
+          lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); lab.style.cursor = 'default';
+          tg.appendChild(lab);
+        });
+      }
+      var vlab = H('label'); var vcb = H('input'); vcb.type = 'checkbox'; vcb.checked = !!g.showValues;
+      vcb.addEventListener('change', function () { vals.style.display = vcb.checked ? '' : 'none'; });
+      vlab.appendChild(vcb); vlab.appendChild(document.createTextNode('Show exact values')); tg.appendChild(vlab);
+    } else {
+      var x = g.x;
+      var px = function (v) { return L + (v - x.min) / (x.max - x.min) * PW; };
+      /* shaded bands (phases) */
+      if (g.bands) {
+        var bl = layer('bands');
+        g.bands.forEach(function (b, i) {
+          bl.appendChild(S('rect', { x: px(b.from), y: T, width: px(b.to) - px(b.from), height: PH, fill: i % 2 ? '#fdf1e6' : '#eef4f4', opacity: .9 }));
+          var lines = b.text.split('\n');
+          lines.forEach(function (ln, k) {
+            bl.appendChild(S('text', { x: (px(b.from) + px(b.to)) / 2, y: T + 16 + k * 14, 'text-anchor': 'middle', 'class': 'band', style: 'fill:' + (i % 2 ? '#8a4a13' : '#0c4749') }, ln));
+          });
+        });
+        bl.style.display = g.bandsHidden ? 'none' : '';
+        svg.insertBefore(bl, svg.firstChild);
+        if (g.bandsHidden) {
+          var blab = H('label'); var bcb = H('input'); bcb.type = 'checkbox';
+          bcb.addEventListener('change', function () { bl.style.display = bcb.checked ? '' : 'none'; });
+          blab.appendChild(bcb); blab.appendChild(document.createTextNode(g.bandsToggle || 'Show labels')); tg.appendChild(blab);
+        }
+      }
+      x.ticks.forEach(function (t) {
+        svg.appendChild(S('line', { x1: px(t), x2: px(t), y1: T + PH, y2: T + PH + 6, stroke: '#5d6b78' }));
+        svg.appendChild(S('text', { x: px(t), y: T + PH + 22, 'text-anchor': 'middle', 'class': 'tick' }, t));
+      });
+      (g.vlines || []).forEach(function (vl) {
+        svg.appendChild(S('line', { x1: px(vl.x), x2: px(vl.x), y1: T, y2: T + PH, stroke: '#a35617', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+        svg.appendChild(S('text', { x: px(vl.x) + 6, y: T + 14, 'text-anchor': 'start', 'class': 'note', style: 'fill:#a35617' }, vl.text));
+      });
+      g.series.forEach(function (s) {
+        var col = COL[s.color] || s.color;
+        var sg = S('g', {});
+        var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' ');
+        var path = S('path', { d: d, fill: 'none', stroke: col, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        if (s.dash) path.setAttribute('stroke-dasharray', '9 6');
+        path.appendChild(S('title', {}, s.name));
+        sg.appendChild(path);
+        if (s.dots) s.pts.forEach(function (p) {
+          var c = S('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.5, fill: col });
+          c.appendChild(S('title', {}, s.name + ': ' + (x.pre || '') + p[0] + ', ' + p[1] + (y.suffix || '')));
+          sg.appendChild(c);
+        });
+        (s.ticks || []).forEach(function (p) { /* reinforcement hash marks */
+          sg.appendChild(S('line', { x1: px(p[0]) - 6, y1: py(p[1]) + 6, x2: px(p[0]) + 6, y2: py(p[1]) - 6, stroke: col, 'stroke-width': 2.2 }));
+        });
+        if (s.label) {
+          sg.appendChild(S('text', { x: px(s.label[0]), y: py(s.label[1]), 'text-anchor': s.label[2] || 'start', 'class': 'vlab', style: 'fill:' + col + ';font-size:14px' }, s.label[3] || s.name));
+        }
+        svg.appendChild(sg);
+        if (s.toggle !== false) {
+          var lab = H('label'); var cb = H('input'); cb.type = 'checkbox'; cb.checked = !s.hidden;
+          sg.style.display = s.hidden ? 'none' : '';
+          cb.addEventListener('change', function () { sg.style.display = cb.checked ? '' : 'none'; });
+          var sw = H('span', 'sw' + (s.dash ? ' dash' : '')); sw.style.color = col;
+          lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); tg.appendChild(lab);
+        }
+      });
+      (g.notes || []).forEach(function (n) {
+        svg.appendChild(S('text', { x: px(n[0]), y: py(n[1]), 'text-anchor': n[3] || 'middle', 'class': 'note', style: 'fill:#243c50' }, n[2]));
+      });
+    }
+    (g.hlines || []).forEach(function (hl) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(hl.y), y2: py(hl.y), stroke: '#9c2a2a', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+      svg.appendChild(S('text', { x: L + PW - 4, y: py(hl.y) - 7, 'text-anchor': 'end', 'class': 'note', style: 'fill:#9c2a2a;paint-order:stroke;stroke:#fff;stroke-width:5px' }, hl.text));
+    });
+    /* axes */
+    svg.appendChild(S('line', { x1: L, x2: L + PW, y1: T + PH, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    svg.appendChild(S('line', { x1: L, x2: L, y1: T, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    if (g.x && g.x.label) svg.appendChild(S('text', { x: L + PW / 2, y: HT - 12, 'text-anchor': 'middle', 'class': 'axlab' }, g.x.label));
+    if (!tg.childNodes.length) tg.style.display = 'none';
+
+    if (g.note) box.appendChild(H('p', 'gnote', g.note));
+
+    /* optional data table */
+    if (g.table) {
+      var det = H('details', 'gtable'); var sm = H('summary', '', 'Show the data as a table'); det.appendChild(sm);
+      var tb = H('table'); var th = H('thead'); var tr = H('tr');
+      g.table[0].forEach(function (c) { tr.appendChild(H('th', '', c)); }); th.appendChild(tr); tb.appendChild(th);
+      var bd = H('tbody');
+      g.table.slice(1).forEach(function (row) { var r = H('tr'); row.forEach(function (c) { r.appendChild(H('td', '', String(c))); }); bd.appendChild(r); });
+      tb.appendChild(bd); det.appendChild(tb); box.appendChild(det);
+    }
+
+    /* data questions */
+    if (g.questions && g.questions.length) {
+      box.appendChild(H('p', 'gsub', 'What does the graph show?'));
+      g.questions.forEach(function (q, i) {
+        var d = H('div', 'case');
+        d.appendChild(H('span', 'cnum', 'Data question ' + (i + 1)));
+        var p = H('p', 'ctext'); p.textContent = q[0]; d.appendChild(p);
+        var opts = H('div', 'opts stack'); var fb = H('div', 'fb'); fb.setAttribute('aria-live', 'polite');
+        q[1].forEach(function (txt, j) {
+          var b = H('button'); b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            markChoice(opts, fb, j, q[2], j === q[2] ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+          });
+          opts.appendChild(b);
+        });
+        d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
+      });
+    }
+
+    /* calculations */
+    if (g.calcs && g.calcs.length) {
+      box.appendChild(H('p', 'gsub', 'Run the numbers'));
+      var cw = H('div', 'gcalc'); box.appendChild(cw);
+      g.calcs.forEach(function (c, i) {
+        var d = H('div', 'calc');
+        var p = H('p', 'cprompt'); p.innerHTML = c.q; d.appendChild(p);
+        var row = H('div', 'crow');
+        var f = H('div', 'field'); var lb = H('label', '', c.label || 'Your answer');
+        var inp = H('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        lb.htmlFor = inp.id = g.id + 'c' + i; f.appendChild(lb); f.appendChild(inp); row.appendChild(f);
+        var chk = H('button', 'primary', 'Check'); chk.type = 'button';
+        var sw = H('button', '', 'Show the work'); sw.type = 'button';
+        row.appendChild(chk); row.appendChild(sw); d.appendChild(row);
+        var msg = H('p', 'cmsg'); msg.setAttribute('aria-live', 'polite'); d.appendChild(msg);
+        var wk = H('div', 'worked'); wk.textContent = c.work; d.appendChild(wk);
+        function check() {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v)) { msg.className = 'cmsg bad'; msg.textContent = 'Enter a number first.'; return; }
+          var ok = Math.abs(v - c.ans) <= (c.tol === undefined ? 0.05 : c.tol);
+          inp.className = ok ? 'ok' : 'bad';
+          msg.className = 'cmsg ' + (ok ? 'ok' : 'bad');
+          msg.textContent = ok ? 'Correct. ' + (c.after || '') : 'Not yet. Check your setup and try again, or open the work.';
+        }
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        sw.addEventListener('click', function () {
+          var o = wk.classList.toggle('open'); sw.textContent = o ? 'Hide the work' : 'Show the work';
+        });
+        cw.appendChild(d);
+      });
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var P=[['Behavioral','Classmates once laughed at her speech. Now crowds and shame are linked. Staying home brings relief, so she stays home again.','Key words: learned associations.'],
+['Psychodynamic','An early experience of rejection, which she does not remember, still shapes her fear.','Key words: unconscious, childhood.'],
+['Humanistic','She feels accepted only when she is perfect. Without real support, she cannot become herself.','Key words: social support, potential.'],
+['Cognitive','She thinks, "If I say one wrong word, everyone will hate me."','Key words: maladaptive thoughts and beliefs.'],
+['Evolutionary','People need groups to survive. Her avoidance cuts her off from help and protection.','Key words: reduces the likelihood of survival.'],
+['Sociocultural','She is new in the country, other students mock her accent, and her parents argue at home.','Key words: social and cultural relationships and dynamics.'],
+['Biological','Her father is very anxious too, and her nervous system reacts strongly to small threats.','Key words: physiological, genetic.']];
+function sh(i){[].forEach.call($('peB').children,function(b,k){b.setAttribute('aria-pressed',k===i);});$('peN').textContent=P[i][0];$('peQ').textContent=P[i][1];$('peM').textContent=P[i][2];}
+P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent=p[0];b.addEventListener('click',function(){sh(i);});$('peB').appendChild(b);});sh(0);
+function bk(){var d=+$('bkD').value,s=+$('bkS').value,p=+$('bkP').value,t=Math.max(0,d+s-p),f=Math.min(100,t),k=1.8;
+$('bkDv').textContent=d;$('bkSv').textContent=s;$('bkPv').textContent=p;
+var hd=Math.min(d,f)*k,ht=f*k;$('bkW1').setAttribute('y',207-hd);$('bkW1').setAttribute('height',hd);$('bkW2').setAttribute('y',207-ht);$('bkW2').setAttribute('height',Math.max(0,ht-hd));$('bkO').style.display=t>100?'':'none';
+$('bkM').textContent=t>100?'The bucket overflows. In the model, this is the point where a disorder develops. Try more support, or less stress.':t>80?'Almost full. One more hard week could be enough.':d>=60?'High vulnerability, but no disorder. Risk is not destiny.':'There is room left. This person can take more rain than others.';}
+['bkD','bkS','bkP'].forEach(function(i){$(i).addEventListener('input',bk);});bk();
+})();
+</script>
+
+</body>
+</html>
