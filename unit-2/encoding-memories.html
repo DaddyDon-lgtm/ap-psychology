@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>2.4 Encoding Memories | AP Psychology</title>
+<style>@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSerif';src:url('../assets/fonts/source-serif-4-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'APSans';src:url('../assets/fonts/source-sans-3-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+/* ---------------------------------------------------------------- base */
+:root{
+  --ink:#14293a; --ink-soft:#243c50; --accent:#0f5c5e; --accent-d:#0c4749;
+  --accent2:#a35617; --accent2-d:#8a4a13;
+  --soft:#eef4f4; --soft2:#fdf1e6;
+  --green:#1b6b48; --green-s:#edf5f0; --red:#9c2a2a; --red-s:#faeeee;
+  --line:#dfe4e8; --line-d:#c4ced6; --muted:#5d6b78; --faint:#6b7885; --bg:#fbfbf9; --surface:#ffffff;
+  --blue:#2f5d80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.72;
+     color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:740px;margin:0 auto;padding:0 24px 80px}
+
+/* ---------------------------------------------------------------- chrome */
+.crumbs{background:var(--surface);border-bottom:1px solid var(--line);font-size:14px}
+.crumbs .inner,.crumbs .wrap{max-width:740px;margin:0 auto;padding:12px 24px}
+.crumbs a{color:var(--accent);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .sep{color:var(--line-d);margin:0 9px}
+.crumbs .here{color:var(--muted)}
+
+header.top,.masthead{background:var(--surface);border-bottom:1px solid var(--line);
+     padding:44px 24px 38px;color:var(--ink)}
+header.top .inner,.masthead .wrap{max-width:740px;margin:0 auto;padding-bottom:0}
+header.top .kicker,header.top .meta,.masthead .course{font-size:12px;letter-spacing:.16em;
+     text-transform:uppercase;color:var(--accent2);font-weight:700;margin:0 0 14px;opacity:1}
+header.top h1,.masthead h1{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:42px;line-height:1.14;
+     margin:0;letter-spacing:-.015em;color:var(--ink)}
+header.top p.tag,header.top .sub,.masthead p.tag{margin:14px 0 0;font-size:19px;
+     color:var(--muted);line-height:1.55;opacity:1}
+header.top .meta{margin:18px 0 0;letter-spacing:.1em;color:var(--muted);font-size:11.5px}
+.masthead a{color:var(--accent)}
+
+/* Deliberately not sticky: this direction reads as a document, the breadcrumb
+   already says where you are, and a wrapped two-row bar would cover anchored
+   headings as you jump between sections. */
+nav.jump{background:var(--surface);border-bottom:1px solid var(--line)}
+nav.jump ul{max-width:940px;margin:0 auto;padding:0 24px;list-style:none;display:flex;flex-wrap:wrap;
+     gap:0 22px}
+nav.jump a{display:block;padding:13px 0;font-size:14.5px;color:var(--muted);text-decoration:none;
+     border-bottom:2px solid transparent;font-weight:600}
+nav.jump a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+main{padding:8px 0 0}
+
+/* ---------------------------------------------------------------- type */
+h2{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);margin:54px 0 14px;
+   letter-spacing:-.01em;line-height:1.24;scroll-margin-top:24px}
+h2 .num{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;display:inline-block;font-size:12px;font-weight:700;
+   letter-spacing:.14em;color:var(--accent2);vertical-align:.42em;margin-right:12px}
+h3{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--ink)}
+h4{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:18.5px;font-weight:600;margin:24px 0 7px;color:var(--ink)}
+p{margin:16px 0}
+ul,ol{margin:16px 0;padding-left:26px}
+li{margin:6px 0}
+.lede{font-size:19.5px;color:var(--muted);margin:22px 0 4px;line-height:1.6}
+code{background:var(--soft);padding:1px 6px;border-radius:3px;
+     font-family:Consolas,Monaco,monospace;font-size:.9em}
+em{font-style:italic}
+
+/* ---------------------------------------------------------------- boxes */
+.box,.note{border-radius:3px;padding:20px 24px;margin:28px 0;border-left:3px solid var(--accent2);
+     background:var(--soft2)}
+.box p:first-child,.note p:first-child{margin-top:0}
+.box p:last-child,.note p:last-child{margin-bottom:0}
+.box p,.note p{font-size:17.5px}
+.box .label,.note .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;
+     text-transform:uppercase;color:var(--accent2);margin-bottom:9px}
+.box.key{background:var(--soft2);border-color:var(--accent2)}
+.box.key .label{color:var(--accent2)}
+.box.note{background:var(--soft);border-color:var(--accent)}
+.box.note .label{color:var(--accent)}
+.box.good{background:var(--green-s);border-color:var(--green)}
+.box.good .label{color:var(--green)}
+.box.warn{background:var(--red-s);border-color:var(--red)}
+.box.warn .label{color:var(--red)}
+.pending{background:var(--surface);border:1px dashed var(--line-d);border-radius:3px;
+     padding:30px 20px;text-align:center;color:var(--muted);margin:28px 0}
+.pending strong{display:block;color:var(--ink);margin-bottom:4px;font-size:17px}
+
+/* ---------------------------------------------------------------- table */
+table{border-collapse:collapse;width:100%;margin:30px 0;font-size:17px}
+th,td{border:0;border-bottom:1px solid var(--line);padding:14px 10px 14px 0;
+      text-align:left;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+thead th{border-bottom:2px solid var(--ink);font-size:12.5px;letter-spacing:.09em;
+      text-transform:uppercase;color:var(--muted);font-weight:700;padding-bottom:10px}
+tbody tr:last-child td{border-bottom:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+      color:var(--muted);font-weight:700;padding-bottom:12px}
+td.center,th.center{text-align:center}
+.term{font-weight:700;color:var(--accent)}
+
+/* ---------------------------------------------------------------- cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;
+      background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      margin:26px 0}
+.grid .card{display:block;background:var(--surface);padding:24px 26px;text-decoration:none;
+      color:inherit;transition:background .15s}
+a.grid > .card:hover,.grid a.card:hover{background:#f6f9f9}
+.grid .card .kicker{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin:0 0 8px}
+.grid .card .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;margin:0 0 8px;line-height:1.25}
+.grid .card .desc{font-size:16px;color:var(--muted);margin:0;line-height:1.55}
+/* A unit with nothing in it yet is muted by colour, not by opacity: fading the
+   whole tile would grey out its background and checkerboard the grid. */
+.grid .card.empty .kicker{color:var(--faint)}
+.grid .card.empty .title{color:var(--muted);font-weight:700}
+.grid .card.empty .desc{color:var(--faint)}
+
+.resource{display:flex;justify-content:space-between;align-items:center;gap:20px;
+      border:0;border-bottom:1px solid var(--line);padding:22px 0;margin:0;
+      text-decoration:none;color:inherit}
+.resource:first-of-type{border-top:1px solid var(--line)}
+a.resource:hover .title{color:var(--accent)}
+.resource .title{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;font-size:20px;margin:0 0 3px;
+      transition:color .12s}
+.resource .desc{font-size:16px;color:var(--muted);margin:0}
+.resource .go{color:var(--accent);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* ---------------------------------------------------------------- widget */
+.widget{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+        padding:26px 28px;margin:34px 0}
+.widget > h3{margin-top:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.widget .tryit{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;
+        text-transform:uppercase;color:var(--accent2);background:none;padding:0}
+.widget svg{display:block;width:100%;height:auto;max-width:100%;touch-action:none}
+svg,canvas{display:block;max-width:100%}
+
+.ctrls{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0 4px;align-items:flex-end}
+.ctrl{flex:1 1 220px;min-width:200px}
+.ctrl label{display:block;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--muted);margin-bottom:10px}
+.ctrl .val{color:var(--accent);font-size:15px;letter-spacing:0}
+input[type=range]{width:100%;accent-color:var(--accent);height:26px;cursor:pointer}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+button{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;border-radius:3px;
+       padding:10px 18px;border:1px solid var(--accent);background:var(--surface);
+       color:var(--accent);transition:background .12s,color .12s}
+button:hover{background:var(--accent);color:#fff}
+button.primary{background:var(--accent);color:#fff}
+button.primary:hover{background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible,
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.readouts{display:flex;flex-wrap:wrap;gap:34px;margin:30px 0 0}
+.ro{flex:0 1 auto;min-width:110px}
+.ro .k{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;
+       text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+.ro.hl .v{color:var(--green)}
+.commentary{margin:20px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line-d);
+       font-size:16.5px;color:var(--ink-soft)}
+.toggle-line{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15.5px}
+.toggle-line input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
+.field{display:inline-flex;flex-direction:column;gap:5px;margin:0 14px 12px 0}
+.field label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.field input{font-family:inherit;font-size:17px;padding:8px 10px;width:110px;
+       border:1px solid var(--line-d);border-radius:3px;background:var(--surface);color:var(--ink)}
+.field input.ok{border-color:var(--green);background:var(--green-s)}
+.field input.bad{border-color:var(--accent2);background:var(--soft2)}
+.worked{display:none;margin:18px 0 0;padding:16px 18px;background:#f7f9f9;border-radius:3px;
+       font-family:Consolas,Monaco,monospace;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.worked.open{display:block}
+.dataset{font-family:APSerif,Georgia,'Times New Roman',serif;font-size:25px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+       background:#f7f9f9;border-radius:3px;padding:15px 18px;margin:8px 0 18px;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------------------------------------------------------- practice */
+.q-item{border:0;border-top:1px solid var(--line);border-radius:0;background:none;
+        margin:0;padding:26px 0}
+.q-item .qnum{display:inline-block;background:none;color:var(--accent2);font-size:11.5px;
+        font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:0;margin-bottom:10px}
+.q-item .stem{margin:6px 0 12px}
+.q-item .ask{font-weight:600;margin:12px 0}
+.q-item ol.choices{list-style:upper-alpha;padding-left:26px;margin:12px 0 16px}
+.q-item ol.choices li{margin:6px 0}
+.reveal{display:none;border-top:1px dashed var(--line-d);margin-top:16px;padding-top:16px}
+.reveal.open{display:block}
+.reveal .ans{font-weight:700;color:var(--green);font-size:17px;margin:0 0 10px}
+.reveal .why{margin:10px 0 0}
+.reveal .why-not{margin:12px 0 0;font-size:16px}
+.reveal .why-not li{color:var(--muted)}
+.reveal .why-not li strong{color:var(--ink)}
+.toggle{font-size:14.5px}
+
+/* ---------------------------------------------------------------- misc */
+details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        border-radius:0;padding:16px 0;margin:26px 0;background:none}
+details summary{font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:600;color:var(--accent);cursor:pointer;font-size:18px}
+details[open] summary{margin-bottom:10px}
+
+figure{margin:32px 0}
+figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);
+      border-radius:3px;background:#fff}
+figure.plain img{border:none}
+figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.55}
+figure.half{max-width:460px}
+figure.center{margin-left:auto;margin-right:auto}
+.hero{margin:0 0 30px;border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:auto}
+.img-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.img-row figure{margin:0}
+
+footer{margin-top:62px;padding:26px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer p{margin:5px 0}
+body > footer{background:var(--surface);margin-top:62px;padding:28px 0 34px}
+body > footer .wrap{padding-bottom:0}
+
+.pagenav{display:flex;flex-wrap:wrap;gap:1px;margin:34px 0 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pagenav a{flex:1 1 220px;border:0;border-radius:0;padding:18px 20px;text-decoration:none;
+       color:inherit;background:var(--surface)}
+.pagenav a:hover{background:#f6f9f9}
+.pagenav .dir{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;
+       text-transform:uppercase;color:var(--accent2)}
+.pagenav .t{display:block;font-family:APSerif,Georgia,'Times New Roman',serif;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* Any table too wide for the screen scrolls sideways instead of pushing the page. */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:30px 0}
+.tscroll > table{margin-top:0;margin-bottom:0;min-width:520px}
+
+/* ------------------------------------------------- wide break-out on big screens */
+@media (min-width:1040px){
+  .widget,.tscroll:has(table.wide),.grid,.bleed{width:940px;margin-left:-100px;max-width:none}
+  table.wide{min-width:0}
+}
+
+/* ---------------------------------------------------------------- responsive */
+@media (max-width:760px){
+  body{font-size:17px;line-height:1.65}
+  header.top,.masthead{padding:32px 20px 28px}
+  header.top h1,.masthead h1{font-size:30px}
+  header.top p.tag,header.top .sub,.masthead p.tag{font-size:17.5px}
+  h2{font-size:25px;margin:42px 0 12px}
+  h3{font-size:20px}
+  .wrap,.crumbs .inner,.crumbs .wrap,header.top .inner,.masthead .wrap,nav.jump ul{padding-left:20px;padding-right:20px}
+  nav.jump ul{gap:0 16px}
+  nav.jump a{padding:12px 0;font-size:13.5px}
+  .widget{padding:20px 18px}
+  .ro .v{font-size:24px}
+  .readouts{gap:20px}
+  .resource{flex-direction:column;align-items:flex-start;gap:8px}
+  table{font-size:16px}
+}
+
+/* ---------------------------------------------------------------- print */
+@media print{
+  body{background:#fff;font-size:11pt;color:#000}
+  nav.jump,.crumbs,button,.btnrow,input[type=range],.pagenav,.toggle{display:none!important}
+  header.top,.masthead{background:#fff!important;color:var(--ink)!important;padding:0 0 14px;border:0}
+  .widget,.tscroll,.bleed{width:auto!important;margin-left:0!important;overflow:visible!important}
+  .tscroll > table,table.wide{min-width:0!important}
+  .reveal{display:block!important}
+  .worked{display:block!important}
+  .widget,.q-item,.box,.note,table,details,figure,.hero,.img-row,.grid .card{
+     break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  @page{size:A4;margin:15mm}
+}
+
+/* ------------------------------------------------ research methods page extras */
+.yes{color:var(--green);font-weight:700}
+.no{color:var(--red);font-weight:700}
+.claim-yes{color:var(--green);font-weight:600}
+.claim-no{color:var(--red);font-weight:600}
+.signals{font-style:italic;color:var(--blue)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:30px 0;background:var(--line);
+       border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);padding:22px 24px}
+.panel h4{margin-top:0;font-size:18px}
+.panel.is-method h4{color:var(--green)}
+.panel.is-tool h4{color:var(--accent2)}
+.panel ul{padding-left:20px;margin-bottom:0}
+
+.tree{margin:32px 0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:18px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:12px}
+.step .n{font-family:APSerif,Georgia,serif;color:var(--accent2);font-weight:700;font-size:24px;
+      line-height:1.2;text-align:center}
+.step .q{font-weight:600;font-size:18px;margin:0 0 10px}
+.step .out{font-size:16px;padding:0 0 0 16px;border-left:3px solid var(--green);margin:10px 0 0;
+      color:var(--ink-soft)}
+.step .out strong{color:var(--green)}
+.step .nope{font-size:16px;color:var(--muted);margin:10px 0 0;font-style:italic}
+.arrow{text-align:center;color:var(--line-d);font-size:20px;line-height:1;margin:-4px 0 8px}
+
+.mcard{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:28px 0;
+      overflow:hidden}
+.mcard > .head{border-bottom:2px solid var(--ink);padding:16px 24px;display:flex;
+      justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;background:var(--surface)}
+.mcard > .head .name{font-family:APSerif,Georgia,serif;font-size:23px;font-weight:700;color:var(--ink)}
+.mcard > .head .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+      color:var(--accent2);white-space:nowrap}
+.mcard.exp > .head{border-bottom-color:var(--green)}
+.mcard.exp > .head .name{color:var(--green)}
+.mcard.exp > .head .tag{color:var(--green)}
+.mcard > .body{padding:20px 24px 24px}
+.mcard dl{margin:0}
+.mcard dt{font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--accent2);margin-top:20px}
+.mcard dt:first-child{margin-top:0}
+.mcard dd{margin:6px 0 0}
+.mcard dd ul{margin:6px 0 0}
+
+.drill{border:0}
+.drill-row{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+      padding:16px 0;border-bottom:1px solid var(--line)}
+.drill-row:first-child{border-top:1px solid var(--line)}
+.drill-row:last-child{border-bottom:1px solid var(--line)}
+.drill-row .stem{font-size:17px}
+.drill-row .ans-slot{min-width:210px;text-align:right;font-weight:700;color:var(--green);
+      font-size:15.5px;cursor:pointer;user-select:none;border-radius:3px;padding:3px 7px}
+.drill-row .ans-slot:hover{background:var(--soft)}
+.drill-row .ans-slot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.drill-row .ans-slot .ph{display:none;color:var(--muted);font-weight:700;font-size:13px;
+      letter-spacing:.14em;text-transform:uppercase}
+.drill-row .ans-slot.hidden-ans .ph{display:inline}
+.drill-row .ans-slot.hidden-ans .txt{display:none}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  .drill-row{grid-template-columns:1fr;gap:6px}
+  .drill-row .ans-slot{text-align:left;min-width:0;padding-left:0}
+}
+@media print{
+  .split{grid-template-columns:1fr 1fr}
+  .drill-row .ans-slot .txt{display:inline!important}
+  .drill-row .ans-slot .ph{display:none!important}
+  .mcard,.q-item,.panel,.step,.drill,.drill-row{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ------------------------------------------------ unit 4 topic page extras */
+.eq{list-style:none;padding:0;margin:20px 0}
+.eq li{padding:12px 0 12px 18px;border-left:3px solid var(--accent);margin:10px 0;background:var(--surface);
+      font-family:APSerif,Georgia,serif;font-size:19px}
+.loop{counter-reset:loop;list-style:none;padding:0;margin:24px 0}
+.loop li{counter-increment:loop;position:relative;padding:14px 18px 14px 58px;background:var(--surface);
+      border:1px solid var(--line);border-radius:4px;margin:0 0 10px}
+.loop li::before{content:counter(loop);position:absolute;left:18px;top:12px;font-family:APSerif,Georgia,serif;
+      font-weight:700;font-size:24px;color:var(--accent2)}
+.pair{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
+.pair > .head{padding:14px 22px;border-bottom:2px solid var(--ink);font-family:APSerif,Georgia,serif;
+      font-size:21px;font-weight:700}
+.pair .cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.pair .cols.three{grid-template-columns:1fr 1fr 1fr}
+.pair .col{background:var(--surface);padding:18px 22px}
+.pair .col h4{margin:0 0 6px;color:var(--accent)}
+.pair .col p{margin:8px 0;font-size:16.5px}
+.pair .col .ex{color:var(--ink-soft);font-style:italic}
+.pair .tell{padding:14px 22px;background:var(--soft2);font-size:16.5px;border-top:1px solid var(--line)}
+.pair .tell strong{color:var(--accent2)}
+
+/* detective + quiz */
+.score{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.score b{color:var(--green);font-size:18px}
+.case{border-top:1px solid var(--line);padding:20px 0}
+.case:last-of-type{border-bottom:1px solid var(--line)}
+.case .cnum{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.case .ctext{margin:6px 0 12px;font-size:17.5px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{flex:0 1 auto}
+.opts.stack{flex-direction:column;align-items:stretch}
+.opts.stack button{text-align:left;font-weight:400;font-size:16.5px;color:var(--ink);border-color:var(--line-d);line-height:1.5}
+.opts.stack button:hover{background:var(--soft);color:var(--ink)}
+.opts button.right,.opts button.right:hover{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.wrong,.opts button.wrong:hover{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.opts button:disabled{opacity:1;cursor:default}
+.opts button.dim{opacity:.5}
+.fb{display:none;margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--green);background:var(--green-s);font-size:16.5px}
+.fb.miss{border-left-color:var(--red);background:var(--red-s)}
+.fb.open{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:8px 0 6px}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);padding:10px 16px 10px 0;margin-right:14px}
+.tabs button:hover{background:none;color:var(--accent)}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.done{display:none;margin:20px 0 0;font-weight:600}
+.done.open{display:block}
+
+@media (max-width:760px){
+  .pair .cols,.pair .cols.three{grid-template-columns:1fr}
+}
+@media print{
+  .fb{display:block!important}
+  .case,.pair,.loop li{break-inside:avoid;page-break-inside:avoid}
+}
+/* ------------------------------------------------ diagrams (inline SVG) */
+figure.diagram{margin:34px 0}
+figure.diagram svg{display:block;width:100%;height:auto;border:0;background:none}
+.dg-narrow{display:none!important}
+@media (max-width:600px){ .dg-wide{display:none!important} .dg-narrow{display:block!important} }
+.dg text{font-family:APSans,'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.dg .t{font-size:15px}
+.dg .tb{font-size:15px;font-weight:700}
+.dg .ts{font-size:13px;fill:var(--ink-soft)}
+.dg .lab{font-size:11.5px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.dg .big{font-family:APSerif,Georgia,serif;font-size:19px;font-weight:700;fill:var(--accent)}
+.dg .yes{fill:var(--green)} .dg .no{fill:var(--accent2)}
+.dg .q{fill:var(--surface);stroke:var(--line-d);stroke-width:1.5}
+.dg .start{fill:var(--soft);stroke:var(--accent);stroke-width:1.5}
+.dg .out{fill:var(--green-s);stroke:var(--green);stroke-width:1.5}
+.dg .warm{fill:var(--soft2);stroke:var(--accent2);stroke-width:1.5}
+.dg .bad{fill:var(--red-s);stroke:var(--red);stroke-width:1.5}
+.dg .end{fill:none;stroke:var(--line-d);stroke-width:1.2;stroke-dasharray:4 4}
+.dg .ar{fill:none;stroke:var(--ink-soft);stroke-width:1.6}
+.dg .arY{fill:none;stroke:var(--green);stroke-width:1.8}
+.dg .head{fill:var(--ink-soft)} .dg .headY{fill:var(--green)}
+.dg .fillA{fill:var(--accent)} .dg .fillB{fill:var(--accent2)} .dg .fillS{fill:var(--soft)}
+.dg .grid{fill:none;stroke:var(--line-d);stroke-width:1.2}
+.dg .axis{fill:none;stroke:var(--ink-soft);stroke-width:1.4}
+@media print{ .dg-narrow{display:none!important} .dg-wide{display:block!important} figure.diagram{break-inside:avoid} }
+
+
+/* ------------------------------------------------ graph lab (data practice) */
+.glab .gintro{margin:4px 0 14px;font-size:17px}
+.gtoggles{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.gtoggles label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:600;color:var(--ink-soft)}
+.gtoggles input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+.gtoggles .sw{display:inline-block;width:22px;height:0;border-top:3px solid currentColor;vertical-align:middle}
+.gtoggles .sw.dash{border-top-style:dashed}
+.gtoggles .sw.blk{height:12px;border:0;border-radius:2px}
+svg.chart{display:block;width:100%;height:auto;background:var(--surface);margin:6px 0 4px}
+svg.chart text{font-family:APSans,'Segoe UI',Arial,sans-serif;fill:var(--ink)}
+svg.chart .tick{font-size:13px;fill:var(--muted)}
+svg.chart .axlab{font-size:14.5px;font-weight:700;fill:var(--ink-soft)}
+svg.chart .vlab{font-size:13px;font-weight:700}
+svg.chart .band{font-size:12px;font-weight:700;letter-spacing:.1em}
+svg.chart .note{font-size:13px;font-weight:700}
+.gnote{font-size:14px;color:var(--muted);margin:6px 0 0;font-style:italic}
+.gsub{font-family:APSans,'Segoe UI',Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:26px 0 4px}
+.gcalc .calc{border-top:1px solid var(--line);padding:18px 0}
+.gcalc .calc:last-child{border-bottom:1px solid var(--line)}
+.gcalc .cprompt{margin:0 0 10px;font-size:17px}
+.gcalc .crow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.gcalc .crow .field{margin:0}
+.gcalc .cmsg{font-size:15.5px;font-weight:600;margin:10px 0 0;min-height:1em}
+.gcalc .cmsg.ok{color:var(--green)}
+.gcalc .cmsg.bad{color:var(--accent2)}
+.gtable{margin:12px 0 0}
+.gtable table{margin:10px 0 0;font-size:15.5px}
+.gtable th,.gtable td{padding:8px 10px 8px 0}
+@media print{ .gtoggles{display:none!important} .gtable[open] table, .gtable table{display:table!important} }
+
+
+.svgf svg{display:block;width:100%;height:auto}
+.wexp .stage{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:34px;font-weight:700;background:var(--soft);border-radius:3px;padding:16px;margin:18px 0}
+.wexp .stage.small{font-size:19px;font-weight:500}
+.wexp textarea{width:100%;min-height:90px;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line-d);border-radius:3px;box-sizing:border-box}
+.wexp .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.wexp .chips span{padding:5px 11px;border-radius:3px;background:#e9edf0;font-size:16px}
+.wexp .chips .hit{background:var(--green-s);font-weight:700} .wexp .chips .bad{background:var(--red-s);font-weight:700}
+.wexp button[aria-pressed=true]{background:var(--accent);color:#fff}
+.wexp [hidden]{display:none!important}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){.figscroll img{min-width:620px;max-width:none} .svgf svg{min-width:620px} .tscroll.many > table{min-width:520px!important}}
+
+
+/* phones: two-column tables wrap instead of scrolling; charts scroll so their labels stay readable */
+.cscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){ .tscroll > table{min-width:0} .cscroll svg.chart{min-width:600px} }
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.figscroll img{display:block;width:auto;max-width:100%;max-height:480px;height:auto;margin:0 auto}
+@media (max-width:600px){ .figscroll img{width:620px;max-width:none;max-height:none} .figscroll img.mid{width:500px;min-width:0} .figscroll img.fit{width:100%;min-width:0} }
+</style>
+</head>
+
+<body>
+<div class="crumbs">
+  <div class="inner">
+    <a href="../index.html">AP Psychology</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="index.html">Unit 2</a>
+    <span class="sep">&rsaquo;</span>
+    <span class="here">2.4 Encoding Memories</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="inner">
+    <h1>Encoding Memories</h1>
+    <p class="tag">If it never got in, you cannot get it out</p>
+    <p class="meta">AP Psychology &bull; Unit 2: Cognition &bull; CED Topic 2.4</p>
+  </div>
+</header>
+
+<nav class="jump">
+  <ul>
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#terms">Key Terms</a></li>
+    <li><a href="#mnemonics">Mnemonics</a></li>
+    <li><a href="#grouping">Grouping</a></li>
+    <li><a href="#spacing">The Spacing Effect</a></li>
+    <li><a href="#serial">Serial Position</a></li>
+    <li><a href="#graph">Graph Lab</a></li>
+    <li><a href="#mixups">Don't Mix These Up</a></li>
+    <li><a href="#detective">Encoding Sorter</a></li>
+    <li><a href="#quiz">Self-Check Quiz</a></li>
+    <li><a href="#traps">AP Exam Traps</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<h2 id="start"><span class="num">1</span>Start Here</h2>
+
+<p class="lede">Two students study for the same three hours. A week later, one remembers most of it and the other remembers mainly being tired. The difference is usually not intelligence. It is encoding: how the information was put into memory in the first place.</p>
+
+<ul class="eq">
+  <li>How can you get information into memory so that it stays there?</li>
+  <li>Why does spreading out study time beat cramming?</li>
+  <li>Why are the first and last items on a list the easiest to remember?</li>
+</ul>
+
+<div class="box note">
+  <span class="label">How to use this page</span>
+  <p>Read the key terms and sections, try the activity along the way, work through the <a href="#graph">Graph Lab</a>, try the <a href="#detective">Encoding Sorter</a>, and finish with the <a href="#quiz">Self-Check Quiz</a>. Nothing you click or type is recorded, saved, or sent anywhere.</p>
+</div>
+
+<h2 id="terms"><span class="num">2</span>Key Terms at a Glance</h2>
+
+<div class="tscroll">
+<table class="wide">
+  <thead><tr><th style="width:32%">Term</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td class="term">Encoding</td><td>The processes and strategies that get information into memory.</td></tr>
+    <tr><td class="term">Mnemonic device</td><td>A memory aid that helps encode information into working and long-term memory.</td></tr>
+    <tr><td class="term">Method of loci</td><td>A mnemonic in which you imagine items placed along a familiar route.</td></tr>
+    <tr><td class="term">Chunking</td><td>Grouping information into meaningful units.</td></tr>
+    <tr><td class="term">Categories</td><td>Groups of items that belong together.</td></tr>
+    <tr><td class="term">Hierarchies</td><td>Information organized in levels, from broad to specific.</td></tr>
+    <tr><td class="term">Spacing effect</td><td>Information is remembered better when study is spread over time than when it is done all at once.</td></tr>
+    <tr><td class="term">Massed practice</td><td>Studying all at once. Cramming.</td></tr>
+    <tr><td class="term">Distributed practice</td><td>Studying in sessions spread over time.</td></tr>
+    <tr><td class="term">Serial position effect</td><td>Items at the beginning and end of a list are remembered better than items in the middle.</td></tr>
+    <tr><td class="term">Primacy effect</td><td>Better memory for items at the beginning.</td></tr>
+    <tr><td class="term">Recency effect</td><td>Better memory for items at the end.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="mnemonics"><span class="num">3</span>Mnemonic Devices</h2>
+
+<p>A <span class="term">mnemonic device</span> gives new information something to hang on to. You may already know HOMES for the Great Lakes, or a song for the alphabet. The one the CED names is the <span class="term">method of loci</span>, also called a memory palace.</p>
+
+<p>Picture your home. Put one item in each place, and make each image strange. To remember a shopping list, imagine a giant loaf of bread at the front door and a row of eggs sitting on the sofa. To recall the list, take the walk again.</p>
+
+<figure class="half center">
+  <img src="../assets/img/u2-memory-palace.jpg" alt="Cutaway drawing of an apartment with a dotted path through the rooms. A giant loaf of bread, a banana, a soy sauce bottle in bed, eggs on the sofa, and a fish on the balcony mark the stops." loading="lazy">
+  <figcaption>A shopping list turned into a walk. Strange images are easier to remember.</figcaption>
+</figure>
+
+<h2 id="grouping"><span class="num">4</span>Chunks, Categories, and Hierarchies</h2>
+
+<p>Working memory can hold only a few items at once. <span class="term">Chunking</span> does not add more space. It makes each item carry more.</p>
+
+<figure>
+  <div class="figscroll"><img src="../assets/img/u2-chunking.png" alt="Twelve loose digits, 149218652024, become three meaningful chunks: 1492, 1865, and 2024." loading="lazy"></div>
+  <figcaption>Twelve digits are too many. Three years are easy.</figcaption>
+</figure>
+
+<p>You can also group by <strong>category</strong> (fruit, drinks, and snacks on a shopping list) or build a <strong>hierarchy</strong>, with broad ideas at the top and details below.</p>
+
+<figure>
+  <div class="figscroll"><img src="../assets/img/u2-hierarchy.png" alt="Hierarchy of the nervous system: central (brain, spinal cord) and peripheral (somatic, autonomic), with autonomic divided into sympathetic and parasympathetic." loading="lazy"></div>
+  <figcaption>You already know one hierarchy from Unit 1.</figcaption>
+</figure>
+
+<h2 id="spacing"><span class="num">5</span>The Spacing Effect</h2>
+
+<figure>
+  <div class="figscroll"><img src="../assets/img/u2-spacing.png" alt="Two study plans for a Friday test. Massed: four hours on Thursday, fades within days. Distributed: one hour on Monday, Tuesday, Wednesday, and Thursday, still there next week." loading="lazy"></div>
+  <figcaption>Same four hours. Very different results.</figcaption>
+</figure>
+
+<p><span class="term">Distributed practice</span> improves both encoding and consolidation. <span class="term">Massed practice</span> can feel better, because everything is fresh while you are doing it. That feeling is the trap. It may get you through tomorrow's quiz and leave nothing for May.</p>
+
+<div class="box good">
+  <span class="label">Use it this week</span>
+  <p>Divide your next study session into three short ones on different days. Begin each one by trying to recall the last one before you look at your notes.</p>
+</div>
+
+<h2 id="serial"><span class="num">6</span>The Serial Position Effect</h2>
+
+<p>Read someone a list, and they will remember the beginning (<span class="term">primacy effect</span>) and the end (<span class="term">recency effect</span>). The middle gets lost. Early items receive more rehearsal, so they are more likely to reach long-term memory. The last items are still in short-term memory when recall begins. Wait 30 seconds and do something else, and recency fades. Primacy stays.</p>
+
+<div class="widget wexp" id="spx">
+  <h3>Test your own curve <span class="tryit">Try it</span></h3>
+  <p>You will see 15 words, one at a time. When the list ends, type every word you can remember, in any order.</p>
+  <div class="stage" id="spStage" aria-live="assertive">Ready?</div>
+  <div id="spIn" hidden><label for="spT">Type the words you remember, with spaces between them:</label><textarea id="spT" spellcheck="false" autocomplete="off"></textarea><div class="btnrow"><button type="button" class="primary" id="spC">Check my list</button></div></div>
+  <div class="chips" id="spChips"></div>
+  <div class="readouts" id="spR" hidden><div class="ro"><span class="k">First 5</span><span class="v" id="sp1"></span></div><div class="ro"><span class="k">Middle 5</span><span class="v" id="sp2"></span></div><div class="ro"><span class="k">Last 5</span><span class="v" id="sp3"></span></div></div>
+  <p class="commentary" id="spMsg" hidden></p>
+  <div class="btnrow"><button type="button" class="primary" id="spA">Start: recall right away</button><button type="button" id="spB">Start: recall after a delay</button></div>
+</div>
+
+<h2 id="graph"><span class="num">7</span>Graph Lab</h2>
+
+<p>The serial position curve is one of the most common graphs in this unit. Learn to read it, then practice your statistics on a chunking study.</p>
+
+<div class="widget glab" id="gSer"></div>
+<div class="widget glab" id="gSpace"></div>
+<div class="widget glab" id="gChunk"></div>
+
+<h2 id="mixups"><span class="num">8</span>Don't Mix These Up</h2>
+
+<div class="pair">
+  <div class="head">Primacy vs. recency</div>
+  <div class="cols">
+    <div class="col"><h4>Primacy effect</h4><p>The <strong>first</strong> items. Rehearsed into long-term memory.</p><p class="ex">You remember the first person you met at the party</p></div>
+    <div class="col"><h4>Recency effect</h4><p>The <strong>last</strong> items. Still in short-term memory.</p><p class="ex">You remember the last song played</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> primary school comes first. Recent means just now. Only recency disappears after a delay.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Massed vs. distributed practice</div>
+  <div class="cols">
+    <div class="col"><h4>Massed</h4><p>All at once.</p><p class="ex">Five hours the night before</p></div>
+    <div class="col"><h4>Distributed</h4><p>Spread over time.</p><p class="ex">Thirty minutes a day for ten days</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> look at the calendar, not the total hours.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Chunking vs. hierarchies</div>
+  <div class="cols">
+    <div class="col"><h4>Chunking</h4><p>Making <strong>small units</strong> meaningful.</p><p class="ex">0912-345-678 instead of ten digits</p></div>
+    <div class="col"><h4>Hierarchies</h4><p>Arranging ideas in <strong>levels</strong>.</p><p class="ex">Vertebrates, then mammals, then dogs</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> is there a top and a bottom? Then it is a hierarchy.</div>
+</div>
+
+<div class="pair">
+  <div class="head">Spacing effect vs. serial position effect</div>
+  <div class="cols">
+    <div class="col"><h4>Spacing effect</h4><p>About <strong>when</strong> you study.</p><p class="ex">Monday, Wednesday, and Friday</p></div>
+    <div class="col"><h4>Serial position effect</h4><p>About <strong>where</strong> an item is in the list.</p><p class="ex">First, middle, or last</p></div>
+  </div>
+  <div class="tell"><strong>The tell:</strong> schedule or order?</div>
+</div>
+
+<h2 id="detective"><span class="num">9</span>Encoding Sorter</h2>
+
+<p>Three rounds: the strategy, the position, and the schedule.</p>
+
+<div class="widget" id="det">
+  <h3>Sort it out <span class="tryit">Try it</span></h3>
+  <div class="tabs" role="tablist"></div>
+  <p class="score" aria-live="polite">Score: <b id="detScore">0</b> / <span id="detTotal">0</span> answered</p>
+  <div id="detCases"></div>
+  <p class="done" id="detDone"></p>
+  <div class="btnrow"><button type="button" id="detReset">Start this round over</button></div>
+</div>
+
+<h2 id="quiz"><span class="num">10</span>Self-Check Quiz</h2>
+
+<p>Ten AP-style questions. Click an answer to see whether you were right and why. Your score stays on this screen only.</p>
+
+<div class="widget" id="quizBox">
+  <h3>Check yourself <span class="tryit">Four choices each</span></h3>
+  <p class="score" aria-live="polite">Score: <b id="qScore">0</b> / <span id="qDone">0</span> answered of <span id="qTotal">0</span></p>
+  <div id="quizList"></div>
+  <p class="done" id="qFinal"></p>
+  <div class="btnrow"><button type="button" id="qReset">Start the quiz over</button></div>
+</div>
+
+<h2 id="traps"><span class="num">11</span>AP Exam Traps</h2>
+
+<div class="box warn">
+  <span class="label">Watch for these</span>
+  <ul>
+  <li><strong>Primacy and recency have different explanations.</strong> Primacy is about rehearsal into long-term memory. Recency is about short-term memory.</li>
+  <li><strong>A delay hurts recency only.</strong> This is a favorite graph question.</li>
+  <li><strong>Chunking does not enlarge working memory.</strong> The number of chunks stays limited.</li>
+  <li><strong>The spacing effect is not "study more."</strong> The total time can be the same.</li>
+  <li><strong>Apply the mnemonic.</strong> For the method of loci, say <em>which item</em> goes in <em>which place</em>.</li>
+  <li><strong>Watch for encoding failure.</strong> If it was never encoded, it is not a storage or retrieval problem.</li>
+</ul>
+</div>
+
+<div class="box note">
+  <span class="label">Connections across the course</span>
+  <p><strong>Topic 2.3:</strong> deeper processing means better encoding. <strong>Topic 2.5:</strong> spacing also helps consolidation. <strong>Topic 2.6:</strong> combine spacing with self-testing. <strong>Topic 1.5:</strong> sleep between sessions helps memories settle. <strong>Unit 0:</strong> the mean, median, range, and percentile rank all return here.</p>
+</div>
+
+<div class="pagenav">
+  <a href="introduction-to-memory.html"><span class="dir">&larr; Previous</span><span class="t">2.3 Introduction to Memory</span></a>
+  <a href="index.html"><span class="dir">Back to</span><span class="t">Unit 2 Resources</span></a>
+  <a href="storing-memories.html"><span class="dir">Next &rarr;</span><span class="t">2.5 Storing Memories</span></a>
+</div>
+
+<footer>
+  <p>AP Psychology, Unit 2: Cognition. Topic 2.4, aligned to the current Course and Exam Description.</p>
+  <p>Don West, AP Psychology Teacher. Questions? Message me on Canvas or ask at the start of class.</p>
+</footer>
+
+</div>
+
+<script>
+window.PAGE = {
+ "reviewHint": "Review the sections above, then start the round over.",
+ "rounds": [
+  {
+   "tab": "Round 1: Name the strategy",
+   "options": [
+    "Method of loci",
+    "Chunking",
+    "Categories",
+    "Hierarchy"
+   ],
+   "cases": [
+    [
+     "Lin imagines each president standing in a different room of her apartment.",
+     0,
+     "She is placing items along a familiar route."
+    ],
+    [
+     "Bob remembers 19452001 as two famous years.",
+     1,
+     "Eight digits become two meaningful units."
+    ],
+    [
+     "Mary sorts vocabulary into food, animals, and weather.",
+     2,
+     "She is grouping by shared type."
+    ],
+    [
+     "Jack draws a chart with \"memory\" at the top, then types, then examples.",
+     3,
+     "The chart goes from broad to specific."
+    ],
+    [
+     "An actor links each line of a speech to a stop on his walk to school.",
+     0,
+     "The familiar route supplies the cues."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 2: Position",
+   "options": [
+    "Primacy effect",
+    "Recency effect",
+    "Neither"
+   ],
+   "cases": [
+    [
+     "You remember the first two rules your teacher read, but not the others.",
+     0,
+     "The first items had the most rehearsal."
+    ],
+    [
+     "Right after a meeting, Priya recalls only the final announcement.",
+     1,
+     "The last item was still in short-term memory."
+    ],
+    [
+     "Greg forgets the seventh of fourteen names.",
+     2,
+     "Items in the middle benefit from neither effect."
+    ],
+    [
+     "After a one-hour delay, Yuki still recalls the start of the list but not the end.",
+     0,
+     "Primacy survives a delay because the items reached long-term memory."
+    ],
+    [
+     "A judge remembers the last singer best when she votes immediately.",
+     1,
+     "The last performance is the freshest."
+    ]
+   ]
+  },
+  {
+   "tab": "Round 3: Massed or distributed?",
+   "options": [
+    "Massed practice",
+    "Distributed practice"
+   ],
+   "cases": [
+    [
+     "Eli studies from 6:00 p.m. until 1:00 a.m. on Sunday, then stops.",
+     0,
+     "All of it happens in one session."
+    ],
+    [
+     "Sofia reviews ten cards every morning on the MRT.",
+     1,
+     "Small sessions are spread over time."
+    ],
+    [
+     "A basketball team practices free throws for ten minutes at every practice.",
+     1,
+     "The practice is spread across days."
+    ],
+    [
+     "Tom rereads all of Unit 1 the night before the test.",
+     0,
+     "This is cramming."
+    ]
+   ]
+  }
+ ],
+ "quiz": [
+  [
+   "Encoding is best defined as:",
+   [
+    "getting information into memory",
+    "keeping information over time",
+    "getting information out of memory",
+    "losing information"
+   ],
+   0,
+   "Storage keeps it, and retrieval gets it out."
+  ],
+  [
+   "To memorize a speech, a student pictures each point at a different stop on her bus route. She is using:",
+   [
+    "the recency effect",
+    "the method of loci",
+    "massed practice",
+    "a hierarchy"
+   ],
+   1,
+   "She is linking items to familiar locations."
+  ],
+  [
+   "Why does chunking help?",
+   [
+    "It increases the number of neurons.",
+    "It turns many items into fewer meaningful units.",
+    "It makes information automatic.",
+    "It removes the need for attention."
+   ],
+   1,
+   "Working memory holds a few units, and each unit now contains more."
+  ],
+  [
+   "Which schedule should lead to the best memory a month from now?",
+   [
+    "Six hours on one day",
+    "Three hours on two days in a row",
+    "One hour on each of six days",
+    "Six hours the morning of the test"
+   ],
+   2,
+   "The study is spread out the most."
+  ],
+  [
+   "A teacher reads 20 names. Students write them down immediately. Which names will be recalled least?",
+   [
+    "The first three",
+    "The middle ones",
+    "The last three",
+    "All will be equal"
+   ],
+   1,
+   "Middle items benefit from neither primacy nor recency."
+  ],
+  [
+   "The recency effect is weaker after a delay because the last items were:",
+   [
+    "stored in long-term memory",
+    "only in short-term memory",
+    "never heard",
+    "chunked"
+   ],
+   1,
+   "Short-term memory fades quickly."
+  ],
+  [
+   "Which student is using a hierarchy?",
+   [
+    "Dana, who writes a rhyme",
+    "Eli, who puts \"research methods\" at the top, then types, then examples",
+    "Greg, who repeats terms aloud",
+    "Mei, who studies every other day"
+   ],
+   1,
+   "The information goes from general to specific."
+  ],
+  [
+   "A researcher gives one group a list with the words in categories and another group the same words in random order. Which design element is most important for a causal conclusion?",
+   [
+    "Random assignment to the two lists",
+    "A larger font",
+    "A survey after the test",
+    "Letting students choose their list"
+   ],
+   0,
+   "Random assignment makes the groups similar except for the list."
+  ],
+  [
+   "Five students recall 4, 6, 6, 7, and 12 words. Which measure is most affected by the score of 12?",
+   [
+    "Mode",
+    "Median",
+    "Mean",
+    "None"
+   ],
+   2,
+   "An extreme score pulls the mean. The mean is 7, but the median and mode are both 6."
+  ],
+  [
+   "Cramming often feels effective because:",
+   [
+    "it builds long-term memory faster",
+    "the material is still fresh when you check yourself",
+    "it uses the method of loci",
+    "it removes the serial position effect"
+   ],
+   1,
+   "Feeling fluent right after studying is a poor guide to what will last."
+  ]
+ ]
+};
+
+window.GRAPHS = [
+ {
+  "id": "gSer",
+  "title": "Graph 1: The serial position curve",
+  "tag": "Read the data",
+  "intro": "People heard 20 words. One group recalled them right away. The other group counted backward for 30 seconds first. The delayed line starts hidden. Predict its shape, then turn it on.",
+  "alt": "Line graph of percent recalled by list position. Immediate recall starts at 70 percent, falls to about 18 percent in the middle, and rises to 94 percent for the last word. Delayed recall starts at 62 percent, falls to about 18 percent, and stays flat to the end.",
+  "type": "line",
+  "x": {
+   "min": 0,
+   "max": 21,
+   "ticks": [
+    1,
+    5,
+    10,
+    15,
+    20
+   ],
+   "label": "Position in the list"
+  },
+  "y": {
+   "min": 0,
+   "max": 100,
+   "ticks": [
+    0,
+    25,
+    50,
+    75,
+    100
+   ],
+   "label": "Recalled the word",
+   "suffix": "%"
+  },
+  "series": [
+   {
+    "name": "Tested right away",
+    "color": "a",
+    "dots": true,
+    "pts": [
+     [
+      1,
+      70
+     ],
+     [
+      2,
+      58
+     ],
+     [
+      3,
+      46
+     ],
+     [
+      4,
+      37
+     ],
+     [
+      5,
+      30
+     ],
+     [
+      6,
+      25
+     ],
+     [
+      7,
+      22
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      9,
+      19
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      11,
+      18
+     ],
+     [
+      12,
+      18
+     ],
+     [
+      13,
+      19
+     ],
+     [
+      14,
+      20
+     ],
+     [
+      15,
+      24
+     ],
+     [
+      16,
+      33
+     ],
+     [
+      17,
+      48
+     ],
+     [
+      18,
+      66
+     ],
+     [
+      19,
+      82
+     ],
+     [
+      20,
+      94
+     ]
+    ]
+   },
+   {
+    "name": "Tested after a delay",
+    "color": "d",
+    "dash": true,
+    "dots": true,
+    "hidden": true,
+    "pts": [
+     [
+      1,
+      62
+     ],
+     [
+      2,
+      50
+     ],
+     [
+      3,
+      39
+     ],
+     [
+      4,
+      31
+     ],
+     [
+      5,
+      26
+     ],
+     [
+      6,
+      23
+     ],
+     [
+      7,
+      21
+     ],
+     [
+      8,
+      20
+     ],
+     [
+      9,
+      19
+     ],
+     [
+      10,
+      18
+     ],
+     [
+      11,
+      18
+     ],
+     [
+      12,
+      18
+     ],
+     [
+      13,
+      18
+     ],
+     [
+      14,
+      18
+     ],
+     [
+      15,
+      18
+     ],
+     [
+      16,
+      17
+     ],
+     [
+      17,
+      17
+     ],
+     [
+      18,
+      17
+     ],
+     [
+      19,
+      16
+     ],
+     [
+      20,
+      16
+     ]
+    ]
+   }
+  ],
+  "note": "Modeled data showing the typical pattern.",
+  "questions": [
+   [
+    "In immediate recall, the high point at the far right shows the:",
+    [
+     "primacy effect",
+     "recency effect",
+     "spacing effect",
+     "method of loci"
+    ],
+    1,
+    "The last items are still in short-term memory."
+   ],
+   [
+    "Why does the delay remove the high point at the end but not the one at the beginning?",
+    [
+     "Early words have already been rehearsed into long-term memory.",
+     "Early words are shorter.",
+     "The delay strengthens the middle words.",
+     "The last words were never heard."
+    ],
+    0,
+    "The delay clears short-term memory. Words in long-term memory survive."
+   ]
+  ]
+ },
+ {
+  "id": "gSpace",
+  "title": "Graph 2: Cramming wins the night, spacing wins the month",
+  "tag": "Read the data",
+  "intro": "Two groups learned 40 words with the same total study time. One group crammed in a single session. The other studied in four short sessions.",
+  "alt": "Grouped bar graph. Test the next day: massed 78 percent, distributed 76 percent. Test after four weeks: massed 24 percent, distributed 55 percent.",
+  "type": "bar",
+  "cats": [
+   "Next day",
+   "Four weeks later"
+  ],
+  "y": {
+   "min": 0,
+   "max": 100,
+   "ticks": [
+    0,
+    25,
+    50,
+    75,
+    100
+   ],
+   "label": "Words recalled",
+   "suffix": "%"
+  },
+  "series": [
+   {
+    "name": "Massed practice",
+    "color": "d",
+    "vals": [
+     78,
+     24
+    ]
+   },
+   {
+    "name": "Distributed practice",
+    "color": "a",
+    "vals": [
+     76,
+     55
+    ]
+   }
+  ],
+  "note": "Modeled data, based on the typical spacing effect.",
+  "questions": [
+   [
+    "Which claim does the graph support?",
+    [
+     "Massed practice is always worse.",
+     "The advantage of distributed practice grows with time.",
+     "Distributed practice takes more hours.",
+     "Both groups forgot nothing."
+    ],
+    1,
+    "The groups were almost equal the next day and far apart after four weeks."
+   ],
+   [
+    "Why did the researchers keep total study time the same?",
+    [
+     "To avoid a confounding variable",
+     "To make the test easier",
+     "To create a placebo",
+     "To remove the dependent variable"
+    ],
+    0,
+    "If one group had studied longer, time could explain the difference."
+   ]
+  ],
+  "calcs": [
+   {
+    "q": "How many of the 40 words did the distributed group recall after four weeks?",
+    "ans": 22,
+    "tol": 0.1,
+    "label": "Words",
+    "work": "55% of 40 = 0.55 x 40 = 22"
+   }
+  ]
+ },
+ {
+  "id": "gChunk",
+  "title": "Graph 3: Chunk it",
+  "tag": "Run the numbers",
+  "intro": "Nine students memorized a string of 15 letters that had been grouped into five familiar abbreviations. Each bar shows how many letters one student recalled.",
+  "alt": "Bar graph of letters recalled by nine students: 8, 9, 11, 12, 12, 12, 13, 14, 15.",
+  "type": "bar",
+  "cats": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9"
+  ],
+  "y": {
+   "min": 0,
+   "max": 15,
+   "ticks": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15
+   ],
+   "label": "Letters recalled"
+  },
+  "series": [
+   {
+    "color": "c",
+    "vals": [
+     8,
+     9,
+     11,
+     12,
+     12,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  ],
+  "note": "Modeled data. Each number on the bottom is one student.",
+  "questions": [
+   [
+    "Student 7 recalled 13 letters. Six of the nine students scored lower. What is Student 7's percentile rank, using the percentage of scores below?",
+    [
+     "About the 13th",
+     "About the 60th",
+     "About the 67th",
+     "About the 90th"
+    ],
+    2,
+    "6 / 9 = 0.67, so about 67% of the scores fall below this one."
+   ]
+  ],
+  "calcs": [
+   {
+    "q": "What is the mean number of letters recalled? Round to one decimal place.",
+    "ans": 11.8,
+    "tol": 0.05,
+    "label": "Mean",
+    "work": "8 + 9 + 11 + 12 + 12 + 12 + 13 + 14 + 15 = 106\n106 / 9 = 11.8"
+   },
+   {
+    "q": "What is the median?",
+    "ans": 12,
+    "tol": 0.01,
+    "label": "Median",
+    "work": "Nine scores in order. The fifth one is in the middle: 12."
+   },
+   {
+    "q": "What is the range?",
+    "ans": 7,
+    "tol": 0.01,
+    "label": "Range",
+    "work": "15 - 8 = 7"
+   }
+  ]
+ }
+];
+/* Spread correct answers across A to D so position is never a clue. */
+(function () {
+  var off = 0;
+  function rebal(list) {
+    (list || []).forEach(function (q) {
+      if (q[4] === 'fixed' || q[1].length !== 4) return;
+      var t = off++ % 4, o = q[1].slice(), tmp = o[t];
+      o[t] = o[q[2]]; o[q[2]] = tmp; q[1] = o; q[2] = t;
+    });
+  }
+  if (window.PAGE) rebal(window.PAGE.quiz);
+  (window.GRAPHS || []).forEach(function (g) { rebal(g.questions); });
+})();
+</script>
+<script>
+(function () {
+  var P = window.PAGE || {};
+
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    var btns = opts.querySelectorAll('button');
+    btns.forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  /* ---------------- sorting activity (tabs of rounds) ---------------- */
+  if (P.rounds && document.getElementById('det')) {
+    var round = 0, score = 0, answered = 0;
+    var casesEl = document.getElementById('detCases');
+    var tabsEl = document.querySelector('#det .tabs');
+    P.rounds.forEach(function (r, i) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      t.textContent = r.tab;
+      t.addEventListener('click', function () {
+        round = i;
+        tabsEl.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+        renderRound();
+      });
+      tabsEl.appendChild(t);
+    });
+    if (P.rounds.length < 2) tabsEl.style.display = 'none';
+
+    var renderRound = function () {
+      score = 0; answered = 0;
+      var r = P.rounds[round];
+      casesEl.innerHTML = '';
+      if (r.intro) {
+        var ip = document.createElement('p');
+        ip.className = 'commentary'; ip.textContent = r.intro;
+        casesEl.appendChild(ip);
+      }
+      r.cases.forEach(function (c, i) {
+        var options = c[3] || r.options;
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Case ' + (i + 1) + '</span><p class="ctext"></p><div class="opts' + (r.stack ? ' stack' : '') + '"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = c[0];
+        var opts = d.querySelector('.opts');
+        options.forEach(function (label, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          b.addEventListener('click', function () {
+            var right = j === c[1];
+            markChoice(opts, d.querySelector('.fb'), j, c[1],
+              (right ? 'Correct: ' : 'Not quite. Correct answer: ') + options[c[1]] + '.', c[2]);
+            answered++; if (right) score++;
+            update();
+            if (answered === r.cases.length) {
+              var done = document.getElementById('detDone');
+              var last = round === P.rounds.length - 1;
+              done.textContent = 'Round complete: ' + score + ' of ' + r.cases.length + '. ' +
+                (!last ? 'Ready for the next round? Use the tabs at the top of the box.' :
+                 score >= Math.ceil(r.cases.length * 0.75) ? 'Strong work. Now try the Self-Check Quiz below.' :
+                 (P.reviewHint || 'Review the sections above, then start the round over.'));
+              done.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        casesEl.appendChild(d);
+      });
+      document.getElementById('detDone').className = 'done';
+      update();
+    };
+    var update = function () {
+      document.getElementById('detScore').textContent = score;
+      document.getElementById('detTotal').textContent = answered;
+    };
+    document.getElementById('detReset').addEventListener('click', renderRound);
+    renderRound();
+  }
+
+  /* ---------------- self-check quiz ---------------- */
+  if (P.quiz && document.getElementById('quizList')) {
+    var qEl = document.getElementById('quizList');
+    var qScore = 0, qDone = 0, LET = ['A', 'B', 'C', 'D'];
+    var n = P.quiz.length;
+    var updateQ = function () {
+      document.getElementById('qScore').textContent = qScore;
+      document.getElementById('qDone').textContent = qDone;
+    };
+    var renderQuiz = function () {
+      qScore = 0; qDone = 0; qEl.innerHTML = '';
+      P.quiz.forEach(function (q, i) {
+        var d = document.createElement('div');
+        d.className = 'case';
+        d.innerHTML = '<span class="cnum">Question ' + (i + 1) + '</span><p class="ctext"></p><div class="opts stack"></div><div class="fb" aria-live="polite"></div>';
+        d.querySelector('.ctext').textContent = q[0];
+        var opts = d.querySelector('.opts');
+        q[1].forEach(function (txt, j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            var right = j === q[2];
+            markChoice(opts, d.querySelector('.fb'), j, q[2],
+              right ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+            qDone++; if (right) qScore++;
+            updateQ();
+            if (qDone === n) {
+              var f = document.getElementById('qFinal');
+              f.textContent = 'Final score: ' + qScore + ' of ' + n + '. ' +
+                (qScore >= Math.ceil(n * 0.8) ? 'You are in good shape for this topic.' :
+                 qScore >= Math.ceil(n * 0.55) ? 'Solid. Reread the explanations for the ones you missed, then check Don\'t Mix These Up.' :
+                 'Go back through the sections above, then start the quiz over.');
+              f.className = 'done open';
+            }
+          });
+          opts.appendChild(b);
+        });
+        qEl.appendChild(d);
+      });
+      document.getElementById('qTotal').textContent = n;
+      document.getElementById('qFinal').className = 'done';
+      updateQ();
+    };
+    document.getElementById('qReset').addEventListener('click', renderQuiz);
+    renderQuiz();
+  }
+})();
+</script>
+<script>
+/* Graph Lab: data-driven charts with data questions and calculation checks.
+   Each page defines window.GRAPHS; nothing is saved or sent anywhere. */
+(function () {
+  var G = window.GRAPHS || [];
+  var NS = 'http://www.w3.org/2000/svg';
+  var COL = { a: '#0f5c5e', b: '#a35617', c: '#2f5d80', d: '#9c2a2a', e: '#1b6b48', g: '#6b7885' };
+  var LET = ['A', 'B', 'C', 'D'];
+  function S(tag, at, txt) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function H(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+  function markChoice(opts, fbEl, chosen, correct, head, why) {
+    opts.querySelectorAll('button').forEach(function (x, k) {
+      x.disabled = true;
+      if (k === correct) x.classList.add('right');
+      else if (k === chosen) x.classList.add('wrong');
+      else x.classList.add('dim');
+    });
+    fbEl.className = 'fb open' + (chosen === correct ? '' : ' miss');
+    fbEl.innerHTML = '<strong></strong>';
+    fbEl.firstChild.textContent = head;
+    fbEl.appendChild(document.createTextNode(why));
+  }
+
+  G.forEach(function (g) {
+    var box = document.getElementById(g.id);
+    if (!box) return;
+    var h = H('h3'); h.appendChild(document.createTextNode(g.title + ' '));
+    h.appendChild(H('span', 'tryit', g.tag || 'Read the data')); box.appendChild(h);
+    if (g.intro) { var ip = H('p', 'gintro'); ip.innerHTML = g.intro; box.appendChild(ip); }
+
+    var W = 760, HT = g.height || 420, L = 74, R = 26, T = 26, B = 66;
+    var PW = W - L - R, PH = HT - T - B;
+    var tg = H('div', 'gtoggles'); box.appendChild(tg);
+    var svg = S('svg', { 'class': 'chart', viewBox: '0 0 ' + W + ' ' + HT, role: 'img' });
+    svg.setAttribute('aria-label', g.alt || g.title);
+    var sc = H('div', 'cscroll'); sc.appendChild(svg); box.appendChild(sc);
+
+    var y = g.y, ymin = y.min || 0;
+    function py(v) { return T + PH - (v - ymin) / (y.max - ymin) * PH; }
+    /* gridlines and y ticks */
+    y.ticks.forEach(function (t) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(t), y2: py(t), stroke: '#dfe4e8', 'stroke-width': 1 }));
+      svg.appendChild(S('text', { x: L - 10, y: py(t) + 4.5, 'text-anchor': 'end', 'class': 'tick' }, (y.fmt ? y.fmt(t) : t) + (y.suffix || '')));
+    });
+    var yl = S('text', { x: 20, y: T + PH / 2, 'text-anchor': 'middle', 'class': 'axlab', transform: 'rotate(-90 20 ' + (T + PH / 2) + ')' }, y.label);
+    svg.appendChild(yl);
+
+    var layers = {};
+    function layer(name) { var gg = S('g', {}); svg.appendChild(gg); layers[name] = gg; return gg; }
+
+    if (g.type === 'bar') {
+      var cats = g.cats, ns = g.series.length, band = PW / cats.length;
+      var bw = Math.min(70, band * 0.72 / ns);
+      cats.forEach(function (c, i) {
+        var cx = L + band * (i + 0.5);
+        var lines = String(c).split('\n');
+        lines.forEach(function (ln, k) {
+          svg.appendChild(S('text', { x: cx, y: T + PH + 22 + k * 16, 'text-anchor': 'middle', 'class': 'tick', style: 'fill:#243c50;font-weight:600' }, ln));
+        });
+      });
+      var vals = layer('vals'); vals.style.display = g.showValues ? '' : 'none';
+      g.series.forEach(function (s, si) {
+        var col = COL[s.color] || s.color;
+        s.vals.forEach(function (v, i) {
+          var x0 = L + band * (i + 0.5) - bw * ns / 2 + bw * si;
+          var r = S('rect', { x: x0 + 2, y: py(v), width: bw - 4, height: py(ymin) - py(v), fill: col, rx: 2 });
+          if (s.hatch) r.setAttribute('fill-opacity', '.55');
+          r.appendChild(S('title', {}, (s.name ? s.name + ', ' : '') + cats[i].replace('\n', ' ') + ': ' + v + (y.suffix || '')));
+          svg.insertBefore(r, vals);
+          vals.appendChild(S('text', { x: x0 + bw / 2, y: py(v) - 7, 'text-anchor': 'middle', 'class': 'vlab', style: 'fill:' + col }, v + (y.suffix || '')));
+        });
+      });
+      if (g.series.length > 1 || g.series[0].name) {
+        g.series.forEach(function (s) {
+          var lab = H('label'); var sw = H('span', 'sw blk'); sw.style.background = COL[s.color] || s.color;
+          if (s.hatch) sw.style.opacity = '.55';
+          lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); lab.style.cursor = 'default';
+          tg.appendChild(lab);
+        });
+      }
+      var vlab = H('label'); var vcb = H('input'); vcb.type = 'checkbox'; vcb.checked = !!g.showValues;
+      vcb.addEventListener('change', function () { vals.style.display = vcb.checked ? '' : 'none'; });
+      vlab.appendChild(vcb); vlab.appendChild(document.createTextNode('Show exact values')); tg.appendChild(vlab);
+    } else {
+      var x = g.x;
+      var px = function (v) { return L + (v - x.min) / (x.max - x.min) * PW; };
+      /* shaded bands (phases) */
+      if (g.bands) {
+        var bl = layer('bands');
+        g.bands.forEach(function (b, i) {
+          bl.appendChild(S('rect', { x: px(b.from), y: T, width: px(b.to) - px(b.from), height: PH, fill: i % 2 ? '#fdf1e6' : '#eef4f4', opacity: .9 }));
+          var lines = b.text.split('\n');
+          lines.forEach(function (ln, k) {
+            bl.appendChild(S('text', { x: (px(b.from) + px(b.to)) / 2, y: T + 16 + k * 14, 'text-anchor': 'middle', 'class': 'band', style: 'fill:' + (i % 2 ? '#8a4a13' : '#0c4749') }, ln));
+          });
+        });
+        bl.style.display = g.bandsHidden ? 'none' : '';
+        svg.insertBefore(bl, svg.firstChild);
+        if (g.bandsHidden) {
+          var blab = H('label'); var bcb = H('input'); bcb.type = 'checkbox';
+          bcb.addEventListener('change', function () { bl.style.display = bcb.checked ? '' : 'none'; });
+          blab.appendChild(bcb); blab.appendChild(document.createTextNode(g.bandsToggle || 'Show labels')); tg.appendChild(blab);
+        }
+      }
+      x.ticks.forEach(function (t) {
+        svg.appendChild(S('line', { x1: px(t), x2: px(t), y1: T + PH, y2: T + PH + 6, stroke: '#5d6b78' }));
+        svg.appendChild(S('text', { x: px(t), y: T + PH + 22, 'text-anchor': 'middle', 'class': 'tick' }, t));
+      });
+      (g.vlines || []).forEach(function (vl) {
+        svg.appendChild(S('line', { x1: px(vl.x), x2: px(vl.x), y1: T, y2: T + PH, stroke: '#a35617', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+        svg.appendChild(S('text', { x: px(vl.x) + 6, y: T + 14, 'text-anchor': 'start', 'class': 'note', style: 'fill:#a35617' }, vl.text));
+      });
+      g.series.forEach(function (s) {
+        var col = COL[s.color] || s.color;
+        var sg = S('g', {});
+        var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ',' + py(p[1]).toFixed(1); }).join(' ');
+        var path = S('path', { d: d, fill: 'none', stroke: col, 'stroke-width': s.width || 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        if (s.dash) path.setAttribute('stroke-dasharray', '9 6');
+        path.appendChild(S('title', {}, s.name));
+        sg.appendChild(path);
+        if (s.dots) s.pts.forEach(function (p) {
+          var c = S('circle', { cx: px(p[0]), cy: py(p[1]), r: 4.5, fill: col });
+          c.appendChild(S('title', {}, s.name + ': ' + (x.pre || '') + p[0] + ', ' + p[1] + (y.suffix || '')));
+          sg.appendChild(c);
+        });
+        (s.ticks || []).forEach(function (p) { /* reinforcement hash marks */
+          sg.appendChild(S('line', { x1: px(p[0]) - 6, y1: py(p[1]) + 6, x2: px(p[0]) + 6, y2: py(p[1]) - 6, stroke: col, 'stroke-width': 2.2 }));
+        });
+        if (s.label) {
+          sg.appendChild(S('text', { x: px(s.label[0]), y: py(s.label[1]), 'text-anchor': s.label[2] || 'start', 'class': 'vlab', style: 'fill:' + col + ';font-size:14px' }, s.label[3] || s.name));
+        }
+        svg.appendChild(sg);
+        if (s.toggle !== false) {
+          var lab = H('label'); var cb = H('input'); cb.type = 'checkbox'; cb.checked = !s.hidden;
+          sg.style.display = s.hidden ? 'none' : '';
+          cb.addEventListener('change', function () { sg.style.display = cb.checked ? '' : 'none'; });
+          var sw = H('span', 'sw' + (s.dash ? ' dash' : '')); sw.style.color = col;
+          lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(document.createTextNode(s.name)); tg.appendChild(lab);
+        }
+      });
+      (g.notes || []).forEach(function (n) {
+        svg.appendChild(S('text', { x: px(n[0]), y: py(n[1]), 'text-anchor': n[3] || 'middle', 'class': 'note', style: 'fill:#243c50' }, n[2]));
+      });
+    }
+    (g.hlines || []).forEach(function (hl) {
+      svg.appendChild(S('line', { x1: L, x2: L + PW, y1: py(hl.y), y2: py(hl.y), stroke: '#9c2a2a', 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }));
+      svg.appendChild(S('text', { x: L + PW - 4, y: py(hl.y) - 7, 'text-anchor': 'end', 'class': 'note', style: 'fill:#9c2a2a;paint-order:stroke;stroke:#fff;stroke-width:5px' }, hl.text));
+    });
+    /* axes */
+    svg.appendChild(S('line', { x1: L, x2: L + PW, y1: T + PH, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    svg.appendChild(S('line', { x1: L, x2: L, y1: T, y2: T + PH, stroke: '#14293a', 'stroke-width': 2 }));
+    if (g.x && g.x.label) svg.appendChild(S('text', { x: L + PW / 2, y: HT - 12, 'text-anchor': 'middle', 'class': 'axlab' }, g.x.label));
+    if (!tg.childNodes.length) tg.style.display = 'none';
+
+    if (g.note) box.appendChild(H('p', 'gnote', g.note));
+
+    /* optional data table */
+    if (g.table) {
+      var det = H('details', 'gtable'); var sm = H('summary', '', 'Show the data as a table'); det.appendChild(sm);
+      var tb = H('table'); var th = H('thead'); var tr = H('tr');
+      g.table[0].forEach(function (c) { tr.appendChild(H('th', '', c)); }); th.appendChild(tr); tb.appendChild(th);
+      var bd = H('tbody');
+      g.table.slice(1).forEach(function (row) { var r = H('tr'); row.forEach(function (c) { r.appendChild(H('td', '', String(c))); }); bd.appendChild(r); });
+      tb.appendChild(bd); det.appendChild(tb); box.appendChild(det);
+    }
+
+    /* data questions */
+    if (g.questions && g.questions.length) {
+      box.appendChild(H('p', 'gsub', 'What does the graph show?'));
+      g.questions.forEach(function (q, i) {
+        var d = H('div', 'case');
+        d.appendChild(H('span', 'cnum', 'Data question ' + (i + 1)));
+        var p = H('p', 'ctext'); p.textContent = q[0]; d.appendChild(p);
+        var opts = H('div', 'opts stack'); var fb = H('div', 'fb'); fb.setAttribute('aria-live', 'polite');
+        q[1].forEach(function (txt, j) {
+          var b = H('button'); b.type = 'button'; b.textContent = LET[j] + '.  ' + txt;
+          b.addEventListener('click', function () {
+            markChoice(opts, fb, j, q[2], j === q[2] ? 'Correct.' : 'Not quite. The answer is ' + LET[q[2]] + '.', q[3]);
+          });
+          opts.appendChild(b);
+        });
+        d.appendChild(opts); d.appendChild(fb); box.appendChild(d);
+      });
+    }
+
+    /* calculations */
+    if (g.calcs && g.calcs.length) {
+      box.appendChild(H('p', 'gsub', 'Run the numbers'));
+      var cw = H('div', 'gcalc'); box.appendChild(cw);
+      g.calcs.forEach(function (c, i) {
+        var d = H('div', 'calc');
+        var p = H('p', 'cprompt'); p.innerHTML = c.q; d.appendChild(p);
+        var row = H('div', 'crow');
+        var f = H('div', 'field'); var lb = H('label', '', c.label || 'Your answer');
+        var inp = H('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        lb.htmlFor = inp.id = g.id + 'c' + i; f.appendChild(lb); f.appendChild(inp); row.appendChild(f);
+        var chk = H('button', 'primary', 'Check'); chk.type = 'button';
+        var sw = H('button', '', 'Show the work'); sw.type = 'button';
+        row.appendChild(chk); row.appendChild(sw); d.appendChild(row);
+        var msg = H('p', 'cmsg'); msg.setAttribute('aria-live', 'polite'); d.appendChild(msg);
+        var wk = H('div', 'worked'); wk.textContent = c.work; d.appendChild(wk);
+        function check() {
+          var v = parseFloat(String(inp.value).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(v)) { msg.className = 'cmsg bad'; msg.textContent = 'Enter a number first.'; return; }
+          var ok = Math.abs(v - c.ans) <= (c.tol === undefined ? 0.05 : c.tol);
+          inp.className = ok ? 'ok' : 'bad';
+          msg.className = 'cmsg ' + (ok ? 'ok' : 'bad');
+          msg.textContent = ok ? 'Correct. ' + (c.after || '') : 'Not yet. Check your setup and try again, or open the work.';
+        }
+        chk.addEventListener('click', check);
+        inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') check(); });
+        sw.addEventListener('click', function () {
+          var o = wk.classList.toggle('open'); sw.textContent = o ? 'Hide the work' : 'Show the work';
+        });
+        cw.appendChild(d);
+      });
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+function flashList(words,stage,ms,done){var i=0;(function n(){if(i<words.length){stage.textContent=words[i++];setTimeout(function(){stage.textContent='';setTimeout(n,220);},ms);}else done();})();}
+function clean(s){return s.toLowerCase().split(/[^a-z]+/).filter(Boolean);}
+
+var W=['lamp','river','ticket','monkey','sugar','window','doctor','paper','engine','carpet','lemon','soldier','basket','mirror','thunder','pocket','island','hammer','candle','turtle','market','violin','blanket','rocket','pepper','bridge','jacket','camera','orange','statue'];
+var $=function(i){return document.getElementById(i);},list=[],delay=false;
+function start(d){delay=d;var p=W.slice();list=[];while(list.length<15)list.push(p.splice(Math.floor(Math.random()*p.length),1)[0]);
+ $('spA').disabled=$('spB').disabled=true;$('spChips').innerHTML='';$('spR').hidden=true;$('spMsg').hidden=true;$('spIn').hidden=true;$('spStage').className='stage';
+ flashList(list,$('spStage'),1300,function(){if(!d)return input();var n=30,s=300+Math.floor(Math.random()*600);(function t(){if(n>0){$('spStage').className='stage small';$('spStage').textContent='Count backward by threes from '+s+'. '+n+' seconds left.';n--;setTimeout(t,1000);}else input();})();});}
+function input(){$('spStage').className='stage small';$('spStage').textContent='The list is over. Type what you remember.';$('spIn').hidden=false;$('spT').value='';$('spT').focus();}
+$('spC').addEventListener('click',function(){var g=clean($('spT').value),h=[0,0,0];$('spChips').innerHTML='';list.forEach(function(w,i){var ok=g.indexOf(w)>=0;if(ok)h[Math.floor(i/5)]++;var c=document.createElement('span');c.textContent=(i+1)+'. '+w;if(ok)c.className='hit';$('spChips').appendChild(c);});
+ $('sp1').textContent=h[0]+' of 5';$('sp2').textContent=h[1]+' of 5';$('sp3').textContent=h[2]+' of 5';$('spR').hidden=false;$('spMsg').hidden=false;
+ var a='';if(h[0]>h[1])a+='You showed a primacy effect. ';if(h[2]>h[1])a+='You showed a recency effect. ';if(!a)a='No clear effect this time. One list from one person is a tiny sample. ';
+ $('spMsg').textContent=a+(delay?'After a delay, the end of the list usually loses its advantage.':'Now try it with a delay and see what happens to the last five words.');$('spIn').hidden=true;$('spStage').textContent='Words in green are the ones you remembered.';$('spA').disabled=$('spB').disabled=false;});
+$('spA').addEventListener('click',function(){start(false);});$('spB').addEventListener('click',function(){start(true);});
+})();
+</script>
+
+</body>
+</html>
